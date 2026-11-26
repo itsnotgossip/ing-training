@@ -16,6 +16,17 @@ const nextConfig: NextConfig = {
       "public/logo.png",
     ],
   },
+
+  // Files in public/downloads are meant to be saved, not played in the
+  // browser tab, so tell the browser to download them.
+  async headers() {
+    return [
+      {
+        source: "/downloads/:file*",
+        headers: [{ key: "Content-Disposition", value: "attachment" }],
+      },
+    ];
+  },
 };
 
 export default nextConfig;
