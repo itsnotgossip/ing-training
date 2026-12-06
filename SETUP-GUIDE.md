@@ -29,7 +29,7 @@ You need two things from Supabase: the **Project URL** and the **Publishable key
 - **Publishable key**: go to **Project Settings** (gear icon) then **API Keys**. Under the heading **Publishable key** you'll see one starting `sb_publishable_...`. Click the copy icon next to it. (Supabase used to call this the "anon / public" key. It's the same thing, safe to use in a browser.)
 - **Project URL**: this is on a different page. Click the green **Connect** button at the top of the dashboard, and copy the `Project URL` (looks like `https://xxxxx.supabase.co`). It's also under **Project Settings → Data API**.
 
-Then, in this folder, open the file `.env.local` and replace the two placeholder values:
+Then, in the `apps/training` folder, open the file `.env.local` and replace the two placeholder values:
 
 ```
 NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co   # the Project URL
@@ -106,7 +106,7 @@ match.
 
 ## Adding future modules
 
-Each module is one file in `src/lib/modules/`. To add module two, copy `turning-conversations.ts`, change the content, and add it to the list in `src/lib/modules/index.ts`. Ask Claude to convert your next PowerPoint or document into a module file, everything else (tracking, certificates, admin reporting) works automatically.
+Each module is one file in `apps/training/src/lib/modules/`. To add module two, copy `turning-conversations.ts`, change the content, and add it to the list in `apps/training/src/lib/modules/index.ts`. Ask Claude to convert your next PowerPoint or document into a module file, everything else (tracking, certificates, admin reporting) works automatically.
 
 ## If something breaks
 

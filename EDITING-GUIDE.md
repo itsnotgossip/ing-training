@@ -40,8 +40,8 @@ The site needs a small file called `.env.local` that holds the Supabase
 connection details and passwords. It isn't stored on GitHub, because the
 code there is public.
 
-Graham will send you this file securely. Put it in the main project folder,
-next to `README.md`. The name starts with a dot, so Finder hides it. That's
+Graham will send you this file securely. Put it in the `apps/training`
+folder inside the project. The name starts with a dot, so Finder hides it. That's
 normal.
 
 ### 4. Check it works

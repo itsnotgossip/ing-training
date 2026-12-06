@@ -4,6 +4,22 @@ Online training platform for [It's Not Gossip](https://www.itsnotgossip.org) (Re
 
 **Live at [training.itsnotgossip.org](https://training.itsnotgossip.org).**
 
+## Repository layout
+
+This is an npm workspace holding two Next.js apps that share dependencies and,
+later, code:
+
+| Folder | What | Live at |
+|--------|------|---------|
+| `apps/training` | The training platform | training.itsnotgossip.org |
+| `apps/web` | The new main website (placeholder until the redesign) | not yet; www is still WordPress |
+| `packages/` | Shared code, such as brand UI and Supabase helpers | |
+| `supabase/` | Database schema, shared by both apps | |
+
+Each app is its own Vercel project with its Root Directory set to its folder.
+Each app's `vercel.json` has an `ignoreCommand` that skips the build when a
+push changed nothing in that app, `packages/` or the root package files.
+
 To stand the whole thing up from scratch, on a new database or elsewhere, see
 [SETUP-GUIDE.md](./SETUP-GUIDE.md).
 
@@ -17,20 +33,20 @@ To stand the whole thing up from scratch, on a new database or elsewhere, see
 
 | What | Where |
 |------|-------|
-| Module content | `src/lib/modules/turning-conversations.ts` |
-| Module list | `src/lib/modules/index.ts` |
-| Module player (steps, quizzes, surveys) | `src/components/ModulePlayer.tsx` |
-| Certificate | `src/app/modules/[slug]/certificate/page.tsx` |
-| Admin dashboard | `src/app/admin/page.tsx` |
-| Auth pages | `src/app/{login,register,forgot-password,reset-password}` |
-| Route protection | `src/proxy.ts` |
+| Module content | `apps/training/src/lib/modules/turning-conversations.ts` |
+| Module list | `apps/training/src/lib/modules/index.ts` |
+| Module player (steps, quizzes, surveys) | `apps/training/src/components/ModulePlayer.tsx` |
+| Certificate | `apps/training/src/app/modules/[slug]/certificate/page.tsx` |
+| Admin dashboard | `apps/training/src/app/admin/page.tsx` |
+| Auth pages | `apps/training/src/app/{login,register,forgot-password,reset-password}` |
+| Route protection | `apps/training/src/proxy.ts` |
 
 ## How it's deployed
 
 | Piece | Where it lives |
 |-------|----------------|
 | Code | `github.com/itsnotgossip/ing-training`, branch `main` |
-| Hosting | Vercel, project `ing-training`, under the charity's own account |
+| Hosting | Vercel, project `ing-training` (Root Directory `apps/training`), under the charity's own account. The main site will be a second project with Root Directory `apps/web` |
 | Database and accounts | Supabase |
 | Domain | `training.itsnotgossip.org`, a CNAME on `training` managed at IONOS |
 
@@ -56,7 +72,10 @@ Things worth knowing before changing any of it:
 
 ```bash
 export PATH="$HOME/.local/node/bin:$PATH"   # only needed if Node is installed here
-npm run dev
+npm install          # once, from the repository root
+npm run dev          # training on http://localhost:3000
+npm run dev:web      # main website on http://localhost:3001
 ```
 
-Requires `.env.local` with the Supabase URL and anon key (see `.env.local.example`).
+The training app requires `apps/training/.env.local` with the Supabase URL and
+anon key (see `apps/training/.env.local.example`).

@@ -1,26 +1,15 @@
 {
-  "name": "ing-training",
-  "version": "0.1.0",
+  "name": "itsnotgossip",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start"
-  },
-  "dependencies": {
-    "@react-pdf/renderer": "^4.9.0",
-    "@supabase/ssr": "^0.12.0",
-    "@supabase/supabase-js": "^2.110.1",
-    "next": "^16.3.5",
-    "react": "19.2.4",
-    "react-dom": "19.2.4"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "dev": "npm run dev -w @itsnotgossip/training",
+    "dev:web": "npm run dev -w @itsnotgossip/web",
+    "build": "npm run build -w @itsnotgossip/training",
+    "build:web": "npm run build -w @itsnotgossip/web",
+    "build:all": "npm run build --workspaces --if-present"
   }
 }
