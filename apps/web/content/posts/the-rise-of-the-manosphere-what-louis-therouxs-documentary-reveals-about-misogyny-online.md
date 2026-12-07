@@ -7,7 +7,7 @@ description: "Louis Theroux’s documentary The Manosphere exposes the online id
 author: "rebecca-halford"
 ---
 
-The recent documentary *The Manosphere* by Louis Theroux shines a spotlight on a growing online movement influencing how many young men view women, relationships and power.
+**The recent documentary *The Manosphere* by Louis Theroux shines a spotlight on a growing online movement influencing how many young men view women, relationships and power.**
 
 At first glance, the manosphere can appear to be just another controversial corner of the internet: viral podcasts, influencers debating gender roles and provocative clips designed to generate outrage and engagement.
 

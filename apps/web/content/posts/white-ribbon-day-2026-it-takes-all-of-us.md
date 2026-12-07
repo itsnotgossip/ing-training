@@ -7,7 +7,7 @@ description: "Today is White Ribbon Day, a day to stand against men’s violence
 author: "sarah-morran"
 ---
 
-Today is White Ribbon Day. It’s a day to speak up about violence against women and girls and challenge the everyday attitudes that allow it to continue.
+**Today is White Ribbon Day.** It’s a day to speak up about violence against women and girls and challenge the everyday attitudes that allow it to continue.
 
 It’s also a call to men and boys to play an active part, whether that’s challenging a sexist joke or speaking up when someone excuses harmful behaviour. This year’s theme says it simply: **it takes all of us**.
 

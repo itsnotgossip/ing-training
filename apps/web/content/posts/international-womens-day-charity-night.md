@@ -10,7 +10,7 @@ author: "sophie-ellerington"
 **When:** 7pm, Saturday 7 March 2026  
 **Where:** Heswall British Legion
 
-We would love you to join us for an evening of empowering talks, a live performance from Danielle Thomas, Official Singer in Residence for the City of Liverpool, and an update on the progress we have made over the past year and some brilliant raffle prizes.
+**We would love you to join us for an evening of empowering talks.** There will be a live performance from Danielle Thomas, Official Singer in Residence for the City of Liverpool, an update on the progress we have made over the past year, and some brilliant raffle prizes.
 
 As a registered charity, the funds raised on the night will help us continue delivering training to salon professionals across the region. These professionals are often trusted figures in women’s lives. With the right knowledge and confidence, they can recognise early signs of domestic abuse and respond safely and appropriately. That recognition can matter more than we sometimes realise.
 

@@ -7,7 +7,7 @@ description: "The government will repeal the presumption that contact with both 
 author: "sophie-ellerington"
 ---
 
-The government has confirmed that it will repeal the law that assumes contact with both parents is usually in a child’s best interests.
+**The government has confirmed that it will repeal the law that assumes contact with both parents is usually in a child’s best interests.**
 
 The change follows years of campaigning from survivors, families and domestic abuse charities who warned that this legal presumption has too often placed children and victims of abuse in danger. It marks an important step towards putting child safety before parental rights.
 

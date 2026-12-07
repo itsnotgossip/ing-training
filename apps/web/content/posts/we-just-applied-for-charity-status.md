@@ -7,7 +7,7 @@ description: "Why we chose to register as a charity (CIO), what the application 
 author: "sophie-ellerington"
 ---
 
-When we first began shaping It’s Not Gossip, we knew we weren’t just creating a campaign or a one-off project. We were building something with the potential to grow, create real impact, and stick around for the long haul. That’s why one of our first major decisions was to make things official.
+**When we first began shaping It’s Not Gossip, we knew we weren’t just creating a campaign or a one-off project.** We were building something with the potential to grow, create real impact, and stick around for the long haul. That’s why one of our first major decisions was to make things official.
 
 Over the last few months, we’ve been working through the process of registering as a Charitable Incorporated Organisation (CIO). It’s been a big learning curve, but also a defining moment in our journey.
 

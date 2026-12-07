@@ -38,6 +38,8 @@ Words live in Markdown files, so most edits never touch code:
   top section (title, date, categories, image, description, author) and the words.
   `author` is a team member's file name from `content/team/`, such as
   `rebecca-halford`; their photo, role and bio then show on the post.
+  Start each post with its first sentence in bold (`**…**`) as a short
+  intro line, after any content note.
 - `apps/web/content/team/`: one file per team member on the About page.
   `role` shows under their name; `avatar` is a close-up photo used on posts
   they wrote (without one, their initials show instead).

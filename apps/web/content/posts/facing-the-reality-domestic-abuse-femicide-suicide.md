@@ -9,7 +9,7 @@ author: "rebecca-halford"
 
 **Content note:** this post discusses domestic abuse, femicide and suicide. Please read with care. You are not alone, and support is available from the National Domestic Abuse Helpline on **0808 2000 247**. If you are in immediate danger, call **999**.
 
-It’s hard to find the right words for what we’re about to share. Because this isn’t just a report or a set of statistics, this is about people. About women. About real lives that have been lost to preventable violence.
+**It’s hard to find the right words for what we’re about to share.** Because this isn’t just a report or a set of statistics, this is about people. About women. About real lives that have been lost to preventable violence.
 
 At It’s Not Gossip, we believe it’s our duty to help make sense of what this report means, and what needs to change to stop preventable deaths. We’re talking about daughters, sisters, mothers, friends. Women who should still be here. Their names aren’t just numbers in a report, they are people whose stories deserve to be heard, remembered and learned from.
 

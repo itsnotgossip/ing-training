@@ -7,7 +7,7 @@ description: "Our first fundraising night brought the community together, raised
 author: "rebecca-halford"
 ---
 
-On the eve of International Women’s Day, we held our very first fundraising event!
+**On the eve of International Women’s Day, we held our very first fundraising event!**
 
 It was a night filled with connection, conversation and celebration. Our aim was to introduce ourselves to the community, spread the word about It’s Not Gossip, and raise vital funds to support our work.
 

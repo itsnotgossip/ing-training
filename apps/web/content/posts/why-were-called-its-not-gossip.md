@@ -7,7 +7,7 @@ description: "How a word once used for trusted circles of women became an insult
 author: "sarah-morran"
 ---
 
-Coming up with a name for something that means so much to you is harder than it sounds.
+**Coming up with a name for something that means so much to you is harder than it sounds.**
 
 We had plenty of ideas, some promising, some ridiculous, but none of them quite captured what we were about. Then, in the middle of all that brainstorming, someone suggested the word gossip.
 
