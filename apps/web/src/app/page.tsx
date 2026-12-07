@@ -103,11 +103,12 @@ export default function Home() {
       <section className="relative overflow-hidden bg-lilac px-6 py-[120px]">
         <Blob className="-left-[180px] -top-[180px] h-[560px] w-[560px] bg-[#e9bfdc] opacity-70" />
         <Blob className="-bottom-[200px] -right-40 h-[560px] w-[560px] bg-[#cdb8ea] opacity-80" />
-        <Container className="relative grid items-center gap-16 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))]">
+        <Container className="relative grid items-start gap-x-16 gap-y-10 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))]">
           <div>
-            <div className="mb-7 flex items-center justify-between gap-3.5">
+            {/* Same height as the "Now live" row on the right, so the module
+                card lines up with the top of this heading. */}
+            <div className="mb-7 flex h-14 items-center">
               <span className="flex flex-col border-l-[3px] border-lilac-300 pl-3.5 text-[28px] font-black leading-[.95] tracking-[-0.01em] text-pink"><span>training</span><span>hub</span></span>
-              <span className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-2.5 pr-3 text-xs font-black uppercase tracking-[.08em] text-ink"><span className="live-dot h-2 w-2 flex-none rounded-full bg-[#2e9d6b]" aria-hidden="true" />Now live</span>
             </div>
             <h2 className="m-0 mb-5 text-[clamp(34px,4vw,52px)] font-black leading-[1.05] tracking-[-0.02em] text-ink">Learn between clients, at your own pace</h2>
             <p className="m-0 mb-8 text-lg leading-[1.65]">Built around real salon conversations and survivor stories. Your progress saves as you go, so you can stop and pick up on any device.</p>
@@ -120,11 +121,14 @@ export default function Home() {
               ))}
             </ol>
             <div className="flex flex-wrap gap-3">
-              <Button href={site.trainingUrl}>Start free training</Button>
+              <Button href={site.trainingUrl}>Start free training <ArrowRight /></Button>
               <Button href="/get-support/salon-professionals/" variant="white">I&apos;m a salon owner</Button>
             </div>
           </div>
           <div className="relative pb-12">
+            <div className="mx-auto mb-7 flex h-14 max-w-[500px] items-center justify-end">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-2.5 pr-3 text-xs font-black uppercase tracking-[.08em] text-ink"><span className="live-dot h-2 w-2 flex-none rounded-full bg-[#2e9d6b]" aria-hidden="true" />Now live</span>
+            </div>
             <ModulePreview />
             <div className="absolute inset-x-0 bottom-0 flex justify-center">
               <VideoButton className="pop flex cursor-pointer items-center gap-3 whitespace-nowrap rounded-full border-0 bg-ink py-2.5 pl-2.5 pr-6 font-[inherit] text-base font-black text-white shadow-[0_18px_44px_rgba(69,51,87,.3)] [animation-delay:.6s]">

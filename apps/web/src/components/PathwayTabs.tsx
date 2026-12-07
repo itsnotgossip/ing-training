@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { Button } from "./Button";
+import { ArrowRight } from "./Icons";
 
 const tabs = ["I work in a salon", "I'm worried about myself", "I'm worried about someone"];
 
@@ -112,7 +113,7 @@ export function PathwayTabs({ initial = 0 }: { initial?: number }) {
                 <h3 className="m-0 mb-4 text-[32px] font-black leading-tight text-ink">Your clients already trust you</h3>
                 <p className="m-0 mb-7 text-lg leading-[1.65]">Our free online training helps hairdressers, barbers, beauty therapists and nail technicians recognise the signs and respond safely. No intervening, just listening and signposting.</p>
                 <div className="flex flex-wrap gap-3">
-                  <Button href={site.trainingUrl}>Start free training</Button>
+                  <Button href={site.trainingUrl}>Start free training <ArrowRight /></Button>
                   <Button href="/get-support/salon-professionals/" variant="lilac">If a client opens up</Button>
                 </div>
               </div>
