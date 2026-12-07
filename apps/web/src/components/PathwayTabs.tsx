@@ -7,7 +7,10 @@ import { ArrowRight } from "./Icons";
 
 const tabs = ["I work in a salon", "I'm worried about myself", "I'm worried about someone"];
 
-export function PathwayTabs({ initial = 0 }: { initial?: number }) {
+// "What best describes you?" tabs, used on the homepage and Get Support.
+// onSupportPage drops the "All support options" button, which would only
+// link back to the page it is on.
+export function PathwayTabs({ initial = 0, onSupportPage = false }: { initial?: number; onSupportPage?: boolean }) {
   const [tab, setTab] = useState(initial);
   // Which way the new content slides in: from the right when moving to a tab
   // further along, from the left when going back.
@@ -79,7 +82,7 @@ export function PathwayTabs({ initial = 0 }: { initial?: number }) {
                 <p className="m-0 mb-7 text-lg leading-[1.65]">Specialist services can talk things through with you in confidence, whenever you&apos;re ready. If you&apos;re in danger right now, call 999. If you can&apos;t speak, press 55.</p>
                 <div className="flex flex-wrap gap-3">
                   <Button href="/get-support/im-worried-about-myself/" variant="purple">Find support near you</Button>
-                  <Button href="/get-support/" variant="lilac">All support options</Button>
+                  {!onSupportPage && <Button href="/get-support/" variant="lilac">All support options</Button>}
                 </div>
               </div>
               <div className="rounded-[28px] bg-ink p-8 text-white">
