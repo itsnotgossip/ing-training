@@ -43,8 +43,7 @@ Too often, women are not believed. Red flags are missed. Cases are not investiga
 
 Assistant Commissioner Louisa Rolfe said it clearly:
 
-> “The scale and impact is incomprehensible and as a society, we cannot delay action to prevent future deaths.”
-
+> The scale and impact is incomprehensible and as a society, we cannot delay action to prevent future deaths.
 ## What needs to change
 
 Police forces are beginning to make changes. New training, updated protocols for investigating suspected suicides, faster responses through tech and stronger protective orders are starting to take shape. Some forces are piloting [Raneem’s Law](https://www.gov.uk/government/news/first-domestic-abuse-specialists-embedded-in-999-control-rooms), embedding domestic abuse support in police contact rooms.

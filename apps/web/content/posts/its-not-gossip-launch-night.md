@@ -19,8 +19,7 @@ One of the most memorable moments of the evening was when Danielle performed. Sh
 
 Another powerful moment came when one of our guests spontaneously took the microphone and said she was going to Accelerate Action, tying in with the theme of International Women’s Day. She then powerfully sang a song she wrote decades ago that deeply resonated with our cause. Later in the evening, when we asked her how she found the courage to stand up and share her voice, she said:
 
-> “If you have the audacity and the temerity to take up space, to use your voice, people will listen.”
-
+> If you have the audacity and the temerity to take up space, to use your voice, people will listen.
 That moment truly captured what It’s Not Gossip is all about: creating space for women to speak up, feel heard, and support one another.
 
 ## A room full of support

@@ -24,7 +24,10 @@ const nextConfig: NextConfig = {
       { source: "/category/:path*", destination: "/blog/", permanent: true },
       { source: "/tag/:path*", destination: "/blog/", permanent: true },
       { source: "/author/:path*", destination: "/about/", permanent: true },
-      { source: "/team/:path*", destination: "/about/", permanent: true },
+      // Team pages live at /team/<name>/, as on WordPress. WordPress used
+      // "becky-halford" for Rebecca.
+      { source: "/team", destination: "/about/", permanent: true },
+      { source: "/team/becky-halford", destination: "/team/rebecca-halford/", permanent: true },
       { source: "/feed/", destination: "/blog/", permanent: false },
       { source: "/wp-admin/:path*", destination: "/", permanent: false },
       { source: "/wp-login.php", destination: "/", permanent: false },

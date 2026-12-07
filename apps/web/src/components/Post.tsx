@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import type { TeamMember } from "@/lib/content";
+import { formatDate, type Post, type TeamMember } from "@/lib/content";
 import { ArrowRight, Heart } from "./Icons";
 import { Blob, Container } from "./Sections";
 
@@ -18,10 +18,10 @@ export function Avatar({ member, size = 52 }: { member: TeamMember; size?: numbe
   );
 }
 
-// News post banner: text and author on the left, and the post's picture
-// filling the banner's height on the right, bleeding off the edge of the
-// screen with a curved left edge.
-export function PostBanner({ eyebrow, title, image, author, meta }: { eyebrow: string; title: string; image?: string; author?: TeamMember; meta: ReactNode }) {
+// Banner with text on the left and a picture on the right that fills the
+// banner's height, bleeds off the edge of the screen and has a gently curved
+// left edge. Used for news posts and team members' pages.
+export function SplitBanner({ eyebrow, title, image, imageClassName = "", children }: { eyebrow: string; title: string; image?: string; imageClassName?: string; children?: ReactNode }) {
   return (
     <section className="relative overflow-hidden bg-lilac px-6">
       <Blob className="-left-40 -top-[220px] h-[560px] w-[560px] bg-[#e9d6f2] opacity-90" />
@@ -32,21 +32,50 @@ export function PostBanner({ eyebrow, title, image, author, meta }: { eyebrow: s
             <Heart /> {eyebrow}
           </p>
           <h1 className="m-0 text-[clamp(32px,3.6vw,48px)] font-black leading-[1.08] tracking-[-0.02em] text-ink [text-wrap:balance]">{title}</h1>
-          <div className="mt-8 flex items-center gap-3.5">
-            {author && <Avatar member={author} />}
-            <div className="min-w-0">
-              {author && <p className="m-0 text-[17px] font-black text-ink">{author.name}{author.role && <span className="font-bold text-pink"> · {author.role}</span>}</p>}
-              <p className="m-0 mt-0.5 text-[15px] font-bold text-muted">{meta}</p>
-            </div>
-          </div>
+          {children}
         </div>
       </Container>
       {image && (
-        <div className="relative -mx-6 mb-0 h-64 sm:h-80 lg:absolute lg:inset-y-0 lg:left-[calc(50%+24px)] lg:right-0 lg:mx-0 lg:h-auto lg:[clip-path:ellipse(100%_90%_at_100%_50%)]">
-          <Image src={image} alt="" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+        <div className="relative -mx-6 h-64 sm:h-80 lg:absolute lg:inset-y-0 lg:left-[calc(50%+24px)] lg:right-0 lg:mx-0 lg:h-auto lg:[clip-path:ellipse(100%_140%_at_100%_50%)]">
+          <Image src={image} alt="" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className={`object-cover ${imageClassName}`} />
         </div>
       )}
     </section>
+  );
+}
+
+// News post banner, with the author's byline under the title.
+export function PostBanner({ eyebrow, title, image, author, meta }: { eyebrow: string; title: string; image?: string; author?: TeamMember; meta: ReactNode }) {
+  return (
+    <SplitBanner eyebrow={eyebrow} title={title} image={image}>
+      <div className="mt-8 flex items-center gap-3.5">
+        {author && <Link href={`/team/${author.slug}/`} aria-label={`About ${author.name}`}><Avatar member={author} /></Link>}
+        <div className="min-w-0">
+          {author && (
+            <p className="m-0 text-[17px] font-black text-ink">
+              <Link href={`/team/${author.slug}/`} className="text-ink no-underline transition-colors hover:text-purple">{author.name}</Link>
+              {author.role && <span className="font-bold text-pink"> · {author.role}</span>}
+            </p>
+          )}
+          <p className="m-0 mt-0.5 text-[15px] font-bold text-muted">{meta}</p>
+        </div>
+      </div>
+    </SplitBanner>
+  );
+}
+
+// A news post as a card, for the blog list and team members' pages.
+export function PostCard({ post, headingLevel = "h2" }: { post: Post; headingLevel?: "h2" | "h3" }) {
+  const H = headingLevel;
+  return (
+    <Link href={`/${post.slug}/`} className="card-hover flex flex-col rounded-[32px] bg-lilac p-3 text-body no-underline">
+      {post.image && <Image src={post.image} alt="" width={800} height={500} sizes="(max-width: 768px) 90vw, 380px" className="block aspect-[16/10] h-auto w-full rounded-[22px] object-cover" />}
+      <div className="flex flex-1 flex-col px-5 pb-5 pt-6">
+        <p className="m-0 mb-2 text-sm font-extrabold text-pink">{formatDate(post.date)} · {post.categories.join(", ")}</p>
+        <H className="m-0 mb-3 text-[22px] font-black leading-[1.25] text-ink">{post.title}</H>
+        <p className="m-0 line-clamp-3 text-base leading-relaxed">{post.description}</p>
+      </div>
+    </Link>
   );
 }
 
@@ -60,7 +89,7 @@ export function AuthorBox({ author }: { author: TeamMember }) {
         <p className="m-0 text-2xl font-black text-ink">{author.name}</p>
         {author.role && <p className="m-0 mt-0.5 font-extrabold text-purple">{author.role}</p>}
         <div className="prose-intro mt-4 !text-base leading-relaxed" dangerouslySetInnerHTML={{ __html: author.summaryHtml }} />
-        <Link href="/about/" className="mt-4 inline-flex items-center gap-2 font-extrabold text-purple no-underline hover:text-purple-dark">Meet the team <ArrowRight /></Link>
+        <Link href={`/team/${author.slug}/`} className="mt-4 inline-flex items-center gap-2 font-extrabold text-purple no-underline hover:text-purple-dark">More from {author.name.split(" ")[0]} <ArrowRight /></Link>
       </div>
     </aside>
   );

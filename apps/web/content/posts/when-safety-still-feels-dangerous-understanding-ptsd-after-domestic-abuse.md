@@ -9,8 +9,7 @@ author: "sarah-morran"
 
 **Content note:** this post discusses trauma and domestic abuse.
 
-> “I can’t have PTSD, nobody hit me.”
-
+> I can’t have PTSD, nobody hit me.
 As a psychotherapist, it is one of the most common things I hear from people who have survived abusive relationships. It is a common belief that PTSD only happens to soldiers or people who have experienced physical violence. Yet people who have experienced domestic abuse often find their minds and bodies remain on constant alert, jumpy, exhausted and scanning for threat.
 
 PTSD does not only come from war zones or serious accidents. It can develop after any experience that feels terrifying, unpredictable or life-threatening, including life in an abusive relationship.

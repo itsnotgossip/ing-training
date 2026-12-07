@@ -44,8 +44,7 @@ By attending this event, you are not only supporting It’s Not Gossip but also 
 
 ## A message from our founder
 
-> “When we started It’s Not Gossip, it was rooted in a simple belief that ordinary professionals, with the right training and confidence, can play a powerful role in someone’s safety. International Women’s Day is a reminder that change does not always begin in big institutions. Sometimes it begins in everyday spaces, through everyday conversations. When a community chooses to give its support, everyone gains.”
-
+> When we started It’s Not Gossip, it was rooted in a simple belief that ordinary professionals, with the right training and confidence, can play a powerful role in someone’s safety. International Women’s Day is a reminder that change does not always begin in big institutions. Sometimes it begins in everyday spaces, through everyday conversations. When a community chooses to give its support, everyone gains.
 ## Join us
 
 This evening is about connection, reflection and progress. It is about celebrating women while also committing to making our communities safer.

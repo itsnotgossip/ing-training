@@ -111,5 +111,7 @@ export function getTeamMember(slug?: string): TeamMember | undefined {
   return slug ? getTeam().find((m) => m.slug === slug) : undefined;
 }
 
+export const getPostsBy = (author: string) => getPosts().filter((p) => p.author === author);
+
 export const formatDate = (d: string, style: "long" | "month" = "long") =>
   new Date(d).toLocaleDateString("en-GB", style === "month" ? { month: "long", year: "numeric" } : { day: "numeric", month: "long", year: "numeric" });

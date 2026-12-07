@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import type { TeamMember } from "@/lib/content";
+import { Button } from "./Button";
 import { ArrowRight } from "./Icons";
 import { Modal } from "./Modal";
 
@@ -50,6 +51,9 @@ export function TeamGrid({ team }: { team: TeamMember[] }) {
               <h2 className="m-0 mb-1 text-3xl font-black text-ink">{member.name}</h2>
               {member.role && <p className="m-0 font-extrabold text-pink">{member.role}</p>}
               <div className="prose mt-5 !text-base" dangerouslySetInnerHTML={{ __html: member.html }} />
+              <div className="mt-7">
+                <Button href={`/team/${member.slug}/`} variant="purple">See {member.name.split(" ")[0]}&apos;s page and posts <ArrowRight /></Button>
+              </div>
             </div>
           </div>
         </Modal>
