@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { nav, site, type NavChild, type NavItem } from "@/lib/site";
 import { ChevronDown, Chat, Close, Gift, Heart, Menu, Phone, Scissors, User, Users } from "./Icons";
 
@@ -32,17 +32,7 @@ export function Header() {
         <Link href="/" aria-label="It's Not Gossip home" className="flex items-center">
           <Image src="/images/logo.png" alt="It's Not Gossip" width={565} height={493} priority className="h-[52px] w-auto sm:h-[60px]" />
         </Link>
-        <nav aria-label="Main" className="ml-auto hidden items-center gap-7 text-base font-bold min-[900px]:flex">
-          {nav.map((n) =>
-            n.children ? (
-              <Dropdown key={n.href} item={n} active={isActive(n)} pathname={pathname} />
-            ) : (
-              <a key={n.href} href={n.href} aria-current={isActive(n) ? "page" : undefined} className={`no-underline transition-colors hover:text-purple ${isActive(n) ? "text-purple" : "text-body"}`}>
-                {n.label}
-              </a>
-            ),
-          )}
-        </nav>
+        <DesktopNav pathname={pathname} isActive={isActive} />
         <div className="ml-auto flex items-center gap-2.5 min-[900px]:ml-0">
           <a href={site.donateUrl} target="_blank" rel="noopener noreferrer" className="hidden h-11 items-center rounded-full bg-pink px-[22px] text-base font-extrabold text-white no-underline shadow-[0_8px_20px_rgba(169,77,136,.25)] hover:bg-[#953f76] hover:text-white sm:inline-flex">
             Donate
@@ -69,80 +59,142 @@ export function Header() {
   );
 }
 
-// A desktop menu item with a small drop-down panel. It opens on hover, or by
-// tabbing to the arrow button and pressing Enter; Escape closes it.
-function Dropdown({ item, active, pathname }: { item: NavItem; active: boolean; pathname: string }) {
-  const [open, setOpen] = useState(false);
-  const wrap = useRef<HTMLDivElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
+// The desktop menu. Items with children share one drop-down panel: moving
+// from one to the next slides the panel across and resizes it while the links
+// cross-fade, instead of one panel closing and another opening. Hovering a
+// plain link, or leaving the menu, closes it. Each panel also opens by tabbing
+// to its arrow and pressing Enter; Escape closes it.
+function DesktopNav({ pathname, isActive }: { pathname: string; isActive: (n: NavItem) => boolean }) {
+  const dropdowns = nav.filter((n) => n.children);
+  const [active, setActive] = useState<string | null>(null);
+  const [last, setLast] = useState<string | null>(null);
+  const [instant, setInstant] = useState(true);
+  const [geo, setGeo] = useState<Record<string, { center: number; w: number; h: number }>>({});
+  const navRef = useRef<HTMLElement>(null);
+  const triggers = useRef<Record<string, HTMLDivElement | null>>({});
+  const panels = useRef<Record<string, HTMLDivElement | null>>({});
+  const buttons = useRef<Record<string, HTMLButtonElement | null>>({});
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const id = `menu-${item.href.replace(/\W/g, "")}`;
 
-  useEffect(() => setOpen(false), [pathname]);
+  // Where each trigger sits, and how big each panel's links are.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const next: typeof geo = {};
+      for (const d of dropdowns) {
+        const t = triggers.current[d.href];
+        const p = panels.current[d.href];
+        if (t && p) next[d.href] = { center: t.offsetLeft + t.offsetWidth / 2, w: p.offsetWidth, h: p.offsetHeight };
+      }
+      setGeo(next);
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    document.fonts?.ready.then(measure);
+    return () => window.removeEventListener("resize", measure);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => setActive(null), [pathname]);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const show = () => {
+  const open = (href: string) => {
     clearTimeout(timer.current);
-    setOpen(true);
+    if (!active) {
+      // Opening from closed: appear in place rather than sliding in.
+      setInstant(true);
+      requestAnimationFrame(() => requestAnimationFrame(() => setInstant(false)));
+    }
+    setActive(href);
+    setLast(href);
   };
-  const hide = () => {
+  const close = (delay = 160) => {
     clearTimeout(timer.current);
-    timer.current = setTimeout(() => setOpen(false), 160);
+    timer.current = setTimeout(() => setActive(null), delay);
   };
 
+  const shown = active ?? last;
+  const g = shown ? geo[shown] : undefined;
+  const order = dropdowns.map((d) => d.href);
+  const slide = instant ? "" : "transition-[height] duration-300 ease-[cubic-bezier(.4,0,.2,1)]";
+
   return (
-    <div
-      ref={wrap}
-      className="relative flex items-center gap-1"
-      onMouseEnter={show}
-      onMouseLeave={hide}
+    <nav
+      ref={navRef}
+      aria-label="Main"
+      className="relative ml-auto hidden items-center gap-6 text-base font-bold min-[900px]:flex"
+      onMouseLeave={() => close()}
       onBlur={(e) => {
-        if (!wrap.current?.contains(e.relatedTarget as Node)) setOpen(false);
+        if (!navRef.current?.contains(e.relatedTarget as Node)) setActive(null);
       }}
       onKeyDown={(e) => {
-        if (e.key === "Escape" && open) {
-          setOpen(false);
-          button.current?.focus();
+        if (e.key === "Escape" && active) {
+          buttons.current[active]?.focus();
+          setActive(null);
         }
       }}
     >
-      <a href={item.href} aria-current={pathname === item.href ? "page" : undefined} className={`no-underline transition-colors hover:text-purple ${active || open ? "text-purple" : "text-body"}`}>
-        {item.label}
-      </a>
-      <button
-        ref={button}
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        aria-label={`${item.label} menu`}
-        onClick={() => (open ? setOpen(false) : show())}
-        className={`-mr-1 flex h-6 w-6 items-center justify-center rounded-full transition-colors hover:text-purple ${active || open ? "text-purple" : "text-body"}`}
-      >
-        <ChevronDown size={13} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
-      </button>
-
-      {/* pt-5 bridges the gap so the panel stays open as the pointer moves down */}
-      <div
-        id={id}
-        className={`absolute left-1/2 top-full z-10 -translate-x-1/2 pt-5 transition-[opacity,translate,visibility] duration-200 ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
-      >
-        <div className="w-max min-w-[320px] rounded-3xl border border-line bg-white p-2.5 shadow-[0_24px_48px_-12px_rgba(74,46,111,.25)]">
-          <ul className="m-0 flex list-none flex-col gap-1 p-0">
-            {item.children!.map((c) => (
-              <li key={c.href}>
-                <DropdownLink c={c} current={pathname === c.href} />
-              </li>
-            ))}
-          </ul>
-          {item.href === "/get-support/" && (
-            <a href="tel:999" className="group/sos mt-1.5 flex items-center gap-3 rounded-2xl bg-blush px-4 py-3 text-[15px] font-bold text-ink no-underline transition-colors hover:bg-pink hover:text-white">
-              <Phone size={18} className="flex-none text-pink transition-colors group-hover/sos:text-white" />
-              In immediate danger? Call 999
+      {nav.map((n) => {
+        const on = isActive(n);
+        if (!n.children)
+          return (
+            <a key={n.href} href={n.href} onMouseEnter={() => active && close(80)} aria-current={on ? "page" : undefined} className={`no-underline transition-colors hover:text-purple ${on ? "text-purple" : "text-body"}`}>
+              {n.label}
             </a>
-          )}
-        </div>
+          );
+        const isOpen = active === n.href;
+        const id = `menu-${n.href.replace(/\W/g, "")}`;
+        const pos = order.indexOf(n.href) - order.indexOf(active ?? n.href);
+        return (
+          <div key={n.href} ref={(el) => { triggers.current[n.href] = el; }} className="flex items-center gap-0.5" onMouseEnter={() => open(n.href)}>
+            <a href={n.href} aria-current={pathname === n.href ? "page" : undefined} className={`no-underline transition-colors hover:text-purple ${on || isOpen ? "text-purple" : "text-body"}`}>
+              {n.label}
+            </a>
+            <button
+              ref={(el) => { buttons.current[n.href] = el; }}
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls={id}
+              aria-label={`${n.label} menu`}
+              onClick={() => (isOpen ? setActive(null) : open(n.href))}
+              className={`flex h-6 w-4 items-center justify-center transition-colors hover:text-purple ${on || isOpen ? "text-purple" : "text-body"}`}
+            >
+              <ChevronDown size={12} className={`transition-transform duration-300 ${isOpen ? "rotate-180" : ""}`} />
+            </button>
+
+            {/* This menu's links, laid over the shared panel. They sit here so
+                the tab order still runs from the arrow into its links. */}
+            <div
+              id={id}
+              ref={(el) => { panels.current[n.href] = el; }}
+              className={`absolute top-full z-20 mt-5 w-max min-w-[300px] p-2 ${instant ? "transition-[opacity,translate,visibility] duration-200" : "transition-[left,opacity,translate,visibility] duration-300 ease-[cubic-bezier(.4,0,.2,1)]"} ${isOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0"}`}
+              style={{ left: g ? g.center - g.w / 2 : 0, translate: isOpen || pos === 0 ? "0 0" : `${pos > 0 ? 28 : -28}px 0` }}
+            >
+              <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
+                {n.children.map((c) => (
+                  <li key={c.href}>
+                    <DropdownLink c={c} current={pathname === c.href} />
+                  </li>
+                ))}
+              </ul>
+              <a href="tel:999" className="group/sos mt-1.5 flex items-center gap-3 rounded-2xl bg-blush px-4 py-2.5 text-[15px] font-bold text-ink no-underline transition-colors hover:bg-pink hover:text-white">
+                <Phone size={18} className="flex-none text-pink transition-colors group-hover/sos:text-white" />
+                In immediate danger? Call 999
+              </a>
+            </div>
+          </div>
+        );
+      })}
+
+      {/* The shared panel behind the links. pt-5 bridges the gap below the
+          menu so it stays open as the pointer moves down. */}
+      <div
+        aria-hidden="true"
+        className={`absolute top-full z-10 pt-5 ${instant ? "transition-[opacity,translate,visibility] duration-200" : "transition-[left,width,opacity,translate,visibility] duration-300 ease-[cubic-bezier(.4,0,.2,1)]"} ${active ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
+        style={{ left: g ? g.center - g.w / 2 : 0, width: g?.w ?? 0 }}
+      >
+        <div className={`rounded-3xl border border-line bg-white shadow-[0_24px_48px_-12px_rgba(74,46,111,.25)] ${slide}`} style={{ height: g?.h ?? 0 }} />
       </div>
-    </div>
+    </nav>
   );
 }
 
@@ -152,9 +204,9 @@ function DropdownLink({ c, current }: { c: NavChild; current: boolean }) {
       href={c.href}
       {...linkProps(c)}
       aria-current={current ? "page" : undefined}
-      className="group flex items-center gap-3.5 rounded-2xl p-3 pr-5 no-underline transition-colors hover:bg-lilac"
+      className="group flex items-center gap-3 rounded-2xl px-3 py-2.5 pr-5 no-underline transition-colors hover:bg-lilac"
     >
-      <span className={`flex h-11 w-11 flex-none items-center justify-center rounded-full transition-colors ${current ? "bg-purple text-white" : "bg-lilac text-purple group-hover:bg-white"}`}>
+      <span className={`flex h-10 w-10 flex-none items-center justify-center rounded-full transition-colors ${current ? "bg-purple text-white" : "bg-lilac text-purple group-hover:bg-white"}`}>
         {icons[c.icon]}
       </span>
       <span className="flex flex-col">
