@@ -50,7 +50,7 @@ export function FaqSection() {
     <section className="px-6 py-[120px]">
       <Container className="flex flex-wrap items-start gap-14">
         <div className="max-w-[540px] flex-[1_1_440px]">
-          <h2 className="m-0 mb-[18px] text-[clamp(32px,3.6vw,46px)] font-black leading-[1.08] tracking-[-0.02em] text-ink">Questions about the training</h2>
+          <h2 className="m-0 mb-[18px] text-[clamp(32px,3.4vw,44px)] font-black leading-[1.1] tracking-[-0.01em] text-ink">Questions about the training</h2>
           <p className="m-0 mb-7 text-lg leading-[1.65]">Can&apos;t find what you&apos;re looking for? We&apos;d love to hear from you.</p>
           <Button href="/contact/" variant="purple">Get in touch</Button>
         </div>
@@ -79,7 +79,7 @@ export function NewsSection({ posts, title = "News & events" }: { posts: Post[];
     <section className="px-6 pb-[120px]">
       <Container>
         <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
-          <h2 className="m-0 text-[clamp(32px,3.6vw,46px)] font-black leading-[1.08] tracking-[-0.02em] text-ink">{title}</h2>
+          <h2 className="m-0 text-[clamp(32px,3.4vw,44px)] font-black leading-[1.1] tracking-[-0.01em] text-ink">{title}</h2>
           <Link href="/blog/" className="group inline-flex items-center gap-2 text-[17px] font-extrabold text-purple no-underline">All news <ArrowRight className="transition-transform group-hover:translate-x-1" /></Link>
         </div>
         <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">

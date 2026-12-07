@@ -77,7 +77,7 @@ export function ModulePreview() {
   const complete = done === steps.length;
 
   return (
-    <div ref={card} className="relative mx-auto box-border w-full max-w-[500px] rounded-[28px] bg-white p-8 shadow-[0_30px_70px_rgba(40,25,60,.35)]">
+    <div ref={card} className="relative isolate mx-auto box-border w-full max-w-[500px] rounded-[28px] bg-white p-8 shadow-[0_30px_70px_rgba(40,25,60,.35)]">
       <div className="mb-5 flex items-center justify-between">
         <span className="rounded-full bg-lilac px-3 py-1.5 text-[13px] font-extrabold text-purple-dark">Module 1</span>
         <span className="inline-flex items-center gap-1.5 text-sm font-bold text-muted"><Clock />20 minutes</span>

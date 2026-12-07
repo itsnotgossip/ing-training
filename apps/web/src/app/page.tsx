@@ -110,7 +110,7 @@ export default function Home() {
             <div className="mb-7 flex h-14 items-center">
               <span className="flex flex-col border-l-[3px] border-lilac-300 pl-3.5 text-[28px] font-black leading-[.95] tracking-[-0.01em] text-pink"><span>training</span><span>hub</span></span>
             </div>
-            <h2 className="m-0 mb-5 text-[clamp(34px,4vw,52px)] font-black leading-[1.05] tracking-[-0.02em] text-ink">Learn between clients, at your own pace</h2>
+            <h2 className="m-0 mb-5 text-[clamp(32px,3.4vw,44px)] font-black leading-[1.1] tracking-[-0.01em] text-ink">Learn between clients, at your own pace</h2>
             <p className="m-0 mb-8 text-lg leading-[1.65]">Built around real salon conversations and survivor stories. Your progress saves as you go, so you can stop and pick up on any device.</p>
             <ol className="m-0 mb-9 grid list-none gap-3.5 p-0">
               {["Create a free account in a minute", "Work through the 20-minute module", "Download your certificate"].map((s, i) => (
@@ -146,7 +146,7 @@ export default function Home() {
           <div className="mb-14 grid items-end gap-8 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
             <div>
               <Eyebrow>Our approach</Eyebrow>
-              <h2 className="m-0 text-[clamp(34px,4vw,52px)] font-black leading-[1.05] tracking-[-0.02em] text-ink">Three small things that make a big difference</h2>
+              <h2 className="m-0 text-[clamp(32px,3.4vw,44px)] font-black leading-[1.1] tracking-[-0.01em] text-ink">Three small things that make a big difference</h2>
             </div>
             <p className="m-0 text-lg leading-[1.65]">We&apos;re not asking salon professionals to become counsellors. We help the people clients already confide in know what to look for, what to say, and where to point them.</p>
           </div>
