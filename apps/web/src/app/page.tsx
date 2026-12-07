@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Button, Eyebrow } from "@/components/Button";
-import { ArrowRight, Award, Chat, Check, Clock, Eye, Heart, Play } from "@/components/Icons";
+import { ArrowRight, Award, Chat, Eye, Heart, Play } from "@/components/Icons";
+import { ModulePreview } from "@/components/ModulePreview";
 import { PathwayTabs } from "@/components/PathwayTabs";
 import { Blob, Container, DonateBand, FaqSection, NewsSection, StatsSection, WallSection } from "@/components/Sections";
 import { VideoButton } from "@/components/VideoButton";
@@ -71,7 +72,7 @@ export default function Home() {
         </Container>
 
         {/* Video card pinned to the banner corner */}
-        <div className="pop relative z-[2] mx-6 mb-8 [animation-delay:1.6s] lg:absolute lg:bottom-7 lg:right-[max(24px,calc((100%-1200px)/2+24px))] lg:m-0">
+        <div className="pop relative z-[2] mx-6 mb-8 [animation-delay:1.6s] lg:absolute lg:bottom-7 lg:right-7 lg:m-0">
           <VideoButton ariaLabel="Watch how the training works, 52 second video" className="group flex w-full max-w-[356px] cursor-pointer items-center gap-4 rounded-3xl border-0 bg-white py-2.5 pl-2.5 pr-6 text-left font-[inherit] shadow-[0_24px_60px_rgba(69,51,87,.20),0_2px_6px_rgba(69,51,87,.06)]">
             <span className="relative block h-[95px] w-[168px] flex-none overflow-hidden rounded-2xl bg-lilac-200">
               <Image src="/images/training-video-poster.jpg" alt="" width={336} height={190} className="block h-full w-full object-cover" />
@@ -104,7 +105,7 @@ export default function Home() {
         <Blob className="-bottom-[200px] -right-40 h-[560px] w-[560px] bg-[#cdb8ea] opacity-80" />
         <Container className="relative grid items-center gap-16 [grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))]">
           <div>
-            <div className="mb-7 flex items-center gap-3.5">
+            <div className="mb-7 flex items-center justify-between gap-3.5">
               <span className="flex flex-col border-l-[3px] border-lilac-300 pl-3.5 text-[28px] font-black leading-[.95] tracking-[-0.01em] text-pink"><span>training</span><span>hub</span></span>
               <span className="inline-flex items-center gap-2 rounded-full bg-white py-1.5 pl-2.5 pr-3 text-xs font-black uppercase tracking-[.08em] text-ink"><span className="live-dot h-2 w-2 flex-none rounded-full bg-[#2e9d6b]" aria-hidden="true" />Now live</span>
             </div>
@@ -124,27 +125,7 @@ export default function Home() {
             </div>
           </div>
           <div className="relative pb-8">
-            <div className="mx-auto box-border w-full max-w-[500px] rounded-[28px] bg-white p-8 shadow-[0_30px_70px_rgba(40,25,60,.35)]">
-              <div className="mb-5 flex items-center justify-between">
-                <span className="rounded-full bg-lilac px-3 py-1.5 text-[13px] font-extrabold text-purple-dark">Module 1</span>
-                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-muted"><Clock />20 minutes</span>
-              </div>
-              <h3 className="m-0 mb-2 text-2xl font-black leading-tight text-ink">Recognising domestic abuse and responding with compassion</h3>
-              <p className="m-0 mb-6 text-[15px] text-muted">Turning everyday salon conversations into lifelines</p>
-              <div className="mb-2 flex justify-between text-sm font-extrabold"><span className="text-ink">Your progress</span><span className="text-pink">60%</span></div>
-              <div className="mb-6 h-2.5 rounded-full bg-lilac"><div className="h-full w-3/5 rounded-full bg-pink-bright" /></div>
-              <ul className="m-0 mb-6 flex list-none flex-col gap-2.5 p-0">
-                {["The different forms", "Let's clear a few things up"].map((s) => (
-                  <li key={s} className="flex items-center gap-3 text-[15px] font-bold"><span className="flex h-[26px] w-[26px] flex-none items-center justify-center rounded-full bg-purple text-white"><Check /></span>{s}</li>
-                ))}
-                <li className="-mx-3 flex items-center gap-3 rounded-[14px] bg-blush px-3 py-2.5 text-[15px] font-extrabold text-ink"><span className="h-[26px] w-[26px] flex-none rounded-full border-[2.5px] border-pink-bright" />What might you notice?</li>
-                <li className="flex items-center gap-3 text-[15px] font-bold text-muted"><span className="h-[26px] w-[26px] flex-none rounded-full border-2 border-lilac-200" />Responding with compassion</li>
-              </ul>
-              <div className="flex items-center gap-3.5 rounded-[18px] bg-lilac px-4 py-3.5">
-                <Award size={30} strokeWidth={2} className="text-purple" />
-                <p className="m-0 text-sm leading-snug"><strong className="text-ink">Certificate on completion</strong><br />For you and your salon to display</p>
-              </div>
-            </div>
+            <ModulePreview />
             <div className="absolute inset-x-0 bottom-0 flex justify-center">
               <VideoButton className="pop flex cursor-pointer items-center gap-3 whitespace-nowrap rounded-full border-0 bg-ink py-2.5 pl-2.5 pr-6 font-[inherit] text-base font-black text-white shadow-[0_18px_44px_rgba(69,51,87,.3)] [animation-delay:.6s]">
                 <span className="pulse flex h-11 w-11 items-center justify-center rounded-full bg-pink-bright text-ink-deep"><Play size={18} /></span>

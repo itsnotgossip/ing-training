@@ -48,12 +48,12 @@ export function FaqSection() {
   return (
     <section className="px-6 py-[120px]">
       <Container className="flex flex-wrap items-start gap-14">
-        <div className="max-w-[460px] flex-[1_1_300px]">
+        <div className="max-w-[540px] flex-[1_1_440px]">
           <h2 className="m-0 mb-[18px] text-[clamp(32px,3.6vw,46px)] font-black leading-[1.08] tracking-[-0.02em] text-ink">Questions about the training</h2>
           <p className="m-0 mb-7 text-lg leading-[1.65]">Can&apos;t find what you&apos;re looking for? We&apos;d love to hear from you.</p>
           <Button href="/contact/" variant="purple">Get in touch</Button>
         </div>
-        <div className="flex min-w-0 flex-[999_1_520px] flex-col gap-3">
+        <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-3">
           {faqs.map((f, i) => (
             <details key={f.q} open={i === 0} className="rounded-[20px] bg-lilac px-7">
               <summary className="flex items-center justify-between gap-4 py-6 text-[19px] font-extrabold text-ink">
@@ -82,18 +82,28 @@ export function NewsSection({ posts, title = "News & events" }: { posts: Post[];
           <Link href="/blog/" className="text-[17px] font-extrabold text-purple no-underline">All news</Link>
         </div>
         <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
-          <Link href={`/${first.slug}/`} className="card-hover relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[32px] bg-purple p-10 text-white no-underline hover:text-white">
-            <Blob className="-right-20 -top-20 h-80 w-80 bg-[#c58cc0] opacity-70 blur-[60px]" />
-            <span className="relative self-start rounded-full bg-white px-3 py-1.5 text-[13px] font-extrabold text-purple-dark">Latest</span>
-            <div className="relative">
-              <p className="m-0 mb-3 text-[15px] font-extrabold text-pink-pale">{formatDate(first.date, "month")} · {categoryLabel(first)}</p>
-              <h3 className="m-0 text-[30px] font-black leading-[1.2]">{first.title}</h3>
+          <Link href={`/${first.slug}/`} className="card-hover relative flex flex-col overflow-hidden rounded-[32px] bg-purple text-white no-underline hover:text-white">
+            {first.image && (
+              <div className="relative aspect-[16/9] w-full flex-none overflow-hidden bg-lilac-200">
+                <Image src={first.image} alt="" fill sizes="(max-width: 760px) 90vw, 580px" className="object-cover" />
+              </div>
+            )}
+            <div className="relative flex flex-1 flex-col justify-end overflow-hidden p-10 pt-8">
+              <Blob className="-right-20 -top-20 h-80 w-80 bg-[#c58cc0] opacity-70 blur-[60px]" />
+              <span className="relative mb-4 self-start rounded-full bg-white px-3 py-1.5 text-[13px] font-extrabold text-purple-dark">Latest</span>
+              <p className="relative m-0 mb-3 text-[15px] font-extrabold text-pink-pale">{formatDate(first.date, "month")} · {categoryLabel(first)}</p>
+              <h3 className="relative m-0 text-[30px] font-black leading-[1.2]">{first.title}</h3>
             </div>
           </Link>
           <div className="flex flex-col gap-4">
             {rest.slice(0, 2).map((p, i) => (
-              <Link key={p.slug} href={`/${p.slug}/`} className={`card-hover flex flex-1 items-center justify-between gap-5 rounded-[28px] px-8 py-7 text-body no-underline ${i === 0 ? "bg-blush" : "bg-lilac"}`}>
-                <div>
+              <Link key={p.slug} href={`/${p.slug}/`} className={`card-hover flex flex-1 items-center gap-5 rounded-[28px] p-4 pr-7 text-body no-underline ${i === 0 ? "bg-blush" : "bg-lilac"}`}>
+                {p.image && (
+                  <div className="relative aspect-square w-[clamp(96px,22%,150px)] flex-none self-stretch overflow-hidden rounded-[20px] bg-white">
+                    <Image src={p.image} alt="" fill sizes="150px" className="object-cover" />
+                  </div>
+                )}
+                <div className="min-w-0 flex-1 py-3">
                   <p className="m-0 mb-2 text-sm font-extrabold text-pink">{formatDate(p.date, "month")} · {categoryLabel(p)}</p>
                   <h3 className="m-0 text-[21px] font-black leading-[1.3] text-ink">{p.title}</h3>
                 </div>

@@ -14,7 +14,7 @@ export function Header() {
   const isActive = (href: string) => href.startsWith("/") && pathname.startsWith(href);
 
   return (
-    <header className="relative z-50 border-b border-line bg-white">
+    <header className="sticky top-0 z-50 border-b border-line bg-white">
       <div className="mx-auto flex max-w-[1200px] items-center gap-9 px-6 py-4">
         <Link href="/" aria-label="It's Not Gossip home" className="flex items-center">
           <Image src="/images/logo.png" alt="It's Not Gossip" width={565} height={493} priority className="h-[52px] w-auto sm:h-[60px]" />

@@ -1,10 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { site } from "@/lib/site";
 import { Close } from "./Icons";
 
-// A button that opens the "how the training works" video in a pop-up.
+// A button that opens the "how the training works" video in a pop-up. The
+// pop-up is rendered straight into <body>: the buttons sit inside animated
+// (transformed) cards, which would otherwise trap it inside the card.
 export function VideoButton({ children, className, ariaLabel }: { children: ReactNode; className?: string; ariaLabel?: string }) {
   const [open, setOpen] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -28,7 +31,7 @@ export function VideoButton({ children, className, ariaLabel }: { children: Reac
       <button ref={triggerRef} type="button" onClick={() => setOpen(true)} aria-label={ariaLabel} className={className}>
         {children}
       </button>
-      {open && (
+      {open && createPortal(
         <div role="dialog" aria-modal="true" aria-label="How the training works" className="fade-in fixed inset-0 z-[100] flex items-center justify-center p-6">
           <button type="button" aria-label="Close video" tabIndex={-1} onClick={() => setOpen(false)} className="absolute inset-0 cursor-pointer border-0 bg-[rgba(46,33,64,.82)]" />
           <div className="rise relative w-full max-w-[1040px]">
@@ -45,7 +48,8 @@ export function VideoButton({ children, className, ariaLabel }: { children: Reac
               <a href={site.trainingUrl} className="rounded-full bg-pink-bright px-[26px] py-3.5 text-base font-black text-ink-deep no-underline hover:text-ink-deep">Start free training</a>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

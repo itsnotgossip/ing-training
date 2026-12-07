@@ -4,9 +4,9 @@ import { useState } from "react";
 import { site } from "@/lib/site";
 import { Button } from "./Button";
 
-const tabs = ["I'm worried about myself", "I'm worried about someone", "I work in a salon"];
+const tabs = ["I work in a salon", "I'm worried about myself", "I'm worried about someone"];
 
-export function PathwayTabs({ initial = 2 }: { initial?: number }) {
+export function PathwayTabs({ initial = 0 }: { initial?: number }) {
   const [tab, setTab] = useState(initial);
 
   return (
@@ -30,7 +30,7 @@ export function PathwayTabs({ initial = 2 }: { initial?: number }) {
 
       <div role="tabpanel" id={`pathway-panel-${tab}`} aria-labelledby={`pathway-tab-${tab}`} className="rounded-[36px] border-2 border-line bg-white p-[clamp(28px,4vw,56px)] shadow-[0_24px_60px_rgba(69,51,87,.08)]">
         <div className="grid items-center gap-12 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
-          {tab === 0 && (
+          {tab === 1 && (
             <>
               <div>
                 <h3 className="m-0 mb-4 text-[32px] font-black leading-tight text-ink">You&apos;re not alone, and it&apos;s not your fault</h3>
@@ -48,7 +48,7 @@ export function PathwayTabs({ initial = 2 }: { initial?: number }) {
               </div>
             </>
           )}
-          {tab === 1 && (
+          {tab === 2 && (
             <>
               <div>
                 <h3 className="m-0 mb-4 text-[32px] font-black leading-tight text-ink">Helping someone you care about</h3>
@@ -65,7 +65,7 @@ export function PathwayTabs({ initial = 2 }: { initial?: number }) {
               </ol>
             </>
           )}
-          {tab === 2 && (
+          {tab === 0 && (
             <>
               <div>
                 <h3 className="m-0 mb-4 text-[32px] font-black leading-tight text-ink">Your clients already trust you</h3>

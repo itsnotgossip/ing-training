@@ -47,6 +47,8 @@ details[open] .faq-plus { transform: rotate(45deg); }
 @keyframes fadeIn { from { opacity: 0 } to { opacity: 1 } }
 @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.97) } to { opacity: 1; transform: none } }
 
+@keyframes tickPop { 0% { transform: scale(.3); opacity: 0 } 60% { transform: scale(1.25); opacity: 1 } 100% { transform: none } }
+.tick-pop { display: inline-flex; animation: tickPop .45s cubic-bezier(.2,.8,.2,1) both; }
 .pop { animation: popIn .7s cubic-bezier(.2,.8,.2,1) both; }
 .float { animation: floaty 6s ease-in-out infinite; }
 .stat-layer { position: absolute; inset: 0; opacity: 0; animation: statCycle 16s ease-in-out infinite both; }
@@ -60,7 +62,7 @@ details[open] .faq-plus { transform: rotate(45deg); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pop, .float, .stat-layer, .wall-logo, .pulse, .live-dot, .fade-in, .rise { animation: none !important; }
+  .pop, .float, .stat-layer, .wall-logo, .pulse, .live-dot, .fade-in, .rise, .tick-pop { animation: none !important; }
   .stat-layer { display: none; } .stat-layer.s1 { display: block; }
 }
 
