@@ -8,7 +8,7 @@ const linkCls = "text-lilac-200 no-underline hover:text-white";
 export function Footer() {
   return (
     <footer className="bg-ink px-6 pb-8 pt-[72px] text-lilac-200">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-[1152px]">
         <div className="grid gap-x-16 gap-y-10 border-b border-white/15 pb-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.45fr)]">
           <div className="max-w-[420px]">
             <Image src="/images/logo-white.png" alt="It's Not Gossip" width={565} height={493} className="mb-6 h-16 w-auto" />

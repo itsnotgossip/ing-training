@@ -16,10 +16,10 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-lilac lg:min-h-[646px]">
+      <section className="relative overflow-hidden bg-lilac px-6 lg:min-h-[646px]">
         <Blob className="-right-[180px] -top-[220px] h-[640px] w-[640px] bg-[#d9c8ee] opacity-90" />
         <Blob className="-bottom-[220px] -left-40 h-[520px] w-[520px] bg-[#f1c4e0] opacity-85" />
-        <Container className="relative flex flex-wrap items-center gap-14 px-6 pb-10 pt-16 lg:pb-32">
+        <Container className="relative flex flex-wrap items-center gap-14 pb-10 pt-16 lg:pb-32">
           <div className="min-w-0 flex-[1_1_600px]">
             <p className="m-0 mb-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-extrabold uppercase tracking-[.04em] text-pink">
               <Heart /> A Cheshire &amp; Merseyside charity
@@ -72,7 +72,7 @@ export default function Home() {
         </Container>
 
         {/* Video card pinned to the banner corner */}
-        <div className="pop relative z-[2] mx-6 mb-8 [animation-delay:1.6s] lg:absolute lg:bottom-7 lg:right-7 lg:m-0">
+        <div className="pop relative z-[2] mb-8 [animation-delay:1.6s] lg:absolute lg:bottom-7 lg:right-7 lg:m-0">
           <VideoButton ariaLabel="Watch how the training works, 52 second video" className="group flex w-full max-w-[356px] cursor-pointer items-center gap-4 rounded-3xl border-2 border-solid border-transparent bg-white transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-purple hover:shadow-[0_30px_70px_rgba(69,51,87,.26),0_2px_6px_rgba(69,51,87,.06)] py-2.5 pl-2.5 pr-6 text-left font-[inherit] shadow-[0_24px_60px_rgba(69,51,87,.20),0_2px_6px_rgba(69,51,87,.06)]">
             <span className="relative block h-[95px] w-[168px] flex-none overflow-hidden rounded-2xl bg-lilac-200">
               <Image src="/images/training-video-poster.jpg" alt="" width={336} height={190} className="block h-full w-full object-cover" />

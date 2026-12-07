@@ -8,7 +8,7 @@ import { CountUp } from "./CountUp";
 import { ArrowRight, Award, Heart, Plus, Scissors } from "./Icons";
 
 export const Container = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
-  <div className={`mx-auto max-w-[1200px] ${className}`}>{children}</div>
+  <div className={`mx-auto max-w-[1152px] ${className}`}>{children}</div>
 );
 
 const H2 = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
@@ -80,19 +80,17 @@ export function NewsSection({ posts, title = "News & events" }: { posts: Post[];
       <Container>
         <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
           <h2 className="m-0 text-[clamp(32px,3.6vw,46px)] font-black leading-[1.08] tracking-[-0.02em] text-ink">{title}</h2>
-          <Link href="/blog/" className="text-[17px] font-extrabold text-purple no-underline">All news</Link>
+          <Link href="/blog/" className="group inline-flex items-center gap-2 text-[17px] font-extrabold text-purple no-underline">All news <ArrowRight className="transition-transform group-hover:translate-x-1" /></Link>
         </div>
         <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
-          <Link href={`/${first.slug}/`} className="card-hover relative flex min-h-[340px] flex-col overflow-hidden rounded-[32px] bg-purple p-3 text-white no-underline hover:text-white">
+          <Link href={`/${first.slug}/`} className="card-hover relative flex flex-col overflow-hidden rounded-[32px] bg-purple p-3 text-white no-underline hover:text-white">
             <Blob className="-right-20 -top-20 h-80 w-80 bg-[#c58cc0] opacity-70 blur-[60px]" />
-            {first.image && (
-              <div className="relative h-[150px] w-full flex-none overflow-hidden rounded-[22px] bg-lilac-200">
-                <Image src={first.image} alt="" fill sizes="(max-width: 760px) 90vw, 560px" className="object-cover" />
-              </div>
-            )}
-            <div className="relative flex flex-1 flex-col justify-end px-7 pb-7 pt-6">
-              <span className="mb-4 self-start rounded-full bg-white px-3 py-1.5 text-[13px] font-extrabold text-purple-dark">Latest</span>
-              <p className="m-0 mb-3 text-[15px] font-extrabold text-pink-pale">{formatDate(first.date, "month")} · {categoryLabel(first)}</p>
+            <div className="relative h-[170px] w-full flex-none overflow-hidden rounded-[22px] bg-lilac-200">
+              {first.image && <Image src={first.image} alt="" fill sizes="(max-width: 760px) 90vw, 560px" className="object-cover" />}
+              <span className="absolute left-3.5 top-3.5 rounded-full bg-white px-3 py-1.5 text-[13px] font-extrabold text-purple-dark shadow-[0_4px_12px_rgba(46,33,64,.18)]">Latest</span>
+            </div>
+            <div className="relative px-5 pb-5 pt-5">
+              <p className="m-0 mb-2 text-[15px] font-extrabold text-pink-pale">{formatDate(first.date, "month")} · {categoryLabel(first)}</p>
               <h3 className="m-0 text-[26px] font-black leading-[1.2]">{first.title}</h3>
             </div>
           </Link>
@@ -100,8 +98,8 @@ export function NewsSection({ posts, title = "News & events" }: { posts: Post[];
             {rest.slice(0, 2).map((p, i) => (
               <Link key={p.slug} href={`/${p.slug}/`} className={`card-hover flex flex-1 items-center gap-5 rounded-[28px] p-3 pr-7 text-body no-underline ${i === 0 ? "bg-blush" : "bg-lilac"}`}>
                 {p.image && (
-                  <div className="relative h-24 w-24 flex-none overflow-hidden rounded-[20px] bg-white">
-                    <Image src={p.image} alt="" fill sizes="96px" className="object-cover" />
+                  <div className="relative aspect-square h-full min-h-24 flex-none overflow-hidden rounded-[20px] bg-white">
+                    <Image src={p.image} alt="" fill sizes="200px" className="object-cover" />
                   </div>
                 )}
                 <div className="min-w-0 flex-1 py-2">
@@ -149,7 +147,7 @@ const bubbles: [left: number, top: number, size: number, opacity: number, drift:
 export function WallSection({ standalone = false }: { standalone?: boolean }) {
   return (
     <section className={standalone ? "px-6 pb-24" : "px-6 pt-[120px]"}>
-      <div className="relative mx-auto flex min-h-[680px] max-w-[1320px] items-center justify-center overflow-hidden rounded-[48px] bg-lilac px-6 py-24">
+      <div className="relative mx-auto flex min-h-[680px] items-center justify-center overflow-hidden rounded-[48px] bg-lilac px-6 py-24">
         <div aria-hidden="true" className="absolute inset-0">
           {bubbles.map(([left, top, size, opacity, drift, dur, delay, mobile, pink], i) => {
             const salon = wallSalons[i];
@@ -187,10 +185,10 @@ export function WallSection({ standalone = false }: { standalone?: boolean }) {
 // Banner at the top of inner pages: eyebrow, title, intro and illustration.
 export function PageBanner({ eyebrow, title, introHtml, image, children }: { eyebrow?: string; title: string; introHtml?: string; image?: string; children?: ReactNode }) {
   return (
-    <section className="relative overflow-hidden bg-lilac">
+    <section className="relative overflow-hidden bg-lilac px-6">
       <Blob className="-right-[180px] -top-[220px] h-[640px] w-[640px] bg-[#d9c8ee] opacity-90" />
       <Blob className="-bottom-[220px] -left-40 h-[520px] w-[520px] bg-[#f1c4e0] opacity-85" />
-      <Container className="relative flex flex-wrap items-center gap-14 px-6 py-16 md:py-20">
+      <Container className="relative flex flex-wrap items-center gap-14 py-16 md:py-20">
         <div className="min-w-0 flex-[1_1_560px]">
           {eyebrow && (
             <p className="m-0 mb-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-extrabold uppercase tracking-[.04em] text-pink">
