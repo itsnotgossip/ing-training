@@ -10,15 +10,41 @@ inside `apps/`: `next dev` rewrites those and anything added there is lost.
 This one repository holds two separate websites, each deployed on its own:
 
 - `apps/training`: the training platform, live at
-  https://training.itsnotgossip.org. Almost all changes happen here.
-- `apps/web`: the new main It's Not Gossip website. It is still a placeholder
-  while the redesign is prepared; the live https://www.itsnotgossip.org is
-  still WordPress. Don't build it out unless asked.
+  https://training.itsnotgossip.org.
+- `apps/web`: the new main It's Not Gossip website, replacing WordPress.
+  It is **not live yet**: https://www.itsnotgossip.org is still WordPress until
+  the switch-over. Until then, changes to `apps/web` don't affect the real site.
 - `packages/`: code shared by both sites (empty for now).
 - `supabase/`: the database both sites use.
 
 Content for both sites is edited here through Claude Code; there is no
 separate content management system.
+
+## Editing the main website (`apps/web`)
+
+Words live in Markdown files, so most edits never touch code:
+
+- `apps/web/content/pages/`: About, Get Involved, Wall of Solidarity, Privacy
+  Policy and the three Get Support guides. Text above `<!-- end intro -->`
+  shows in the purple banner at the top; the rest is the page body.
+- `apps/web/content/posts/`: news posts, one file each. The file name is the
+  web address (`why-were-called-its-not-gossip.md` is
+  `/why-were-called-its-not-gossip/`). To add a post, copy one, change the
+  top section (title, date, categories, image, description) and the words.
+- `apps/web/content/team/`: one file per team member on the About page.
+- `apps/web/src/lib/site.ts`: phone, email, donate link, menu, the statistics,
+  the FAQs, the About page goals, and salons on the Wall of Solidarity.
+- `apps/web/public/images/`: pictures. Put new ones in `images/content/`.
+
+The homepage words, and the "What best describes you?" boxes, are in
+`apps/web/src/app/page.tsx` and `apps/web/src/components/PathwayTabs.tsx`.
+
+Keep existing web addresses working: they are linked from social media and
+search results. If a page or post must be renamed or removed, add a redirect
+in `apps/web/next.config.ts`.
+
+The Quick exit button and the helpline bar appear on every page for safety.
+Don't remove them.
 
 ## Who you are working with
 
@@ -40,7 +66,7 @@ plainly. Don't try to force anything through.
 
 If the dev server isn't running, start it with `npm run dev` from the
 repository root so the change can be checked at http://localhost:3000. For the
-main website, use `npm run dev:web` and http://localhost:3001.
+main website, use `npm run dev:web` and http://localhost:3002.
 
 The secrets file `.env.local` belongs in `apps/training/`. If you find one in
 the repository root instead (left from before the reorganisation), move it into

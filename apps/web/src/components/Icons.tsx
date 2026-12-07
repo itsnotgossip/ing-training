@@ -1,0 +1,55 @@
+// Simple line icons used across the site (decorative unless labelled).
+type P = { size?: number; className?: string; strokeWidth?: number };
+const base = (size: number) => ({ width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true });
+
+export const ArrowRight = ({ size = 18, className, strokeWidth = 2.5 }: P) => (
+  <svg {...base(size)} strokeWidth={strokeWidth} className={className}><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+);
+export const Close = ({ size = 14, className, strokeWidth = 3 }: P) => (
+  <svg {...base(size)} strokeWidth={strokeWidth} className={className}><path d="M18 6 6 18M6 6l12 12" /></svg>
+);
+export const Heart = ({ size = 16, className }: P) => (
+  <svg {...base(size)} strokeWidth={2.2} className={className}><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z" /></svg>
+);
+export const User = ({ size = 24, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" /></svg>
+);
+export const Award = ({ size = 24, className, strokeWidth = 2.2 }: P) => (
+  <svg {...base(size)} strokeWidth={strokeWidth} className={className}><circle cx="12" cy="9" r="6" /><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8" /></svg>
+);
+export const Clock = ({ size = 16, className }: P) => (
+  <svg {...base(size)} strokeWidth={2.2} className={className}><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+);
+export const Check = ({ size = 14, className }: P) => (
+  <svg {...base(size)} strokeWidth={3} className={className}><path d="M20 6 9 17l-5-5" /></svg>
+);
+export const Plus = ({ size = 16, className }: P) => (
+  <svg {...base(size)} strokeWidth={3} className={className}><path d="M12 5v14M5 12h14" /></svg>
+);
+export const Eye = ({ size = 30, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></svg>
+);
+export const Chat = ({ size = 30, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><path d="M4 5h16v11H9l-5 4z" /><path d="M9 10h6" /></svg>
+);
+export const Scissors = ({ size = 24, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12" /></svg>
+);
+export const Phone = ({ size = 22, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z" /></svg>
+);
+export const Mail = ({ size = 22, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+);
+export const Facebook = ({ size = 18, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
+);
+export const Instagram = ({ size = 18, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".5" /></svg>
+);
+export const Menu = ({ size = 24, className }: P) => (
+  <svg {...base(size)} strokeWidth={2.5} className={className}><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+);
+export const Play = ({ size = 16, className }: P) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}><path d="M8 5v14l11-7z" /></svg>
+);

@@ -9,6 +9,27 @@ const nextConfig: NextConfig = {
     root: repoRoot,
   },
   outputFileTracingRoot: repoRoot,
+
+  // WordPress addresses all end in a slash (/about/), so keep them that way.
+  trailingSlash: true,
+
+  images: {
+    qualities: [75],
+  },
+
+  // Old WordPress addresses that no longer have their own page.
+  async redirects() {
+    return [
+      { source: "/home/", destination: "/", permanent: true },
+      { source: "/category/:path*", destination: "/blog/", permanent: true },
+      { source: "/tag/:path*", destination: "/blog/", permanent: true },
+      { source: "/author/:path*", destination: "/about/", permanent: true },
+      { source: "/team/:path*", destination: "/about/", permanent: true },
+      { source: "/feed/", destination: "/blog/", permanent: false },
+      { source: "/wp-admin/:path*", destination: "/", permanent: false },
+      { source: "/wp-login.php", destination: "/", permanent: false },
+    ];
+  },
 };
 
 export default nextConfig;

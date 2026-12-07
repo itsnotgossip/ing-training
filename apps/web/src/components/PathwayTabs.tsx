@@ -1,0 +1,97 @@
+"use client";
+
+import { useState } from "react";
+import { site } from "@/lib/site";
+import { Button } from "./Button";
+
+const tabs = ["I'm worried about myself", "I'm worried about someone", "I work in a salon"];
+
+export function PathwayTabs({ initial = 2 }: { initial?: number }) {
+  const [tab, setTab] = useState(initial);
+
+  return (
+    <div>
+      <div role="tablist" aria-label="Choose what describes you" className="mx-auto mb-8 flex w-fit max-w-full flex-wrap justify-center gap-2 rounded-[28px] bg-lilac p-2 sm:rounded-full">
+        {tabs.map((label, i) => (
+          <button
+            key={label}
+            type="button"
+            role="tab"
+            id={`pathway-tab-${i}`}
+            aria-selected={tab === i}
+            aria-controls={`pathway-panel-${i}`}
+            onClick={() => setTab(i)}
+            className={`cursor-pointer rounded-full border-0 px-6 py-3.5 text-base font-extrabold ${tab === i ? "bg-purple text-white shadow-[0_8px_20px_rgba(126,99,156,.3)]" : "bg-transparent text-purple-dark hover:bg-white/60"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      <div role="tabpanel" id={`pathway-panel-${tab}`} aria-labelledby={`pathway-tab-${tab}`} className="rounded-[36px] border-2 border-line bg-white p-[clamp(28px,4vw,56px)] shadow-[0_24px_60px_rgba(69,51,87,.08)]">
+        <div className="grid items-center gap-12 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
+          {tab === 0 && (
+            <>
+              <div>
+                <h3 className="m-0 mb-4 text-[32px] font-black leading-tight text-ink">You&apos;re not alone, and it&apos;s not your fault</h3>
+                <p className="m-0 mb-7 text-lg leading-[1.65]">Specialist services can talk things through with you in confidence, whenever you&apos;re ready. If you&apos;re in danger right now, call 999. If you can&apos;t speak, press 55.</p>
+                <div className="flex flex-wrap gap-3">
+                  <Button href="/get-support/im-worried-about-myself/" variant="purple">Find support near you</Button>
+                  <Button href="/get-support/" variant="lilac">All support options</Button>
+                </div>
+              </div>
+              <div className="rounded-[28px] bg-ink p-8 text-white">
+                <p className="m-0 mb-1.5 text-sm font-extrabold uppercase tracking-[.06em] text-pink-pale">Free, 24/7, confidential</p>
+                <p className="m-0 mb-1 text-lg font-bold">{site.helpline.name}</p>
+                <a href={`tel:${site.helpline.tel}`} className="mb-[18px] block text-[40px] font-black tracking-[-0.01em] text-white no-underline hover:text-pink-pale">{site.helpline.number}</a>
+                <p className="m-0 text-[15px] leading-relaxed text-lilac-200">Use the Quick exit button on any page to leave this site straight away.</p>
+              </div>
+            </>
+          )}
+          {tab === 1 && (
+            <>
+              <div>
+                <h3 className="m-0 mb-4 text-[32px] font-black leading-tight text-ink">Helping someone you care about</h3>
+                <p className="m-0 mb-7 text-lg leading-[1.65]">You don&apos;t need to have all the answers. Listening without judgement and knowing where to point them can mean more than you think.</p>
+                <Button href="/get-support/worried-about-someone/" variant="purple">How to help someone</Button>
+              </div>
+              <ol className="m-0 grid list-none gap-3 p-0">
+                {["Notice the signs", "Listen and believe them", "Share where to get help"].map((s, i) => (
+                  <li key={s} className="flex items-center gap-3.5 rounded-[20px] bg-lilac px-5 py-[18px] text-[17px] font-bold text-ink">
+                    <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white font-black text-purple">{i + 1}</span>
+                    {s}
+                  </li>
+                ))}
+              </ol>
+            </>
+          )}
+          {tab === 2 && (
+            <>
+              <div>
+                <h3 className="m-0 mb-4 text-[32px] font-black leading-tight text-ink">Your clients already trust you</h3>
+                <p className="m-0 mb-7 text-lg leading-[1.65]">Our free online training helps hairdressers, barbers, beauty therapists and nail technicians recognise the signs and respond safely. No intervening, just listening and signposting.</p>
+                <div className="flex flex-wrap gap-3">
+                  <Button href={site.trainingUrl}>Start free training</Button>
+                  <Button href="/get-support/salon-professionals/" variant="lilac">If a client opens up</Button>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                {[
+                  ["20", "minutes, online", "pink"],
+                  ["£0", "free for salons", "purple"],
+                  ["Any", "device, any time", "purple"],
+                  ["1", "certificate to display", "pink"],
+                ].map(([n, l, c]) => (
+                  <div key={l} className={`rounded-[20px] p-[22px] ${c === "pink" ? "bg-blush" : "bg-lilac"}`}>
+                    <p className={`m-0 text-[30px] font-black ${c === "pink" ? "text-pink" : "text-purple"}`}>{n}</p>
+                    <p className="m-0 mt-1 text-[15px] font-bold">{l}</p>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

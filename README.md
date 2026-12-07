@@ -12,7 +12,7 @@ later, code:
 | Folder | What | Live at |
 |--------|------|---------|
 | `apps/training` | The training platform | training.itsnotgossip.org |
-| `apps/web` | The new main website (placeholder until the redesign) | not yet; www is still WordPress |
+| `apps/web` | The new main website, replacing WordPress. Content is Markdown in `apps/web/content/` | not yet; www is still WordPress |
 | `packages/` | Shared code, such as brand UI and Supabase helpers | |
 | `supabase/` | Database schema, shared by both apps | |
 
@@ -74,7 +74,7 @@ Things worth knowing before changing any of it:
 export PATH="$HOME/.local/node/bin:$PATH"   # only needed if Node is installed here
 npm install          # once, from the repository root
 npm run dev          # training on http://localhost:3000
-npm run dev:web      # main website on http://localhost:3001
+npm run dev:web      # main website on http://localhost:3002
 ```
 
 The training app requires `apps/training/.env.local` with the Supabase URL and
