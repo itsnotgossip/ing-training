@@ -4,12 +4,9 @@ eyebrow: "Find Support"
 image: "/images/content/6-1000x686.png"
 services: all
 ---
+**Abuse doesn’t always look the way people expect. It isn’t always physical: it can be quiet, gradual and confusing, and hard to name, especially when you love someone.**
 
-**Abuse doesn’t always look the way people expect.**
-
-It isn’t always physical. It can be quiet, gradual, and confusing, and it can be hard to name, especially when you love someone.
-
-If you’re here because something doesn’t feel right, but you’re not quite sure, that’s okay. You don’t need to have all the answers before you reach out. You just need to take one small step.
+If something doesn’t feel right but you’re not quite sure, that’s okay. You don’t need to have all the answers before you reach out. You just need to take one small step.
 
 <!-- end intro -->
 

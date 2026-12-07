@@ -8,10 +8,9 @@ services:
   - id: womens-aid
     description: "Practical information about how to support someone you’re worried about, including what to say and what to avoid."
 ---
-
 **Watching someone you care about struggle, and not knowing what to do, is one of the hardest feelings there is.**
 
-You don’t need to be certain it’s abuse. You don’t need to have all the answers. And you don’t need to fix it. What you can do is be there, and know where to point someone when they’re ready.
+You don’t need to be certain it’s abuse, have all the answers or fix it. What you can do is be there, and know where to point someone when they’re ready.
 
 <!-- end intro -->
 

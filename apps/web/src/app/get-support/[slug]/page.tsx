@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { buttonBase, buttonStyles, Eyebrow } from "@/components/Button";
 import { ArrowDown } from "@/components/Icons";
+import { ScrollLink } from "@/components/ScrollLink";
 import { Container, ContentWithSidebar, EmergencyPanel, PageBanner, StaySafeCard, TrainingCard } from "@/components/Sections";
 import { SupportDirectory } from "@/components/Support";
 import { getPage, getSupportServices } from "@/lib/content";
@@ -39,9 +40,9 @@ export default async function SupportPage({ params }: Props) {
     <>
       <PageBanner eyebrow={page.eyebrow} title={page.title} introHtml={page.introHtml} image={page.image}>
         {listed.length > 0 && (
-          <a href="#services" className={`${buttonBase} ${buttonStyles.pink} mt-8`}>
+          <ScrollLink to="services" className={`${buttonBase} ${buttonStyles.pink} mt-8`}>
             Find support services <ArrowDown />
-          </a>
+          </ScrollLink>
         )}
       </PageBanner>
       <ContentWithSidebar html={page.html} prose="guide" before={<EmergencyPanel />} aside={<><StaySafeCard /><TrainingCard /></>} />

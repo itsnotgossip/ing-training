@@ -6,12 +6,9 @@ services:
   - id: national-domestic-abuse-helpline
   - id: womens-aid
 ---
+**People tell you things they don’t tell anyone else. In the chair, real conversations happen, and sometimes they touch on something more serious.**
 
-**People tell you things they don’t tell anyone else.**
-
-In the chair, in a relaxed and trusted space, real conversations happen – and sometimes those conversations touch on something more serious. A throwaway comment about a partner. A joke that doesn’t quite land. Someone who seems different today.
-
-You’ve probably noticed things over the years and wondered what to do with them. **This page is here to help**.
+A throwaway comment about a partner. A joke that doesn’t quite land. Someone who seems different today. If you’ve noticed things like this and wondered what to do with them, this page is here to help.
 
 <!-- end intro -->
 
