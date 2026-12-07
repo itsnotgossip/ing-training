@@ -29,7 +29,7 @@ export default function GetSupport() {
             <div>
               <Eyebrow>We need your help</Eyebrow>
               <h2 className="m-0 mb-4 text-[clamp(28px,3vw,38px)] font-black leading-[1.1] text-ink">Would you like to support this cause?</h2>
-              <p className="m-0 mb-7 text-lg leading-[1.65]">Find out more about who we are and how you can get involved.</p>
+              <p className="m-0 mb-7 text-lg leading-[1.55]">Find out more about who we are and how you can get involved.</p>
               <div className="mb-8 flex flex-wrap justify-center gap-3">
                 <Button href="/about/" variant="purple">About us</Button>
                 <Button href="/get-involved/" variant="lilac">Get involved</Button>

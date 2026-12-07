@@ -46,7 +46,7 @@ export default async function SupportPage({ params }: Props) {
               <h2 className="m-0 mb-3 text-[clamp(32px,3.4vw,44px)] font-black leading-[1.1] tracking-[-0.01em] text-ink">
                 {page.services === "all" ? "Support services" : "Where to get help"}
               </h2>
-              <p className="m-0 text-lg leading-[1.65]">On a phone, tap a number to call. If you are in immediate danger, always call 999.</p>
+              <p className="m-0 text-lg leading-[1.55]">On a phone, tap a number to call. If you are in immediate danger, always call 999.</p>
             </div>
             <SupportDirectory areas={areas} services={listed} />
           </Container>

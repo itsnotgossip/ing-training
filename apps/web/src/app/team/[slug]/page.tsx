@@ -40,7 +40,7 @@ export default async function TeamMemberPage({ params }: Props) {
     <>
       <SplitBanner eyebrow="Meet the team" title={member.name} image={member.image} imageClassName="object-top">
         {member.role && <p className="m-0 mt-3 text-xl font-extrabold text-pink">{member.role}</p>}
-        <p className="m-0 mt-5 max-w-[520px] text-lg leading-[1.6]">{snippet(member.summaryHtml)}</p>
+        <p className="m-0 mt-5 max-w-[520px] text-lg leading-[1.5]">{snippet(member.summaryHtml)}</p>
       </SplitBanner>
       <section className="px-6 py-20 md:py-24">
         <Container>

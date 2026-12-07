@@ -72,7 +72,7 @@ export function JoinWallButton({ join, variant = "purple", label = "Add your sal
         <Modal title="Join the Wall of Solidarity" onClose={() => setOpen(false)} width="max-w-[640px]">
           <div className="rounded-[32px] bg-white p-7 shadow-[0_40px_90px_rgba(0,0,0,.3)] md:p-10">
             <h2 className="m-0 mb-3 text-[clamp(26px,3vw,34px)] font-black leading-[1.1] tracking-[-0.01em] text-ink">{join.heading}</h2>
-            <p className="m-0 mb-6 text-[17px] leading-[1.6]">{join.text}</p>
+            <p className="m-0 mb-6 text-[17px] leading-[1.5]">{join.text}</p>
             <JoinSteps steps={join.steps} compact />
             <p className="m-0 my-6 rounded-2xl bg-blush px-5 py-4 text-[15px] font-bold leading-snug text-ink">{join.next}</p>
             <JoinActions />

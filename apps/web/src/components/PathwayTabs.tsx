@@ -79,7 +79,7 @@ export function PathwayTabs({ initial = 0, onSupportPage = false }: { initial?: 
             <>
               <div>
                 <h3 className="m-0 mb-4 text-[32px] font-black leading-tight text-ink">You&apos;re not alone, and it&apos;s not your fault</h3>
-                <p className="m-0 mb-7 text-lg leading-[1.65]">Specialist services can talk things through with you in confidence, whenever you&apos;re ready. If you&apos;re in danger right now, call 999. If you can&apos;t speak, press 55.</p>
+                <p className="m-0 mb-7 text-lg leading-[1.55]">Specialist services can talk things through with you in confidence, whenever you&apos;re ready. If you&apos;re in danger right now, call 999. If you can&apos;t speak, press 55.</p>
                 <div className="flex flex-wrap gap-3">
                   <Button href="/get-support/im-worried-about-myself/" variant="purple">Find support near you</Button>
                   {!onSupportPage && <Button href="/get-support/" variant="lilac">All support options</Button>}
@@ -97,7 +97,7 @@ export function PathwayTabs({ initial = 0, onSupportPage = false }: { initial?: 
             <>
               <div>
                 <h3 className="m-0 mb-4 text-[32px] font-black leading-tight text-ink">Helping someone you care about</h3>
-                <p className="m-0 mb-7 text-lg leading-[1.65]">You don&apos;t need to have all the answers. Listening without judgement and knowing where to point them can mean more than you think.</p>
+                <p className="m-0 mb-7 text-lg leading-[1.55]">You don&apos;t need to have all the answers. Listening without judgement and knowing where to point them can mean more than you think.</p>
                 <Button href="/get-support/worried-about-someone/" variant="purple">How to help someone</Button>
               </div>
               <ol className="m-0 grid list-none gap-3 p-0">
@@ -114,7 +114,7 @@ export function PathwayTabs({ initial = 0, onSupportPage = false }: { initial?: 
             <>
               <div>
                 <h3 className="m-0 mb-4 text-[32px] font-black leading-tight text-ink">Your clients already trust you</h3>
-                <p className="m-0 mb-7 text-lg leading-[1.65]">Our free online training helps hairdressers, barbers, beauty therapists and nail technicians recognise the signs and respond safely. No intervening, just listening and signposting.</p>
+                <p className="m-0 mb-7 text-lg leading-[1.55]">Our free online training helps hairdressers, barbers, beauty therapists and nail technicians recognise the signs and respond safely. No intervening, just listening and signposting.</p>
                 <div className="flex flex-wrap gap-3">
                   <Button href={site.trainingUrl}>Start free training <ArrowRight /></Button>
                   <Button href="/get-support/salon-professionals/" variant="lilac">If a client opens up</Button>

@@ -49,7 +49,7 @@ export function WallAbout({ wall }: { wall: Wall }) {
         <div>
           <Eyebrow>What it is</Eyebrow>
           <h2 className="m-0 mb-6 text-[clamp(32px,3.4vw,44px)] font-black leading-[1.1] tracking-[-0.01em] text-ink">{wall.aboutHeading}</h2>
-          <div className="text-lg leading-[1.7] [&_p]:m-0 [&_p+p]:mt-4 [&_strong]:text-ink" dangerouslySetInnerHTML={{ __html: wall.html }} />
+          <div className="text-lg leading-[1.6] [&_p]:m-0 [&_p+p]:mt-4 [&_strong]:text-ink" dangerouslySetInnerHTML={{ __html: wall.html }} />
         </div>
         <ul className="m-0 flex list-none flex-col gap-4 p-0">
           {wall.points.map((p) => (
@@ -57,7 +57,7 @@ export function WallAbout({ wall }: { wall: Wall }) {
               <span className="flex h-12 w-12 flex-none items-center justify-center rounded-full bg-white text-pink">{pointIcons[p.icon] ?? <Heart size={22} />}</span>
               <span className="flex flex-col gap-1">
                 <span className="text-lg font-extrabold leading-snug text-ink">{p.title}</span>
-                <span className="text-base leading-[1.6]">{p.text}</span>
+                <span className="text-base leading-[1.5]">{p.text}</span>
               </span>
             </li>
           ))}
@@ -76,7 +76,7 @@ function SalonCard({ salon, index }: { salon: WallSalon; index: number }) {
       </span>
       <h3 className="m-0 text-lg font-extrabold leading-snug text-ink">{salon.name}</h3>
       {detail && <span className="mt-1 text-[15px] font-bold text-muted">{detail}</span>}
-      {salon.quote && <p className="m-0 mt-4 text-base leading-[1.6]">“{salon.quote}”</p>}
+      {salon.quote && <p className="m-0 mt-4 text-base leading-[1.5]">“{salon.quote}”</p>}
       {salon.url && (
         <a href={salon.url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[15px] font-extrabold no-underline">
           {salon.url.includes("instagram.com") ? "See them on Instagram" : salon.url.includes("facebook.com") ? "See them on Facebook" : "Visit their website"} <ArrowRight size={14} />
@@ -131,7 +131,7 @@ export function JoinSection({ wall }: { wall: Wall }) {
         <div className="lg:sticky lg:top-[124px]">
           <Eyebrow>How to join</Eyebrow>
           <h2 className="m-0 mb-5 text-[clamp(32px,3.4vw,44px)] font-black leading-[1.1] tracking-[-0.01em] text-ink">{join.heading}</h2>
-          <p className="m-0 mb-8 text-lg leading-[1.7]">{join.text}</p>
+          <p className="m-0 mb-8 text-lg leading-[1.6]">{join.text}</p>
           <JoinActions />
         </div>
         <div>
@@ -189,7 +189,7 @@ export function WallSection({ wall, hero = false }: { wall: Wall; hero?: boolean
           <Heading className="m-0 mb-5 text-[clamp(38px,4.6vw,60px)] font-black leading-[1.02] tracking-[-0.02em] text-ink">
             {hero ? wall.title : "Join the Wall of Solidarity"}
           </Heading>
-          <div className="mb-8 text-[19px] leading-[1.65] [&_p]:m-0" dangerouslySetInnerHTML={{ __html: wall.introHtml }} />
+          <div className="mb-8 text-[19px] leading-[1.55] [&_p]:m-0" dangerouslySetInnerHTML={{ __html: wall.introHtml }} />
           <div className="flex flex-wrap justify-center gap-3">
             <JoinWallButton join={wall.join} />
             <Button href={hero ? "#salons" : "/wall-of-solidarity/#salons"} variant="white">See the salons</Button>

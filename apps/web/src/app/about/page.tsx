@@ -21,7 +21,7 @@ export default function About() {
               <div className="mb-12 max-w-[720px]">
                 <Eyebrow>What we do</Eyebrow>
                 <h2 className="m-0 mb-4 text-[clamp(32px,3.4vw,44px)] font-black leading-[1.1] text-ink">Our goals</h2>
-                <p className="m-0 text-lg leading-[1.65]">We work alongside salon professionals and community partners to build awareness, share knowledge and encourage confident and compassionate responses to domestic abuse.</p>
+                <p className="m-0 text-lg leading-[1.55]">We work alongside salon professionals and community partners to build awareness, share knowledge and encourage confident and compassionate responses to domestic abuse.</p>
               </div>
               <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr))]">
                 {goals.map((g, i) => (

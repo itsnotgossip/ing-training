@@ -51,7 +51,7 @@ export function FaqSection() {
       <Container className="flex flex-wrap items-start gap-14">
         <div className="max-w-[540px] flex-[1_1_440px]">
           <h2 className="m-0 mb-[18px] text-[clamp(32px,3.4vw,44px)] font-black leading-[1.1] tracking-[-0.01em] text-ink">Questions about the training</h2>
-          <p className="m-0 mb-7 text-lg leading-[1.65]">Can&apos;t find what you&apos;re looking for? We&apos;d love to hear from you.</p>
+          <p className="m-0 mb-7 text-lg leading-[1.55]">Can&apos;t find what you&apos;re looking for? We&apos;d love to hear from you.</p>
           <Button href="/contact/" variant="purple">Get in touch</Button>
         </div>
         <div className="flex min-w-0 flex-[999_1_560px] flex-col gap-3">
@@ -61,7 +61,7 @@ export function FaqSection() {
                 {f.q}
                 <span className="faq-plus flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-purple transition-transform"><Plus /></span>
               </summary>
-              <p className="prose-intro m-0 pb-6 text-[17px] leading-[1.65]" dangerouslySetInnerHTML={{ __html: toInlineHtml(f.a) }} />
+              <p className="prose-intro m-0 pb-6 text-[17px] leading-[1.55]" dangerouslySetInnerHTML={{ __html: toInlineHtml(f.a) }} />
             </details>
           ))}
         </div>
