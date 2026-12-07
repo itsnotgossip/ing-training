@@ -3,7 +3,7 @@ import { BubbleTail } from "@/components/BubbleTail";
 import { buttonBase, buttonStyles } from "@/components/Button";
 import { Award, Chat, Gift, Heart, Mail, Users } from "@/components/Icons";
 import { ScrollLink } from "@/components/ScrollLink";
-import { ContentWithSidebar, NeedHelpCard, PageBanner } from "@/components/Sections";
+import { ContentWithSidebar, PageBanner } from "@/components/Sections";
 import { getPage } from "@/lib/content";
 import { pageMetadata } from "@/lib/meta";
 
@@ -109,7 +109,7 @@ export default function GetInvolved() {
   return (
     <>
       <PageBanner eyebrow={p.eyebrow} title={p.title} introHtml={p.introHtml} image={p.image} imagePosition={p.imagePosition} />
-      <ContentWithSidebar aside={<NeedHelpCard />}>
+      <ContentWithSidebar>
         <nav aria-label="Ways to get involved" className="mb-20">
           <ul className="m-0 grid list-none gap-3 p-0 [grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))]">
             {jump.map((w, i) => (
