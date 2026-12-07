@@ -31,6 +31,9 @@ Words live in Markdown files, so most edits never touch code:
   Approach, Our Future Plans, Beyond the Salon, Join Us) has its own designed
   section, so keep those headings as they are; a new heading shows as plain
   text near the end of the page.
+  On Get Involved, each `###` heading is one way to get involved (with a card
+  linking to it at the top), `####` headings inside it become small cards, and
+  a list made only of links becomes a row of buttons.
 - `apps/web/content/support-services.md`: every support service listed on
   the Get Support guides (name, area, phone numbers, hours, website, tags).
   "I'm worried about myself" shows them all; the other guides list theirs

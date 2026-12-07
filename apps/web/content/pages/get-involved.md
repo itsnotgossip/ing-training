@@ -9,52 +9,70 @@ Whether you’re a salon professional, a survivor or passionate about raising aw
 
 <!-- end intro -->
 
-### Help Shape Our Training
+### Train your salon
 
-* We’re gathering insights from salon professionals to make sure our training meets the needs of the industry.
+Our free online training helps salon and beauty professionals recognise the signs of domestic abuse, respond with compassion and point clients towards support. It takes around 20 minutes, and you’ll get two certificates: one for you, and one for your salon to display.
 
-  + **Take our survey’s:** They only take a few minutes and helps us design meaningful, practical training.
+If you’d like face-to-face training for your whole team, [get in touch](/contact/). Once you’ve trained, add your salon to our Wall of Solidarity.
 
-    - Click [here](https://qualtricsxmshsjkbbmv.qualtrics.com/jfe/form/SV_0POVkPShKMRjP82) to complete our questionnaire for salon professionals
-    - Click [here](https://qualtricsxmshsjkbbmv.qualtrics.com/jfe/form/SV_dp1ZfumVZ2YnCia) to complete our questionnaire for everyone
-  + **Join a focus group:** If you’re a salon professional, have lived experience, or relevant expertise to share, you can help shape our work. Simply complete our [**Contact Us**](/contact/) form and we’ll be in touch with upcoming opportunities.
+* [Start free training](https://training.itsnotgossip.org)
+* [Join the Wall of Solidarity](/wall-of-solidarity/)
 
-### Share Your Story
+### Take part in our research
 
-Personal experiences can change perceptions and break the silence around domestic abuse. If you feel comfortable sharing your story, anonymously or otherwise, we’d love to hear from you. Your voice can help others understand, empathise and act. [Get in touch.](/contact/)
+Our training is built on what salon professionals and the public told us, and we’re still learning. Our anonymous surveys take a few minutes and help us understand how domestic abuse touches salons and communities.
 
-### Get Your Salon Involved
+* [Survey for salon professionals](https://qualtricsxmshsjkbbmv.qualtrics.com/jfe/form/SV_0POVkPShKMRjP82)
+* [Survey for everyone](https://qualtricsxmshsjkbbmv.qualtrics.com/jfe/form/SV_dp1ZfumVZ2YnCia)
 
-We’re launching a pilot programme to trial our training in salons. If you’d like to take part or find out more, please [get in touch](/contact/).
+If you’re a salon professional, have lived experience or relevant expertise, you can also join a focus group to help shape what we do next. [Get in touch](/contact/) and we’ll let you know about upcoming opportunities.
 
-### Support Our Work
+### Share your story
 
-* Your support helps us raise awareness, deliver training and ultimately prevent domestic abuse. Every contribution, whether time, funds or resources, makes a real difference.
+Personal experiences can change perceptions and break the silence around domestic abuse. If you feel comfortable sharing your story, anonymously or otherwise, we’d love to hear from you. Your voice can help others understand, empathise and act.
 
-  + **Fundraise:** Organise an event, host a raffle or take on a personal challenge to help spread the word and raise vital funds.
-  + **Donate:** Financial donations go directly towards creating and delivering training that helps salon professionals recognise the signs of abuse and support clients safely. You can donate via our [**GoFundMe page**](https://www.gofundme.com/f/its-not-gossip-support-salons-against-domestic-violence).
-  + **Gift a prize or resource:** We’re always grateful for donated items such as products, experiences or vouchers that can be used in raffles or community events to raise funds.
+Only share what feels safe for you, and [get in touch](/contact/) when you’re ready. If you need support right now, call the National Domestic Abuse Helpline free, day or night, on [0808 2000 247](tel:08082000247).
 
-  Together we can equip more professionals, reach more people in need and take another step towards preventing domestic abuse.
+### Support our work
 
-### Partner With Us
+Your support helps us raise awareness, bring our training to more salons and ultimately prevent domestic abuse. Every contribution, whether time, funds or resources, makes a real difference.
 
-We’re keen to collaborate with **domestic abuse organisations, training providers, industry bodies and brands** who share our vision of making salons safer spaces. If your organisation aligns with our mission, we’d love to explore how we can work together.
+* [Donate on GoFundMe](https://www.gofundme.com/f/its-not-gossip-support-salons-against-domestic-violence)
 
-### Other ways to get involved:
+#### Fundraise
 
-##### Corporate Sponsorships
+Organise an event, host a raffle or take on a personal challenge to spread the word and raise vital funds.
 
-If you’re a business looking to support a meaningful cause, we welcome sponsorship opportunities to help fund our training programmes and awareness campaigns.
+#### Donate
 
-##### Volunteering
+Donations go straight into delivering our training, so more salon professionals can recognise the signs of abuse and support clients safely.
 
-If you have skills in training, research, fundraising, or communications there may be opportunities to contribute your expertise to our work.
+#### Gift a prize
 
-##### Advocacy
+We’re always grateful for donated products, experiences or vouchers to use in raffles and community events.
 
-If you believe in our mission, help spread the word. Follow us on social media, share our content and encourage others to support the cause.
+### Partner with us
 
-### Contact Us
+We’d love to work with **domestic abuse organisations, training providers, industry bodies and brands** who share our vision of making salons safer spaces.
 
-If you’d like to get involved in any way, we’d love to hear from you. Get in touch with us today.
+#### Corporate sponsorship
+
+If you’re a business looking to support a meaningful cause, sponsorship helps fund our training and awareness campaigns.
+
+#### Volunteering
+
+If you have skills in training, research, fundraising or communications, there may be opportunities to contribute your expertise to our work.
+
+### Spread the word
+
+Follow us on social media, share our posts and tell other salon professionals about our free training. Every share helps someone find support.
+
+* [Facebook](https://www.facebook.com/itsnotgossip/)
+* [Instagram](https://www.instagram.com/its_not_gossip)
+
+### Get in touch
+
+If you’d like to get involved in any way, we’d love to hear from you.
+
+* [Call 07748 722 910](tel:07748722910)
+* [Email info@itsnotgossip.org](mailto:info@itsnotgossip.org)
