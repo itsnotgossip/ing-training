@@ -114,10 +114,11 @@ export default function Home() {
             </div>
             <h2 className="m-0 mb-5 text-[clamp(32px,3.4vw,44px)] font-black leading-[1.1] tracking-[-0.01em] text-ink">Learn between clients, at your own pace</h2>
             <p className="m-0 mb-8 text-lg leading-[1.55]">Built around real salon conversations and survivor stories. Your progress saves as you go, so you can stop and pick up on any device.</p>
-            <ol className="m-0 mb-9 grid list-none gap-3.5 p-0">
+            <ol className="m-0 mb-9 flex list-none flex-col gap-4 p-0">
               {["Create a free account in a minute", "Work through the 20-minute module", "Download your certificate"].map((s, i) => (
-                <li key={s} className="flex items-center gap-4 rounded-[20px] bg-white px-[18px] py-4">
-                  <span className={`flex h-10 w-10 flex-none items-center justify-center rounded-xl font-black ${i === 2 ? "bg-blush text-pink" : "bg-lilac text-purple"}`}>{i + 1}</span>
+                <li key={s} className="relative flex items-center gap-4">
+                  {i < 2 && <span aria-hidden="true" className="absolute left-[15px] top-8 h-4 w-0.5 bg-lilac-300" />}
+                  <span className={`flex h-8 w-8 flex-none items-center justify-center rounded-full text-[15px] font-black text-white ${i === 2 ? "bg-pink" : "bg-purple"}`}>{i + 1}</span>
                   <span className="text-[17px] font-bold text-ink">{s}</span>
                 </li>
               ))}
