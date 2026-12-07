@@ -166,7 +166,7 @@ function DesktopNav({ pathname, isActive }: { pathname: string; isActive: (n: Na
             <div
               id={id}
               ref={(el) => { panels.current[n.href] = el; }}
-              className={`absolute top-full z-20 mt-5 w-max min-w-[300px] p-2 ${instant ? "transition-[opacity,translate,visibility] duration-200" : "transition-[left,opacity,translate,visibility] duration-300 ease-[cubic-bezier(.4,0,.2,1)]"} ${isOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0"}`}
+              className={`motion-reduce:transition-none absolute top-full z-20 mt-5 w-max min-w-[300px] p-2 ${instant ? "transition-[opacity,translate,visibility] duration-200" : "transition-[left,opacity,translate,visibility] duration-300 ease-[cubic-bezier(.4,0,.2,1)]"} ${isOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0"}`}
               style={{ left: g ? g.center - g.w / 2 : 0, translate: isOpen || pos === 0 ? "0 0" : `${pos > 0 ? 28 : -28}px 0` }}
             >
               <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
@@ -189,10 +189,10 @@ function DesktopNav({ pathname, isActive }: { pathname: string; isActive: (n: Na
           menu so it stays open as the pointer moves down. */}
       <div
         aria-hidden="true"
-        className={`absolute top-full z-10 pt-5 ${instant ? "transition-[opacity,translate,visibility] duration-200" : "transition-[left,width,opacity,translate,visibility] duration-300 ease-[cubic-bezier(.4,0,.2,1)]"} ${active ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
+        className={`motion-reduce:transition-none absolute top-full z-10 pt-5 ${instant ? "transition-[opacity,translate,visibility] duration-200" : "transition-[left,width,opacity,translate,visibility] duration-300 ease-[cubic-bezier(.4,0,.2,1)]"} ${active ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
         style={{ left: g ? g.center - g.w / 2 : 0, width: g?.w ?? 0 }}
       >
-        <div className={`rounded-3xl border border-line bg-white shadow-[0_24px_48px_-12px_rgba(74,46,111,.25)] ${slide}`} style={{ height: g?.h ?? 0 }} />
+        <div className={`motion-reduce:transition-none rounded-3xl border border-line bg-white shadow-[0_24px_48px_-12px_rgba(74,46,111,.25)] ${slide}`} style={{ height: g?.h ?? 0 }} />
       </div>
     </nav>
   );
