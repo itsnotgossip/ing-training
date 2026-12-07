@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { Button } from "./Button";
 
@@ -8,20 +8,40 @@ const tabs = ["I work in a salon", "I'm worried about myself", "I'm worried abou
 
 export function PathwayTabs({ initial = 0 }: { initial?: number }) {
   const [tab, setTab] = useState(initial);
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const [pill, setPill] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
+
+  // The purple pill slides behind whichever tab is selected. It is measured
+  // from the buttons, and again on resize because the tabs can wrap on phones.
+  useLayoutEffect(() => {
+    const measure = () => {
+      const b = buttons.current[tab];
+      if (b) setPill({ left: b.offsetLeft, top: b.offsetTop, width: b.offsetWidth, height: b.offsetHeight });
+    };
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, [tab]);
 
   return (
     <div>
-      <div role="tablist" aria-label="Choose what describes you" className="mx-auto mb-8 flex w-fit max-w-full flex-wrap justify-center gap-2 rounded-[28px] bg-lilac p-2 sm:rounded-full">
+      <div role="tablist" aria-label="Choose what describes you" className="relative mx-auto mb-8 flex w-fit max-w-full flex-wrap justify-center gap-2 rounded-[28px] bg-lilac p-2 sm:rounded-full">
+        <span
+          aria-hidden="true"
+          className={`absolute rounded-full bg-purple shadow-[0_8px_20px_rgba(126,99,156,.3)] transition-[left,top,width,height] duration-[450ms] ease-[cubic-bezier(.65,0,.25,1)] ${pill ? "" : "hidden"}`}
+          style={pill ?? undefined}
+        />
         {tabs.map((label, i) => (
           <button
             key={label}
+            ref={(el) => { buttons.current[i] = el; }}
             type="button"
             role="tab"
             id={`pathway-tab-${i}`}
             aria-selected={tab === i}
             aria-controls={`pathway-panel-${i}`}
             onClick={() => setTab(i)}
-            className={`cursor-pointer rounded-full border-0 px-6 transition-[background-color,color,box-shadow] duration-300 ease-out py-3.5 text-base font-extrabold ${tab === i ? "bg-purple text-white shadow-[0_8px_20px_rgba(126,99,156,.3)]" : "bg-transparent text-purple-dark hover:bg-white/60"}`}
+            className={`relative cursor-pointer rounded-full border-0 px-6 py-3.5 text-base font-extrabold transition-[background-color,color] duration-300 ease-out ${tab === i ? `text-white ${pill ? "bg-transparent" : "bg-purple"}` : "bg-transparent text-purple-dark hover:bg-white/60"}`}
           >
             {label}
           </button>
