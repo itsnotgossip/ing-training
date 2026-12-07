@@ -26,7 +26,7 @@ export default function Home() {
               <Heart /> A Cheshire &amp; Merseyside charity
             </p>
             <h1 className="m-0 mb-6 text-[clamp(38px,4.4vw,58px)] font-black leading-[1.06] tracking-[-0.025em] text-ink">
-              Your chair could be<br />someone&apos;s <span className="text-purple">lifeline.</span>
+              Your chair could be<br />someone&apos;s <span className="text-pink">lifeline.</span>
             </h1>
             <p className="m-0 mb-4 max-w-[580px] text-[19px] font-bold leading-[1.55]">
               We&apos;re a Cheshire &amp; Merseyside charity helping hair and beauty professionals recognise the signs of domestic abuse and respond with compassion.
