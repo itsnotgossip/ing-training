@@ -1,6 +1,6 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
 import { Button } from "./Button";
 
@@ -8,6 +8,24 @@ const tabs = ["I work in a salon", "I'm worried about myself", "I'm worried abou
 
 export function PathwayTabs({ initial = 0 }: { initial?: number }) {
   const [tab, setTab] = useState(initial);
+  // Which way the new content slides in: from the right when moving to a tab
+  // further along, from the left when going back.
+  const [dir, setDir] = useState(1);
+  const choose = (i: number) => {
+    if (i === tab) return;
+    setDir(i > tab ? 1 : -1);
+    setTab(i);
+  };
+  // The panel eases to the height of each tab's content instead of jumping.
+  const inner = useRef<HTMLDivElement>(null);
+  const [height, setHeight] = useState<number | null>(null);
+  useEffect(() => {
+    const el = inner.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setHeight(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [tab]);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const [pill, setPill] = useState<{ left: number; top: number; width: number; height: number } | null>(null);
 
@@ -40,7 +58,7 @@ export function PathwayTabs({ initial = 0 }: { initial?: number }) {
             id={`pathway-tab-${i}`}
             aria-selected={tab === i}
             aria-controls={`pathway-panel-${i}`}
-            onClick={() => setTab(i)}
+            onClick={() => choose(i)}
             className={`relative cursor-pointer rounded-full border-0 px-6 py-3.5 text-base font-extrabold transition-[background-color,color] duration-300 ease-out ${tab === i ? `text-white ${pill ? "bg-transparent" : "bg-purple"}` : "bg-transparent text-purple-dark hover:bg-white/60"}`}
           >
             {label}
@@ -49,7 +67,10 @@ export function PathwayTabs({ initial = 0 }: { initial?: number }) {
       </div>
 
       <div role="tabpanel" id={`pathway-panel-${tab}`} aria-labelledby={`pathway-tab-${tab}`} className="rounded-[36px] border-2 border-line bg-white p-[clamp(28px,4vw,56px)] shadow-[0_24px_60px_rgba(69,51,87,.08)]">
-        <div className="grid items-center gap-12 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
+        {/* The negative margin and padding leave room for button shadows,
+            which the height animation would otherwise clip. */}
+        <div className="-m-5 overflow-hidden p-5 transition-[height] duration-500 ease-[cubic-bezier(.65,0,.25,1)]" style={height === null ? undefined : { height: height + 40 }}>
+        <div ref={inner} key={tab} className="tab-in grid items-center gap-12 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]" style={{ ["--from" as string]: `${dir * 28}px` }}>
           {tab === 1 && (
             <>
               <div>
@@ -110,6 +131,7 @@ export function PathwayTabs({ initial = 0 }: { initial?: number }) {
               </div>
             </>
           )}
+        </div>
         </div>
       </div>
     </div>
