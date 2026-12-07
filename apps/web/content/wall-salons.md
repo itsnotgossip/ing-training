@@ -1,37 +1,39 @@
 ---
-# Salons on the Wall of Solidarity, newest last.
+# Salons on the Wall of Solidarity, in the order they joined.
 #
-# Each salon needs a name, a town and a quote (a line or two in their words).
-# logo is optional: put the file in public/images/wall/ and give its path,
-# such as /images/wall/willow-and-rose.png. Without one, the salon's initials
-# show instead. url (their website or Instagram) is optional.
-#
-# SAMPLE SALONS: the salons below are made up, to show how the Wall will look.
-# Replace them with real salons before the site goes live.
+# Each salon needs a name. Everything else is optional:
+#   type   what they do, shown under the name ("Hair & beauty")
+#   town   where they are, shown after the type
+#   logo   the logo's file in public/images/wall/, such as
+#          /images/wall/blossom-hair-and-beauty.jpg (without one, the
+#          salon's initials show instead)
+#   url    their website or Instagram page
+#   quote  a line or two in their own words about why they joined. Only use
+#          words the salon actually sent us.
 
 salons:
-  - name: "Willow & Rose Hair"
-    town: "Chester"
-    quote: "Our clients trust us with more than their hair. We want every one of them to know our chair is a safe place to talk."
-  - name: "The Beauty Rooms"
-    town: "West Kirby"
-    quote: "We see the same faces every few weeks for years. That trust is a responsibility, and we’re proud to stand with It’s Not Gossip."
-  - name: "Halo Hair Studio"
-    town: "Birkenhead"
-    quote: "Conversations happen in the chair that happen nowhere else. We want to be ready to listen."
-  - name: "Polished Nail Bar"
-    town: "Liverpool"
-    quote: "An hour across the table is a long time to talk. We want our clients to know they can always talk to us."
-  - name: "Juniper Barbers"
-    town: "Wallasey"
-    quote: "Abuse affects men too. We’re joining so every client knows this is a place without judgement."
-  - name: "Bloom Brow & Lash"
-    town: "Ellesmere Port"
-    quote: "Small acts of awareness can make a real difference. This is ours."
-  - name: "Ivy Lane Salon"
-    town: "Neston"
-    quote: "Women supporting women has always been what salons do best. We’re proud to make it visible."
-  - name: "Studio Sable"
-    town: "Hoylake"
-    quote: "If one client feels safe enough to open up, it’s worth it."
+  - name: "Rebecca Hair Design"
+    type: "Hair design"
+    logo: "/images/wall/rebecca-hair-design.jpg"
+  - name: "Lucy Alexandra Aesthetics"
+    type: "Beauty salon"
+    logo: "/images/wall/lucy-alexandra-aesthetics.jpg"
+  - name: "The Blush Clinic"
+    type: "Semi-permanent make-up"
+    logo: "/images/wall/the-blush-clinic.jpg"
+  - name: "Lush Nails by Hollie"
+    type: "Nails"
+    logo: "/images/wall/lush-nails-by-hollie.jpg"
+  - name: "By Haz Collinson"
+    type: "Beauty"
+    logo: "/images/wall/by-haz-collinson.jpg"
+  - name: "Blossom Hair & Beauty"
+    type: "Hair & beauty"
+    logo: "/images/wall/blossom-hair-and-beauty.jpg"
+  - name: "Amelia Paige Beauty"
+    type: "Beauty"
+    logo: "/images/wall/amelia-paige-beauty.jpg"
+  - name: "Platinum Bodies"
+    type: "Laser & skin rejuvenation"
+    logo: "/images/wall/platinum-bodies.jpg"
 ---

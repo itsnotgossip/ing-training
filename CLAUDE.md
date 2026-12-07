@@ -42,11 +42,10 @@ Words live in Markdown files, so most edits never touch code:
   `role` shows under their name; `avatar` is a close-up photo used on posts
   they wrote (without one, their initials show instead).
 - `apps/web/content/wall-salons.md`: the salons on the Wall of Solidarity
-  (name, town, a short quote, and optionally a logo in `public/images/wall/`
-  and a link). The ones there now are made-up samples: replace them with
-  real salons before launch. The Wall page's own words, including the "how to
-  join" steps shown in the "Add your salon" pop-up, are in
-  `content/pages/wall-of-solidarity.md`.
+  (name, what they do, logo in `public/images/wall/`, and optionally a town,
+  link and quote). Only add a quote the salon actually sent. The Wall page's
+  own words, including the "how to join" steps shown in the "Add your salon"
+  pop-up, are in `content/pages/wall-of-solidarity.md`.
 - `apps/web/src/lib/site.ts`: phone, email, donate link, menu (and its
   drop-downs), the statistics, the FAQs and the About page goals.
 - `apps/web/public/images/`: pictures. Put new ones in `images/content/`.

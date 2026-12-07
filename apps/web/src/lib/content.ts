@@ -56,7 +56,7 @@ export function getPage(slug: string): Page {
   };
 }
 
-export type WallSalon = { name: string; town: string; quote: string; logo?: string; url?: string };
+export type WallSalon = { name: string; type?: string; town?: string; quote?: string; logo?: string; url?: string };
 export type WallJoin = { heading: string; text: string; steps: { title: string; text: string }[]; next: string; outro: string };
 export type Wall = Page & {
   aboutHeading: string;

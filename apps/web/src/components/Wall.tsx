@@ -27,7 +27,7 @@ const initials = (name: string) =>
 // A salon's logo, or its initials in a coloured circle until it sends one.
 export function SalonLogo({ salon, index, size, className = "" }: { salon: WallSalon; index: number; size: number; className?: string }) {
   if (salon.logo)
-    return <Image src={salon.logo} alt="" width={size} height={size} className={`h-[70%] w-[70%] object-contain ${className}`} />;
+    return <Image src={salon.logo} alt="" width={size} height={size} className={`h-full w-full rounded-full object-cover ${className}`} />;
   return (
     <span className={`flex h-full w-full items-center justify-center rounded-full font-black tracking-[-0.02em] ${tints[index % tints.length]} ${className}`} style={{ fontSize: Math.round(size / 2.8) }}>
       {initials(salon.name)}
@@ -68,28 +68,25 @@ export function WallAbout({ wall }: { wall: Wall }) {
 }
 
 function SalonCard({ salon, index }: { salon: WallSalon; index: number }) {
+  const detail = [salon.type, salon.town].filter(Boolean).join(" · ");
   return (
-    <li className="flex flex-col rounded-[28px] bg-white p-7 shadow-[0_14px_36px_rgba(69,51,87,.07)]">
-      <div className="mb-5 flex items-center gap-4">
-        <span className="flex h-16 w-16 flex-none items-center justify-center overflow-hidden rounded-full border border-line bg-white">
-          <SalonLogo salon={salon} index={index} size={64} />
-        </span>
-        <div className="flex min-w-0 flex-col">
-          <h3 className="m-0 text-lg font-extrabold leading-snug text-ink">{salon.name}</h3>
-          <span className="text-[15px] font-bold text-muted">{salon.town}</span>
-        </div>
-      </div>
-      <p className="m-0 flex-1 text-base leading-[1.6]">“{salon.quote}”</p>
+    <li className="flex flex-col items-center rounded-[28px] bg-white px-6 pb-7 pt-8 text-center shadow-[0_14px_36px_rgba(69,51,87,.07)]">
+      <span className="mb-5 flex aspect-square w-full max-w-[168px] items-center justify-center overflow-hidden rounded-full border border-line bg-white p-1.5 shadow-[0_10px_24px_rgba(69,51,87,.10)]">
+        <SalonLogo salon={salon} index={index} size={168} />
+      </span>
+      <h3 className="m-0 text-lg font-extrabold leading-snug text-ink">{salon.name}</h3>
+      {detail && <span className="mt-1 text-[15px] font-bold text-muted">{detail}</span>}
+      {salon.quote && <p className="m-0 mt-4 text-base leading-[1.6]">“{salon.quote}”</p>}
       {salon.url && (
-        <a href={salon.url} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex items-center gap-2 self-start text-[15px] font-extrabold no-underline">
-          {salon.url.includes("instagram.com") ? "See them on Instagram" : "Visit their website"} <ArrowRight size={16} />
+        <a href={salon.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-extrabold no-underline">
+          {salon.url.includes("instagram.com") ? "See them on Instagram" : "Visit their website"} <ArrowRight size={14} />
         </a>
       )}
     </li>
   );
 }
 
-// Every salon on the Wall, then a space inviting the next one.
+// Every salon on the Wall, then a bar inviting the next one.
 export function SalonGrid({ wall }: { wall: Wall }) {
   return (
     <section id="salons" className="scroll-mt-[100px] bg-lilac px-6 py-24">
@@ -103,18 +100,23 @@ export function SalonGrid({ wall }: { wall: Wall }) {
             {wall.salons.length} salons and counting
           </p>
         </div>
-        <ul className="m-0 grid list-none gap-5 p-0 [grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))]">
+        <ul className="m-0 grid list-none gap-5 p-0 [grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))]">
           {wall.salons.map((s, i) => (
             <SalonCard key={s.name} salon={s} index={i} />
           ))}
-          <li className="flex flex-col items-center justify-center gap-4 rounded-[28px] border-2 border-dashed border-lilac-300 p-7 text-center">
-            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white text-pink">
-              <Plus size={24} />
-            </span>
-            <span className="text-lg font-extrabold text-ink">Your salon here</span>
-            <JoinWallButton join={wall.join} variant="pink" />
-          </li>
         </ul>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-5 rounded-[28px] border-2 border-dashed border-lilac-300 px-7 py-6">
+          <div className="flex items-center gap-4">
+            <span className="flex h-14 w-14 flex-none items-center justify-center rounded-full bg-white text-pink">
+              <Plus size={22} />
+            </span>
+            <span className="flex flex-col">
+              <span className="text-lg font-extrabold text-ink">Your salon here</span>
+              <span className="text-[15px]">Send us your logo and we’ll add you to the Wall.</span>
+            </span>
+          </div>
+          <JoinWallButton join={wall.join} variant="pink" />
+        </div>
       </Container>
     </section>
   );
@@ -167,7 +169,7 @@ export function WallSection({ wall, hero = false }: { wall: Wall; hero?: boolean
             const salon = wall.salons[i];
             return (
               <div key={i} className={`wall-logo drift${drift} absolute ${mobile ? "" : "max-sm:hidden"}`} style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, opacity: salon ? 1 : opacity, animationDuration: `${dur}s`, animationDelay: `${delay}s` }}>
-                <div className={`flex h-full w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-full text-center font-extrabold leading-[1.1] text-[#9a8cb0] shadow-[0_14px_36px_rgba(69,51,87,.10)] ${pink ? "bg-blush" : "bg-white"} ${salon && !salon.logo ? "p-[7%]" : ""}`} style={{ fontSize: Math.max(10, Math.round(size / 9.5)) }}>
+                <div className={`flex h-full w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-full text-center font-extrabold leading-[1.1] text-[#9a8cb0] shadow-[0_14px_36px_rgba(69,51,87,.10)] ${pink ? "bg-blush" : "bg-white"} ${salon ? (salon.logo ? "p-1.5" : "p-[7%]") : ""}`} style={{ fontSize: Math.max(10, Math.round(size / 9.5)) }}>
                   {salon ? (
                     <SalonLogo salon={salon} index={i} size={size} />
                   ) : (
