@@ -153,15 +153,15 @@ export default function Home() {
           </div>
           <div className="grid gap-x-6 gap-y-14 pb-8 [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
             {[
-              { n: "01", t: "Recognise", d: "Abuse isn't always physical. Learn the quieter signs, from coercive control to economic and tech abuse.", card: "bg-lilac", tile: "bg-purple text-white" },
-              { n: "02", t: "Listen", d: "Leave the door open. Respond with empathy, without judgement, and without pushing for more.", card: "bg-blush", tile: "bg-pink text-white" },
-              { n: "03", t: "Signpost", d: "Know where to point someone for specialist help, nationally and locally, when it's safe to do so.", card: "bg-ink text-white", tile: "bg-pink-pale text-ink" },
+              { n: "01", t: "Recognise", d: "Abuse isn't always physical. Learn the quieter signs, from coercive control to economic and tech abuse.", card: "bg-lilac", tail: "text-lilac", tile: "bg-purple text-white" },
+              { n: "02", t: "Listen", d: "Leave the door open. Respond with empathy, without judgement, and without pushing for more.", card: "bg-blush", tail: "text-blush", tile: "bg-pink text-white" },
+              { n: "03", t: "Signpost", d: "Know where to point someone for specialist help, nationally and locally, when it's safe to do so.", card: "bg-ink text-white", tail: "text-ink", tile: "bg-pink-pale text-ink" },
             ].map((c) => (
               <div key={c.n} className={`relative rounded-[32px] px-9 pb-9 pt-10 ${c.card}`}>
                 <div className={`mb-6 flex h-16 w-16 items-center justify-center rounded-[20px] text-[26px] font-black tracking-[-0.02em] ${c.tile}`}>{c.n}</div>
                 <h3 className={`m-0 mb-3 text-[28px] font-black ${c.n === "03" ? "" : "text-ink"}`}>{c.t}</h3>
                 <p className={`m-0 text-[17px] leading-relaxed ${c.n === "03" ? "text-lilac-200" : ""}`}>{c.d}</p>
-                <span aria-hidden="true" className={`absolute left-14 top-[calc(100%-1px)] h-8 w-10 [clip-path:polygon(0_0,100%_0,0_100%)] ${c.card}`} />
+                <svg aria-hidden="true" viewBox="0 0 40 32" className={`absolute left-14 top-[calc(100%-1px)] h-8 w-10 ${c.tail}`}><path d="M0 0H40L8.5 27.5Q0 34.5 0 23.5Z" fill="currentColor" /></svg>
               </div>
             ))}
           </div>
