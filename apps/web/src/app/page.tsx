@@ -73,7 +73,7 @@ export default function Home() {
 
         {/* Video card pinned to the banner corner */}
         <div className="pop relative z-[2] mx-6 mb-8 [animation-delay:1.6s] lg:absolute lg:bottom-7 lg:right-7 lg:m-0">
-          <VideoButton ariaLabel="Watch how the training works, 52 second video" className="group flex w-full max-w-[356px] cursor-pointer items-center gap-4 rounded-3xl border-0 bg-white py-2.5 pl-2.5 pr-6 text-left font-[inherit] shadow-[0_24px_60px_rgba(69,51,87,.20),0_2px_6px_rgba(69,51,87,.06)]">
+          <VideoButton ariaLabel="Watch how the training works, 52 second video" className="group flex w-full max-w-[356px] cursor-pointer items-center gap-4 rounded-3xl border-2 border-solid border-transparent bg-white transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-purple hover:shadow-[0_30px_70px_rgba(69,51,87,.26),0_2px_6px_rgba(69,51,87,.06)] py-2.5 pl-2.5 pr-6 text-left font-[inherit] shadow-[0_24px_60px_rgba(69,51,87,.20),0_2px_6px_rgba(69,51,87,.06)]">
             <span className="relative block h-[95px] w-[168px] flex-none overflow-hidden rounded-2xl bg-lilac-200">
               <Image src="/images/training-video-poster.jpg" alt="" width={336} height={190} className="block h-full w-full object-cover" />
               <span className="absolute inset-0 bg-[rgba(69,51,87,.18)]" />
@@ -124,7 +124,7 @@ export default function Home() {
               <Button href="/get-support/salon-professionals/" variant="white">I&apos;m a salon owner</Button>
             </div>
           </div>
-          <div className="relative pb-8">
+          <div className="relative pb-12">
             <ModulePreview />
             <div className="absolute inset-x-0 bottom-0 flex justify-center">
               <VideoButton className="pop flex cursor-pointer items-center gap-3 whitespace-nowrap rounded-full border-0 bg-ink py-2.5 pl-2.5 pr-6 font-[inherit] text-base font-black text-white shadow-[0_18px_44px_rgba(69,51,87,.3)] [animation-delay:.6s]">

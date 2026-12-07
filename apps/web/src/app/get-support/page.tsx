@@ -33,9 +33,9 @@ export default function GetSupport() {
           </div>
           <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))]">
             {paths.map((p) => (
-              <Link key={p.href} href={p.href} className={`card-hover flex flex-col overflow-hidden rounded-[32px] text-body no-underline ${p.bg}`}>
-                <Image src={p.image} alt="" width={800} height={500} sizes="(max-width: 768px) 90vw, 380px" className="block aspect-[16/10] h-auto w-full object-cover" />
-                <div className="flex flex-1 flex-col p-8">
+              <Link key={p.href} href={p.href} className={`card-hover flex flex-col rounded-[32px] p-3 text-body no-underline ${p.bg}`}>
+                <Image src={p.image} alt="" width={800} height={500} sizes="(max-width: 768px) 90vw, 380px" className="block aspect-[16/10] h-auto w-full rounded-[22px] object-cover" />
+                <div className="flex flex-1 flex-col px-5 pb-5 pt-6">
                   <h3 className="m-0 mb-3 text-2xl font-black leading-tight text-ink">{p.title}</h3>
                   <p className="m-0 mb-6 text-base leading-relaxed">{p.text}</p>
                   <span className="mt-auto inline-flex items-center gap-2 font-extrabold text-purple">Find out more <ArrowRight /></span>

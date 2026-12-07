@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { faqs, site, stats, wallSalons } from "@/lib/site";
 import { formatDate, toInlineHtml, type Post } from "@/lib/content";
 import { Button, Eyebrow } from "./Button";
+import { CountUp } from "./CountUp";
 import { ArrowRight, Award, Heart, Plus, Scissors } from "./Icons";
 
 export const Container = ({ children, className = "" }: { children: ReactNode; className?: string }) => (
@@ -33,7 +34,7 @@ export function StatsSection() {
             const last = i === stats.length - 1;
             return (
               <div key={s.value} className={`rounded-[28px] p-8 ${last ? "bg-pink text-white" : "bg-lilac"}`}>
-                <p className={`m-0 mb-2.5 text-[52px] font-black leading-none tracking-[-0.02em] ${last ? "" : "text-purple"}`}>{s.value}</p>
+                <p className={`m-0 mb-2.5 text-[52px] font-black leading-none tracking-[-0.02em] ${last ? "" : "text-purple"}`}><CountUp value={s.value} /></p>
                 <p className="m-0 text-base leading-normal">{s.label}</p>
               </div>
             );
@@ -82,28 +83,28 @@ export function NewsSection({ posts, title = "News & events" }: { posts: Post[];
           <Link href="/blog/" className="text-[17px] font-extrabold text-purple no-underline">All news</Link>
         </div>
         <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
-          <Link href={`/${first.slug}/`} className="card-hover relative flex flex-col overflow-hidden rounded-[32px] bg-purple text-white no-underline hover:text-white">
+          <Link href={`/${first.slug}/`} className="card-hover relative flex min-h-[340px] flex-col overflow-hidden rounded-[32px] bg-purple p-3 text-white no-underline hover:text-white">
+            <Blob className="-right-20 -top-20 h-80 w-80 bg-[#c58cc0] opacity-70 blur-[60px]" />
             {first.image && (
-              <div className="relative aspect-[16/9] w-full flex-none overflow-hidden bg-lilac-200">
-                <Image src={first.image} alt="" fill sizes="(max-width: 760px) 90vw, 580px" className="object-cover" />
+              <div className="relative h-[150px] w-full flex-none overflow-hidden rounded-[22px] bg-lilac-200">
+                <Image src={first.image} alt="" fill sizes="(max-width: 760px) 90vw, 560px" className="object-cover" />
               </div>
             )}
-            <div className="relative flex flex-1 flex-col justify-end overflow-hidden p-10 pt-8">
-              <Blob className="-right-20 -top-20 h-80 w-80 bg-[#c58cc0] opacity-70 blur-[60px]" />
-              <span className="relative mb-4 self-start rounded-full bg-white px-3 py-1.5 text-[13px] font-extrabold text-purple-dark">Latest</span>
-              <p className="relative m-0 mb-3 text-[15px] font-extrabold text-pink-pale">{formatDate(first.date, "month")} · {categoryLabel(first)}</p>
-              <h3 className="relative m-0 text-[30px] font-black leading-[1.2]">{first.title}</h3>
+            <div className="relative flex flex-1 flex-col justify-end px-7 pb-7 pt-6">
+              <span className="mb-4 self-start rounded-full bg-white px-3 py-1.5 text-[13px] font-extrabold text-purple-dark">Latest</span>
+              <p className="m-0 mb-3 text-[15px] font-extrabold text-pink-pale">{formatDate(first.date, "month")} · {categoryLabel(first)}</p>
+              <h3 className="m-0 text-[26px] font-black leading-[1.2]">{first.title}</h3>
             </div>
           </Link>
           <div className="flex flex-col gap-4">
             {rest.slice(0, 2).map((p, i) => (
-              <Link key={p.slug} href={`/${p.slug}/`} className={`card-hover flex flex-1 items-center gap-5 rounded-[28px] p-4 pr-7 text-body no-underline ${i === 0 ? "bg-blush" : "bg-lilac"}`}>
+              <Link key={p.slug} href={`/${p.slug}/`} className={`card-hover flex flex-1 items-center gap-5 rounded-[28px] p-3 pr-7 text-body no-underline ${i === 0 ? "bg-blush" : "bg-lilac"}`}>
                 {p.image && (
-                  <div className="relative aspect-square w-[clamp(96px,22%,150px)] flex-none self-stretch overflow-hidden rounded-[20px] bg-white">
-                    <Image src={p.image} alt="" fill sizes="150px" className="object-cover" />
+                  <div className="relative h-24 w-24 flex-none overflow-hidden rounded-[20px] bg-white">
+                    <Image src={p.image} alt="" fill sizes="96px" className="object-cover" />
                   </div>
                 )}
-                <div className="min-w-0 flex-1 py-3">
+                <div className="min-w-0 flex-1 py-2">
                   <p className="m-0 mb-2 text-sm font-extrabold text-pink">{formatDate(p.date, "month")} · {categoryLabel(p)}</p>
                   <h3 className="m-0 text-[21px] font-black leading-[1.3] text-ink">{p.title}</h3>
                 </div>
@@ -227,11 +228,19 @@ export function NeedHelpCard() {
 
 export function TrainingCard() {
   return (
-    <div className="rounded-[28px] bg-blush p-8">
-      <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-[14px] bg-white text-pink"><Award /></div>
-      <p className="m-0 mb-2 text-xl font-black text-ink">Free salon training</p>
-      <p className="m-0 mb-5 text-[15px] leading-relaxed">Around 20 minutes online, with a certificate for you and your salon.</p>
-      <Button href={site.trainingUrl} className="!px-6 !py-3 !text-base">Start free training</Button>
+    <div className="rounded-[28px] bg-blush p-3">
+      <div className="relative overflow-hidden rounded-[20px] bg-white shadow-[0_10px_24px_rgba(169,77,136,.14)]">
+        <div className="flex items-center gap-1.5 border-b border-line px-3.5 py-2.5" aria-hidden="true">
+          <span className="h-2 w-2 rounded-full bg-pink-pale" /><span className="h-2 w-2 rounded-full bg-lilac-200" /><span className="h-2 w-2 rounded-full bg-lilac-200" />
+          <span className="ml-2 truncate text-[11px] font-bold text-muted">training.itsnotgossip.org</span>
+        </div>
+        <Image src="/images/training-screenshot.jpg" alt="A step from the free online training" width={812} height={461} sizes="320px" className="block h-auto w-full" />
+      </div>
+      <div className="px-5 pb-5 pt-6">
+        <p className="m-0 mb-2 text-xl font-black text-ink">Free salon training</p>
+        <p className="m-0 mb-5 text-[15px] leading-relaxed">Around 20 minutes online, with a certificate for you and your salon.</p>
+        <Button href={site.trainingUrl} className="!px-6 !py-3 !text-base">Start free training <ArrowRight /></Button>
+      </div>
     </div>
   );
 }
@@ -245,7 +254,7 @@ export function ContentWithSidebar({ html, children, aside }: { html?: string; c
           {html && <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />}
           {children}
         </div>
-        <aside className="flex flex-col gap-5 lg:sticky lg:top-6 lg:self-start">
+        <aside className="flex flex-col gap-5 lg:sticky lg:top-[124px] lg:self-start">
           {aside ?? (<><NeedHelpCard /><TrainingCard /></>)}
         </aside>
       </Container>

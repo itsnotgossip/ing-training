@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { Eyebrow } from "@/components/Button";
 import { MarkdownPage } from "@/components/MarkdownPage";
+import { TeamGrid } from "@/components/TeamGrid";
 import { Container, StatsSection } from "@/components/Sections";
 import { getPage, getTeam } from "@/lib/content";
 import { pageMetadata } from "@/lib/meta";
@@ -40,21 +40,7 @@ export default function About() {
                 <Eyebrow>Who we are</Eyebrow>
                 <h2 className="m-0 text-[clamp(32px,3.4vw,44px)] font-black leading-[1.1] text-ink">Meet the team</h2>
               </div>
-              <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))]">
-                {team.map((m) => (
-                  <article key={m.slug} className="overflow-hidden rounded-[32px] bg-lilac">
-                    {m.image && <Image src={m.image} alt={m.name} width={800} height={800} sizes="(max-width: 768px) 90vw, 380px" className="block aspect-[4/3] h-auto w-full object-cover object-top" />}
-                    <div className="p-8">
-                      <h3 className="m-0 mb-1 text-2xl font-black text-ink">{m.name}</h3>
-                      {m.role && <p className="m-0 mb-3 font-extrabold text-pink">{m.role}</p>}
-                      <details className="mt-3">
-                        <summary className="inline-flex items-center gap-2 font-extrabold text-purple">Read more</summary>
-                        <div className="prose mt-4 !text-base" dangerouslySetInnerHTML={{ __html: m.html }} />
-                      </details>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              <TeamGrid team={team} />
             </Container>
           </section>
           <StatsSection />

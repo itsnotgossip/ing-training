@@ -22,7 +22,6 @@
 
 /* Base styles sit in a layer so Tailwind classes on an element win over them. */
 @layer base {
-  html { scroll-behavior: smooth; }
   body { -webkit-font-smoothing: antialiased; }
   a { color: var(--color-purple); }
   a:hover { color: var(--color-purple-dark); }
@@ -48,6 +47,12 @@ details[open] .faq-plus { transform: rotate(45deg); }
 @keyframes rise { from { opacity: 0; transform: translateY(24px) scale(.97) } to { opacity: 1; transform: none } }
 
 @keyframes tickPop { 0% { transform: scale(.3); opacity: 0 } 60% { transform: scale(1.25); opacity: 1 } 100% { transform: none } }
+@keyframes certIn { 0% { opacity: 0; transform: translateY(70px) rotate(-16deg) scale(.55) } 60% { opacity: 1; transform: translateY(-6px) rotate(-3deg) scale(1.04) } 100% { opacity: 1; transform: rotate(-5deg) } }
+@keyframes certOut { from { opacity: 1; transform: rotate(-5deg) } to { opacity: 0; transform: translateY(-24px) rotate(2deg) scale(.92) } }
+@keyframes confetti { 0% { opacity: 1; transform: translate(0px, 0px) rotate(0deg) scale(.5) } 45% { opacity: 1; transform: translate(var(--mx), var(--dy)) rotate(var(--mr)) scale(1) } 100% { opacity: 0; transform: translate(var(--dx), var(--ey)) rotate(var(--r)) scale(1) } }
+.cert-in { animation: certIn .7s cubic-bezier(.2,.8,.2,1) both; }
+.cert-out { animation: certOut .45s ease-in both; }
+.confetti { animation: confetti 1.6s cubic-bezier(.15,.7,.35,1) both; }
 .tick-pop { display: inline-flex; animation: tickPop .45s cubic-bezier(.2,.8,.2,1) both; }
 .pop { animation: popIn .7s cubic-bezier(.2,.8,.2,1) both; }
 .float { animation: floaty 6s ease-in-out infinite; }
@@ -62,7 +67,7 @@ details[open] .faq-plus { transform: rotate(45deg); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .pop, .float, .stat-layer, .wall-logo, .pulse, .live-dot, .fade-in, .rise, .tick-pop { animation: none !important; }
+  .pop, .float, .stat-layer, .wall-logo, .pulse, .live-dot, .fade-in, .rise, .tick-pop, .cert-in, .cert-out, .confetti { animation: none !important; }
   .stat-layer { display: none; } .stat-layer.s1 { display: block; }
 }
 

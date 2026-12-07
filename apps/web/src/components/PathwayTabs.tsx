@@ -21,7 +21,7 @@ export function PathwayTabs({ initial = 0 }: { initial?: number }) {
             aria-selected={tab === i}
             aria-controls={`pathway-panel-${i}`}
             onClick={() => setTab(i)}
-            className={`cursor-pointer rounded-full border-0 px-6 py-3.5 text-base font-extrabold ${tab === i ? "bg-purple text-white shadow-[0_8px_20px_rgba(126,99,156,.3)]" : "bg-transparent text-purple-dark hover:bg-white/60"}`}
+            className={`cursor-pointer rounded-full border-0 px-6 transition-[background-color,color,box-shadow] duration-300 ease-out py-3.5 text-base font-extrabold ${tab === i ? "bg-purple text-white shadow-[0_8px_20px_rgba(126,99,156,.3)]" : "bg-transparent text-purple-dark hover:bg-white/60"}`}
           >
             {label}
           </button>

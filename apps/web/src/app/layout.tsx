@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { HelplineBar } from "@/components/HelplineBar";
 import { QuickExit } from "@/components/QuickExit";
+import { ScrollToTop } from "@/components/ScrollToTop";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -31,6 +32,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main id="main">{children}</main>
         <Footer />
         <QuickExit />
+        <ScrollToTop />
       </body>
     </html>
   );
