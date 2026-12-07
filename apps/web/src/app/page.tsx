@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { Button, Eyebrow } from "@/components/Button";
-import { ArrowRight, Award, Chat, Eye, Heart, Play } from "@/components/Icons";
+import { ArrowRight, Award, Heart, Play } from "@/components/Icons";
 import { ModulePreview } from "@/components/ModulePreview";
 import { PathwayTabs } from "@/components/PathwayTabs";
 import { Blob, Container, FaqSection, NewsSection, StatsSection } from "@/components/Sections";
@@ -151,17 +151,17 @@ export default function Home() {
             </div>
             <p className="m-0 text-lg leading-[1.55]">We&apos;re not asking salon professionals to become counsellors. We help the people clients already confide in know what to look for, what to say, and where to point them.</p>
           </div>
-          <div className="grid gap-6 [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
+          <div className="grid gap-x-6 gap-y-14 pb-8 [grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))]">
             {[
-              { n: "01", t: "Recognise", d: "Abuse isn't always physical. Learn the quieter signs, from coercive control to economic and tech abuse.", icon: <Eye />, card: "bg-lilac", tile: "bg-purple text-white", num: "text-purple" },
-              { n: "02", t: "Listen", d: "Leave the door open. Respond with empathy, without judgement, and without pushing for more.", icon: <Chat />, card: "bg-blush", tile: "bg-pink text-white", num: "text-pink" },
-              { n: "03", t: "Signpost", d: "Know where to point someone for specialist help, nationally and locally, when it's safe to do so.", icon: <ArrowRight size={30} strokeWidth={2} />, card: "bg-ink text-white", tile: "bg-pink-pale text-ink", num: "text-pink-pale" },
+              { n: "01", t: "Recognise", d: "Abuse isn't always physical. Learn the quieter signs, from coercive control to economic and tech abuse.", card: "bg-lilac", tile: "bg-purple text-white" },
+              { n: "02", t: "Listen", d: "Leave the door open. Respond with empathy, without judgement, and without pushing for more.", card: "bg-blush", tile: "bg-pink text-white" },
+              { n: "03", t: "Signpost", d: "Know where to point someone for specialist help, nationally and locally, when it's safe to do so.", card: "bg-ink text-white", tile: "bg-pink-pale text-ink" },
             ].map((c) => (
-              <div key={c.n} className={`rounded-[32px_32px_32px_8px] px-9 pb-9 pt-10 ${c.card}`}>
-                <div className={`mb-7 flex h-16 w-16 items-center justify-center rounded-[20px] ${c.tile}`}>{c.icon}</div>
-                <p className={`m-0 mb-1.5 text-sm font-black tracking-[.08em] ${c.num}`}>{c.n}</p>
+              <div key={c.n} className={`relative rounded-[32px] px-9 pb-9 pt-10 ${c.card}`}>
+                <div className={`mb-6 flex h-16 w-16 items-center justify-center rounded-[20px] text-[26px] font-black tracking-[-0.02em] ${c.tile}`}>{c.n}</div>
                 <h3 className={`m-0 mb-3 text-[28px] font-black ${c.n === "03" ? "" : "text-ink"}`}>{c.t}</h3>
                 <p className={`m-0 text-[17px] leading-relaxed ${c.n === "03" ? "text-lilac-200" : ""}`}>{c.d}</p>
+                <span aria-hidden="true" className={`absolute left-14 top-[calc(100%-1px)] h-8 w-10 [clip-path:polygon(0_0,100%_0,0_100%)] ${c.card}`} />
               </div>
             ))}
           </div>
