@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { Eyebrow } from "@/components/Button";
+import { buttonBase, buttonStyles, Eyebrow } from "@/components/Button";
+import { ArrowDown } from "@/components/Icons";
 import { Container, ContentWithSidebar, EmergencyPanel, PageBanner, StaySafeCard, TrainingCard } from "@/components/Sections";
 import { SupportDirectory } from "@/components/Support";
 import { getPage, getSupportServices } from "@/lib/content";
@@ -36,10 +37,16 @@ export default async function SupportPage({ params }: Props) {
 
   return (
     <>
-      <PageBanner eyebrow={page.eyebrow} title={page.title} introHtml={page.introHtml} image={page.image} />
+      <PageBanner eyebrow={page.eyebrow} title={page.title} introHtml={page.introHtml} image={page.image}>
+        {listed.length > 0 && (
+          <a href="#services" className={`${buttonBase} ${buttonStyles.pink} mt-8`}>
+            Find support services <ArrowDown />
+          </a>
+        )}
+      </PageBanner>
       <ContentWithSidebar html={page.html} prose="guide" before={<EmergencyPanel />} aside={<><StaySafeCard /><TrainingCard /></>} />
       {listed.length > 0 && (
-        <section className="bg-lilac px-6 py-20 md:py-24">
+        <section id="services" className="scroll-mt-[100px] bg-lilac px-6 py-20 md:py-24">
           <Container>
             <div className="mb-10 max-w-[720px]">
               <Eyebrow>Get support</Eyebrow>

@@ -62,3 +62,6 @@ export const Users = ({ size = 22, className }: P) => (
 export const Gift = ({ size = 22, className }: P) => (
   <svg {...base(size)} strokeWidth={2.2} className={className}><rect x="3" y="8" width="18" height="5" rx="1" /><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 3.5 7 8 12 8zM12 8s1.5-5 4-4.5S17 8 12 8z" /></svg>
 );
+export const ArrowDown = ({ size = 18, className, strokeWidth = 2.5 }: P) => (
+  <svg {...base(size)} strokeWidth={strokeWidth} className={className}><path d="M12 5v14M6 13l6 6 6-6" /></svg>
+);
