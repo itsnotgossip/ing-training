@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import type { SupportArea, SupportService } from "@/lib/content";
-import { ArrowRight } from "./Icons";
 
 const Phone = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -13,9 +12,20 @@ const Clock = () => (
   <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
 );
 
+const Globe = () => (
+  <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" /></svg>
+);
+const Mail = () => (
+  <svg width={16} height={16} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+);
+
 // One service as a card: name, tags, description, then ways to get in touch.
+const contactCls = "group flex items-center gap-3 rounded-2xl bg-lilac px-4 py-3 text-ink no-underline transition-colors duration-300 hover:bg-purple hover:text-white";
+const iconCls = "flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-purple";
+
 export function ServiceCard({ service }: { service: SupportService }) {
   const s = service;
+  const hasContact = Boolean(s.phones?.length || s.email);
   return (
     <article className="flex flex-col rounded-[28px] border-2 border-line bg-white p-7 shadow-[0_14px_36px_rgba(69,51,87,.06)]">
       {s.tags && s.tags.length > 0 && (
@@ -26,17 +36,28 @@ export function ServiceCard({ service }: { service: SupportService }) {
         </ul>
       )}
       <h3 className="m-0 mb-2 text-xl font-black leading-tight text-ink">{s.name}</h3>
-      <p className="m-0 mb-5 text-[15px] leading-relaxed">{s.description}</p>
-      {s.note && <p className="m-0 mb-5 rounded-2xl bg-blush px-4 py-3 text-sm font-bold leading-snug text-ink">{s.note}</p>}
+      <p className="m-0 text-[15px] leading-relaxed">{s.description}</p>
 
-      <div className="mt-auto flex flex-col gap-2.5">
+      {/* Details: opening hours, and the website when there is also a phone
+          or email to put at the bottom. */}
+      {(s.hours || (s.url && hasContact)) && (
+        <ul className="m-0 mt-4 flex list-none flex-col gap-2 p-0 text-sm font-bold text-muted">
+          {s.hours && <li className="flex items-start gap-2"><span className="mt-0.5 flex-none text-purple"><Clock /></span>{s.hours}</li>}
+          {s.url && hasContact && (
+            <li className="flex items-start gap-2">
+              <span className="mt-0.5 flex-none text-purple"><Globe /></span>
+              <a href={s.url} target="_blank" rel="noopener noreferrer" className="font-extrabold text-purple no-underline hover:text-purple-dark">{s.website ?? "Visit website"}</a>
+            </li>
+          )}
+        </ul>
+      )}
+      {s.note && <p className="m-0 mt-4 rounded-2xl bg-blush px-4 py-3 text-sm font-bold leading-snug text-ink">{s.note}</p>}
+
+      {/* Ways to get in touch sit along the bottom, so they line up across a row. */}
+      <div className="mt-auto flex flex-col gap-2.5 pt-6">
         {s.phones?.map((p) => (
-          <a
-            key={p.number}
-            href={`${p.text ? "sms" : "tel"}:${p.number.replace(/\s/g, "")}`}
-            className="group flex items-center gap-3 rounded-2xl bg-lilac px-4 py-3 text-ink no-underline transition-colors hover:bg-purple hover:text-white"
-          >
-            <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-white text-purple"><Phone size={16} /></span>
+          <a key={p.number} href={`${p.text ? "sms" : "tel"}:${p.number.replace(/\s/g, "")}`} className={contactCls}>
+            <span className={iconCls}><Phone size={16} /></span>
             <span className="min-w-0">
               <span className="block text-lg font-black leading-tight">{p.number}</span>
               {p.label && <span className="block text-[13px] font-bold opacity-75">{p.label}</span>}
@@ -44,12 +65,15 @@ export function ServiceCard({ service }: { service: SupportService }) {
           </a>
         ))}
         {s.email && (
-          <a href={`mailto:${s.email}`} className="break-all rounded-2xl bg-lilac px-4 py-3 font-extrabold text-ink no-underline transition-colors hover:bg-purple hover:text-white">{s.email}</a>
+          <a href={`mailto:${s.email}`} className={contactCls}>
+            <span className={iconCls}><Mail /></span>
+            <span className="min-w-0 break-all font-black">{s.email}</span>
+          </a>
         )}
-        {s.hours && <p className="m-0 mt-1 flex items-start gap-2 text-sm font-bold text-muted"><span className="mt-0.5 flex-none text-purple"><Clock /></span>{s.hours}</p>}
-        {s.url && (
-          <a href={s.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-2 self-start text-[15px] font-extrabold text-purple no-underline hover:text-purple-dark">
-            {s.website ?? "Visit website"} <ArrowRight size={16} />
+        {!hasContact && s.url && (
+          <a href={s.url} target="_blank" rel="noopener noreferrer" className={contactCls}>
+            <span className={iconCls}><Globe /></span>
+            <span className="min-w-0 break-all text-lg font-black leading-tight">{s.website ?? "Visit website"}</span>
           </a>
         )}
       </div>
