@@ -1,5 +1,5 @@
 import { Facebook, Instagram, Mail, Phone } from "@/components/Icons";
-import { Container, DonateBand, NeedHelpCard, PageBanner } from "@/components/Sections";
+import { Container, NeedHelpCard, PageBanner } from "@/components/Sections";
 import { site } from "@/lib/site";
 
 export const metadata = {
@@ -37,7 +37,6 @@ export default function Contact() {
           <NeedHelpCard />
         </Container>
       </section>
-      <DonateBand />
     </>
   );
 }

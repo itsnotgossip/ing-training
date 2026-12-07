@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "@/components/Icons";
-import { ContentWithSidebar, DonateBand, NeedHelpCard, PageBanner, TrainingCard } from "@/components/Sections";
+import { ContentWithSidebar, NeedHelpCard, PageBanner, TrainingCard } from "@/components/Sections";
 import { formatDate, getPost, getPosts } from "@/lib/content";
 
 // News posts live at the root of the site (e.g. /why-were-called-its-not-gossip/),
@@ -58,7 +58,6 @@ export default async function PostPage({ params }: Props) {
           </>
         }
       />
-      <DonateBand />
     </article>
   );
 }

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Container, DonateBand, PageBanner } from "@/components/Sections";
+import { Container, PageBanner } from "@/components/Sections";
 import { formatDate, getPosts } from "@/lib/content";
 
 export const metadata = {
@@ -28,7 +28,6 @@ export default function Blog() {
           ))}
         </Container>
       </section>
-      <DonateBand />
     </>
   );
 }

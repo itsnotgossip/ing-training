@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { Page } from "@/lib/content";
-import { ContentWithSidebar, DonateBand, PageBanner } from "./Sections";
+import { ContentWithSidebar, PageBanner } from "./Sections";
 
 // A standard page: banner, Markdown body with the help sidebar, donate band.
 export function MarkdownPage({ page, after }: { page: Page; after?: ReactNode }) {
@@ -9,7 +9,6 @@ export function MarkdownPage({ page, after }: { page: Page; after?: ReactNode })
       <PageBanner eyebrow={page.eyebrow} title={page.title} introHtml={page.introHtml} image={page.image} />
       <ContentWithSidebar html={page.html} />
       {after}
-      <DonateBand />
     </>
   );
 }

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button, Eyebrow } from "@/components/Button";
 import { ArrowRight } from "@/components/Icons";
-import { Container, DonateBand, NeedHelpCard, PageBanner } from "@/components/Sections";
+import { Container, NeedHelpCard, PageBanner } from "@/components/Sections";
 
 export const metadata = {
   title: "Get Support",
@@ -58,7 +58,6 @@ export default function GetSupport() {
           </div>
         </Container>
       </section>
-      <DonateBand />
     </>
   );
 }

@@ -118,7 +118,7 @@ export function NewsSection({ posts, title = "News & events" }: { posts: Post[];
 
 export function DonateBand() {
   return (
-    <section className="px-6 pb-24">
+    <section aria-label="Support our work" className="relative px-6 text-body [background:linear-gradient(to_bottom,transparent_50%,var(--color-ink)_50%)]">
       <Container className="flex flex-wrap items-center justify-between gap-8 rounded-[40px] bg-blush p-[clamp(36px,5vw,64px)]">
         <div className="max-w-[620px]">
           <H2 className="mb-3.5">You can be the difference</H2>
