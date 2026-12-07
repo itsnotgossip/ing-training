@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en-GB" className={nunito.variable}>
-      <body className="min-h-screen bg-white font-sans text-body">
+      <body className="min-h-screen bg-white font-sans font-medium text-body">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-white focus:px-5 focus:py-3 focus:font-extrabold">Skip to content</a>
         <HelplineBar />
         <Header />

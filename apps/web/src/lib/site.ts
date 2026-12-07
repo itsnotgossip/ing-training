@@ -24,9 +24,9 @@ export const site = {
 
 export const nav = [
   { label: "Training", href: site.trainingUrl },
-  { label: "Get support", href: "/get-support/" },
-  { label: "Get involved", href: "/get-involved/" },
-  { label: "About us", href: "/about/" },
+  { label: "Get Support", href: "/get-support/" },
+  { label: "Get Involved", href: "/get-involved/" },
+  { label: "About Us", href: "/about/" },
   { label: "News", href: "/blog/" },
   { label: "Contact", href: "/contact/" },
 ];

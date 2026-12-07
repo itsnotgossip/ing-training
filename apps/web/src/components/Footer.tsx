@@ -43,8 +43,8 @@ export function Footer() {
                   <a href={`tel:${site.phone.replace(/\s/g, "")}`} className={linkCls}>{site.phone}</a>
                   <a href={`mailto:${site.email}`} className={linkCls}>{site.email}</a>
                   <div className="mt-1.5 flex gap-2.5">
-                    <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 hover:text-white"><Facebook /></a>
-                    <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20 hover:text-white"><Instagram /></a>
+                    <a href={site.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-300 hover:bg-pink hover:text-white"><Facebook /></a>
+                    <a href={site.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white transition-colors duration-300 hover:bg-pink hover:text-white"><Instagram /></a>
                   </div>
                 </div>
               </div>
