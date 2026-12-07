@@ -224,29 +224,54 @@ export function NeedHelpCard() {
   );
 }
 
-export function TrainingCard() {
+// A screenshot of the training in a floating browser window, on the same
+// soft pink and lilac wash as the video thumbnail.
+function TrainingShot({ className = "h-[200px]", tag = true }: { className?: string; tag?: boolean }) {
   return (
-    <div className="rounded-[28px] bg-blush p-3">
-      {/* A screenshot of the training in a floating browser window, on the
-          same soft pink and lilac wash as the video thumbnail. */}
-      <div className="relative h-[200px] overflow-hidden rounded-[20px] bg-[#f4eef8]">
-        <Blob className="-left-10 -top-12 h-44 w-44 bg-[#eab6d6] opacity-90 blur-[40px]" />
-        <Blob className="-bottom-14 -right-8 h-48 w-48 bg-[#c7b3e6] opacity-90 blur-[40px]" />
-        <div className="absolute left-1/2 top-7 w-[84%] -translate-x-1/2 rotate-[-4deg] overflow-hidden rounded-xl bg-white shadow-[0_18px_40px_rgba(69,51,87,.25)]">
-          <div className="flex items-center gap-1 border-b border-line px-2.5 py-1.5" aria-hidden="true">
-            <span className="h-1.5 w-1.5 rounded-full bg-pink-bright" /><span className="h-1.5 w-1.5 rounded-full bg-lilac-300" /><span className="h-1.5 w-1.5 rounded-full bg-lilac-300" />
-            <span className="ml-1.5 truncate text-[9px] font-bold text-muted">training.itsnotgossip.org</span>
-          </div>
-          <Image src="/images/training-screenshot.jpg" alt="A step from the free online training" width={812} height={461} sizes="300px" className="block h-auto w-full" />
+    <div className={`relative overflow-hidden rounded-[20px] bg-[#f4eef8] ${className}`}>
+      <Blob className="-left-10 -top-12 h-44 w-44 bg-[#eab6d6] opacity-90 blur-[40px]" />
+      <Blob className="-bottom-14 -right-8 h-48 w-48 bg-[#c7b3e6] opacity-90 blur-[40px]" />
+      <div className="absolute left-1/2 top-7 w-[84%] max-w-[300px] -translate-x-1/2 rotate-[-4deg] overflow-hidden rounded-xl bg-white shadow-[0_18px_40px_rgba(69,51,87,.25)]">
+        <div className="flex items-center gap-1 border-b border-line px-2.5 py-1.5" aria-hidden="true">
+          <span className="h-1.5 w-1.5 rounded-full bg-pink-bright" /><span className="h-1.5 w-1.5 rounded-full bg-lilac-300" /><span className="h-1.5 w-1.5 rounded-full bg-lilac-300" />
+          <span className="ml-1.5 truncate text-[9px] font-bold text-muted">training.itsnotgossip.org</span>
         </div>
+        <Image src="/images/training-screenshot.jpg" alt="A step from the free online training" width={812} height={461} sizes="300px" className="block h-auto w-full" />
+      </div>
+      {tag && (
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-pink px-3 py-1.5 text-xs font-black text-white shadow-[0_8px_18px_rgba(169,77,136,.35)]">
           <Award size={14} strokeWidth={2.4} /> Free · 20 mins
         </span>
-      </div>
+      )}
+    </div>
+  );
+}
+
+export function TrainingCard() {
+  return (
+    <div className="rounded-[28px] bg-blush p-3">
+      <TrainingShot />
       <div className="flex flex-col items-center px-5 pb-5 pt-6 text-center">
         <p className="m-0 mb-2 text-xl font-black text-ink">Free salon training</p>
         <p className="m-0 mb-5 text-[15px] leading-relaxed">Around 20 minutes online, with a certificate for you and your salon.</p>
         <Button href={site.trainingUrl} className="!px-6 !py-3 !text-base">Start free training <ArrowRight /></Button>
+      </div>
+    </div>
+  );
+}
+
+// The same promotion as a slim, full-width bar.
+export function TrainingBar() {
+  return (
+    <div className="flex flex-col gap-6 rounded-[28px] bg-blush p-3 md:flex-row md:items-center md:pr-10">
+      <TrainingShot className="h-[150px] md:w-[300px] md:flex-none" tag={false} />
+      <div className="min-w-0 flex-1 px-5 md:px-0">
+        <p className="m-0 mb-1.5 text-sm font-extrabold uppercase tracking-[.08em] text-pink">Free · 20 minutes · Certificate</p>
+        <p className="m-0 mb-1.5 text-2xl font-black text-ink">Free salon training</p>
+        <p className="m-0 text-base leading-relaxed">Learn to recognise the signs of domestic abuse and respond with compassion, with a certificate for you and your salon.</p>
+      </div>
+      <div className="px-5 pb-5 md:p-0">
+        <Button href={site.trainingUrl}>Start free training <ArrowRight /></Button>
       </div>
     </div>
   );

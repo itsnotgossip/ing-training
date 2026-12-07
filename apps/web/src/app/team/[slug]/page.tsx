@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
-import { Eyebrow } from "@/components/Button";
 import { PostCard, SplitBanner } from "@/components/Post";
-import { Container, ContentWithSidebar } from "@/components/Sections";
+import { Container, TrainingBar } from "@/components/Sections";
 import { getPostsBy, getTeam, getTeamMember } from "@/lib/content";
 
 // One page per team member, at the same address as on WordPress
@@ -43,10 +42,17 @@ export default async function TeamMemberPage({ params }: Props) {
         {member.role && <p className="m-0 mt-3 text-xl font-extrabold text-pink">{member.role}</p>}
         <p className="m-0 mt-5 max-w-[520px] text-lg leading-[1.6]">{snippet(member.summaryHtml)}</p>
       </SplitBanner>
-      <ContentWithSidebar>
-        <Eyebrow>About {first}</Eyebrow>
-        <div className="prose" dangerouslySetInnerHTML={{ __html: member.html }} />
-      </ContentWithSidebar>
+      <section className="px-6 py-20 md:py-24">
+        <Container>
+          <div className="grid gap-x-16 gap-y-6 lg:grid-cols-[minmax(0,340px)_minmax(0,1fr)]">
+            <h2 className="m-0 text-[clamp(32px,3.4vw,44px)] font-black leading-[1.1] tracking-[-0.01em] text-ink">About {first}</h2>
+            <div className="prose max-w-[760px]" dangerouslySetInnerHTML={{ __html: member.html }} />
+          </div>
+          <div className="mt-16">
+            <TrainingBar />
+          </div>
+        </Container>
+      </section>
       {posts.length > 0 && (
         <section className="px-6 pb-[120px]">
           <Container>
