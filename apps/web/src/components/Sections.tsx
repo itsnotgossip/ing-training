@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { faqs, site, stats } from "@/lib/site";
 import { formatDate, toInlineHtml, type Post } from "@/lib/content";
 import { Button, Eyebrow } from "./Button";
+import { BubbleTail } from "./BubbleTail";
 import { CountUp } from "./CountUp";
 import { ArrowRight, Award, Heart, Plus, Scissors } from "./Icons";
 
@@ -29,13 +30,14 @@ export function StatsSection() {
           </div>
           <p className="m-0 max-w-[380px] text-[17px] leading-relaxed">Salon professionals are well placed to notice when something isn&apos;t right. A kind, safe response can make all the difference.</p>
         </div>
-        <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
+        <div className="grid gap-x-5 gap-y-12 pb-8 [grid-template-columns:repeat(auto-fit,minmax(240px,1fr))]">
           {stats.map((s, i) => {
             const last = i === stats.length - 1;
             return (
-              <div key={s.value} className={`rounded-[28px] p-8 ${last ? "bg-pink text-white" : "bg-lilac"}`}>
+              <div key={s.value} className={`relative rounded-[28px] p-8 ${last ? "bg-pink text-white" : "bg-lilac"}`}>
                 <p className={`m-0 mb-2.5 text-[52px] font-black leading-none tracking-[-0.02em] ${last ? "" : "text-purple"}`}><CountUp value={s.value} /></p>
                 <p className="m-0 text-base leading-normal">{s.label}</p>
+                <BubbleTail className={last ? "text-pink" : "text-lilac"} />
               </div>
             );
           })}

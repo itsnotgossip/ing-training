@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Button, Eyebrow } from "@/components/Button";
+import { BubbleTail } from "@/components/BubbleTail";
 import { ArrowRight, Award, Heart, Play } from "@/components/Icons";
 import { ModulePreview } from "@/components/ModulePreview";
 import { PathwayTabs } from "@/components/PathwayTabs";
@@ -161,7 +162,7 @@ export default function Home() {
                 <div className={`mb-6 flex h-16 w-16 items-center justify-center rounded-[20px] text-[26px] font-black tracking-[-0.02em] ${c.tile}`}>{c.n}</div>
                 <h3 className={`m-0 mb-3 text-[28px] font-black ${c.n === "03" ? "" : "text-ink"}`}>{c.t}</h3>
                 <p className={`m-0 text-[17px] leading-relaxed ${c.n === "03" ? "text-lilac-200" : ""}`}>{c.d}</p>
-                <svg aria-hidden="true" viewBox="0 0 40 32" className={`absolute left-14 top-[calc(100%-1px)] h-8 w-10 ${c.tail}`}><path d="M0 0H40L8.5 27.5Q0 34.5 0 23.5Z" fill="currentColor" /></svg>
+                <BubbleTail className={c.tail} />
               </div>
             ))}
           </div>
