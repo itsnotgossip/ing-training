@@ -1,5 +1,7 @@
 ---
 name: "Rebecca Halford"
+role: "Founder"
+avatar: "/images/content/rebecca-avatar.jpg"
 order: 1
 image: "/images/content/ing-launch-becky-1000x1333.jpeg"
 ---

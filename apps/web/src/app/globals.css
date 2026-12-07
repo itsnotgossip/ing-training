@@ -96,7 +96,12 @@ details[open] .faq-plus { transform: rotate(45deg); }
 .prose ul { list-style: disc; } .prose ol { list-style: decimal; }
 .prose ul ul { list-style: circle; } .prose li { margin-top: .5em; }
 .prose li::marker { color: var(--color-pink-bright); }
-.prose blockquote { border-radius: 20px; background: var(--color-blush); padding: 20px 24px; font-style: italic; color: var(--color-ink); }
+/* Quotes are pull quotes: a pink rule and larger, bold text. */
+.prose blockquote { border-left: 4px solid var(--color-pink-bright); padding: 4px 0 4px 24px; margin-top: 1.4em; margin-bottom: 1.4em; color: var(--color-ink); font-size: 22px; font-weight: 800; line-height: 1.45; }
+.prose blockquote p + p { margin-top: .6em; }
+/* Several pictures in a row become a tidy gallery. */
+.prose p:has(> img + img) { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.prose p:has(> img + img) > img { margin: 0; width: 100%; aspect-ratio: 1; object-fit: cover; }
 .prose img { border-radius: 20px; max-width: 100%; height: auto; display: inline-block; vertical-align: top; }
 .prose p > a > img, .prose p > img { margin: 0 8px 8px 0; }
 .prose hr { border: 0; border-top: 2px solid var(--color-line); margin: 2em 0; }

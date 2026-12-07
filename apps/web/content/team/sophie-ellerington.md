@@ -1,5 +1,6 @@
 ---
 name: "Sophie Ellerington"
+role: "Lecturer and researcher"
 order: 3
 image: "/images/content/ing-team.jpg"
 ---

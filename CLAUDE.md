@@ -30,8 +30,12 @@ Words live in Markdown files, so most edits never touch code:
 - `apps/web/content/posts/`: news posts, one file each. The file name is the
   web address (`why-were-called-its-not-gossip.md` is
   `/why-were-called-its-not-gossip/`). To add a post, copy one, change the
-  top section (title, date, categories, image, description) and the words.
+  top section (title, date, categories, image, description, author) and the words.
+  `author` is a team member's file name from `content/team/`, such as
+  `rebecca-halford`; their photo, role and bio then show on the post.
 - `apps/web/content/team/`: one file per team member on the About page.
+  `role` shows under their name; `avatar` is a close-up photo used on posts
+  they wrote (without one, their initials show instead).
 - `apps/web/src/lib/site.ts`: phone, email, donate link, menu, the statistics,
   the FAQs, the About page goals, and salons on the Wall of Solidarity.
 - `apps/web/public/images/`: pictures. Put new ones in `images/content/`.

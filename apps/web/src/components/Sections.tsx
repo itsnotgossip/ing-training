@@ -72,7 +72,7 @@ export function FaqSection() {
 
 const categoryLabel = (p: Post) => p.categories.includes("Events") ? "Event" : p.categories[0] ?? "News";
 
-export function NewsSection({ posts, title = "News & events" }: { posts: Post[]; title?: string }) {
+export function NewsSection({ posts, title = "News & events", latestLabel = true }: { posts: Post[]; title?: string; latestLabel?: boolean }) {
   const [first, ...rest] = posts;
   if (!first) return null;
   return (
@@ -87,7 +87,7 @@ export function NewsSection({ posts, title = "News & events" }: { posts: Post[];
             <Blob className="-right-20 -top-20 h-80 w-80 bg-[#c58cc0] opacity-70 blur-[60px]" />
             <div className="relative h-[170px] w-full flex-none overflow-hidden rounded-[22px] bg-lilac-200">
               {first.image && <Image src={first.image} alt="" fill sizes="(max-width: 760px) 90vw, 560px" className="object-cover" />}
-              <span className="absolute left-3.5 top-3.5 rounded-full bg-white px-3 py-1.5 text-[13px] font-extrabold text-purple-dark shadow-[0_4px_12px_rgba(46,33,64,.18)]">Latest</span>
+              {latestLabel && <span className="absolute left-3.5 top-3.5 rounded-full bg-white px-3 py-1.5 text-[13px] font-extrabold text-purple-dark shadow-[0_4px_12px_rgba(46,33,64,.18)]">Latest</span>}
             </div>
             <div className="relative px-5 pb-5 pt-5">
               <p className="m-0 mb-2 text-[15px] font-extrabold text-pink-pale">{formatDate(first.date, "month")} · {categoryLabel(first)}</p>

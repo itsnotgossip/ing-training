@@ -1,5 +1,6 @@
 ---
 name: "Sarah Morran"
+role: "Psychotherapist"
 order: 2
 image: "/images/content/ing-team.jpg"
 ---

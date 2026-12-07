@@ -3,25 +3,19 @@ title: "Facing the Reality: Domestic Abuse, Femicide & Suicide"
 date: "2025-06-14"
 categories: ["News"]
 image: "/images/content/facing-the-reality.png"
-description: "Trigger Warning: This blog discusses domestic abuse, femicide and suicide. If these issues may be distressing for you, please read with care. You are not alone, and support is available: National Domestic Abuse Helpline – 0808 2000 247 If you are in immediate danger, please call 999. It’s hard to find the right words for …"
+description: "262 people died in England and Wales in a year as a result of domestic abuse. What the latest Domestic Homicide Project report shows, and what needs to change."
+author: "rebecca-halford"
 ---
 
-**Trigger Warning**: This blog discusses domestic abuse, femicide and suicide. If these issues may be distressing for you, please read with care. You are not alone, and support is available:
-
-**National Domestic Abuse Helpline – 0808 2000 247**  
-**If you are in immediate danger, please call 999.**
-
----
+**Content note:** this post discusses domestic abuse, femicide and suicide. Please read with care. You are not alone, and support is available from the National Domestic Abuse Helpline on **0808 2000 247**. If you are in immediate danger, call **999**.
 
 It’s hard to find the right words for what we’re about to share. Because this isn’t just a report or a set of statistics, this is about people. About women. About real lives that have been lost to preventable violence.
 
-At *It’s Not Gossip*, we believe it’s our duty to help make sense of what this report means  and what needs to change to stop preventable deaths. We’re talking about daughters, sisters, mothers, friends. Women who should still be here. Their names aren’t just numbers in a report, they are people whose stories deserve to be heard, remembered and learned from.
+At It’s Not Gossip, we believe it’s our duty to help make sense of what this report means, and what needs to change to stop preventable deaths. We’re talking about daughters, sisters, mothers, friends. Women who should still be here. Their names aren’t just numbers in a report, they are people whose stories deserve to be heard, remembered and learned from.
 
 And yet, in 2024, domestic abuse is not only still happening, it’s getting worse. Despite changes in legislation, improved communication between services, and growing public awareness, the number of deaths connected to domestic abuse is still rising. That is unacceptable.
 
----
-
-### The Latest Report: A Stark Reminder
+## What the latest report shows
 
 A recent [report](https://www.vkpp.org.uk/vkpp-work/domestic-homicide-project/) from the Domestic Homicide Project revealed 262 people died in England and Wales between April 2023 and March 2024 as a result of domestic abuse.
 
@@ -39,9 +33,7 @@ Here’s what the numbers show:
 
 Let that sink in.
 
----
-
-### So Where Is the System Failing?
+## Where is the system failing?
 
 This question is at the heart of what so many of us are feeling: how is this still happening?
 
@@ -52,10 +44,8 @@ Too often, women are not believed. Red flags are missed. Cases are not investiga
 Assistant Commissioner Louisa Rolfe said it clearly:
 
 > “The scale and impact is incomprehensible and as a society, we cannot delay action to prevent future deaths.”
->
-> ---
 
-### What Needs to Change?
+## What needs to change
 
 Police forces are beginning to make changes. New training, updated protocols for investigating suspected suicides, faster responses through tech and stronger protective orders are starting to take shape. Some forces are piloting [Raneem’s Law](https://www.gov.uk/government/news/first-domestic-abuse-specialists-embedded-in-999-control-rooms), embedding domestic abuse support in police contact rooms.
 
@@ -63,13 +53,11 @@ But we need more. We need better information sharing, more integrated support ac
 
 We also need to listen to those left behind, the bereaved families who are fighting for change in the names of their loved ones. They are the heart of this movement.
 
----
-
-### What Can We Do?
+## What we can all do
 
 We don’t have all the answers, but we believe the right conversations can lead to real change.
 
-At *It’s Not Gossip*, we’re working to ensure the warning signs of domestic abuse don’t go unnoticed. Our approach begins with education, starting in places where people often feel safe enough to talk: hair and beauty salons.
+At It’s Not Gossip, we’re working to ensure the warning signs of domestic abuse don’t go unnoticed. Our approach begins with education, starting in places where people often feel safe enough to talk: hair and beauty salons.
 
 In the months ahead, we’ll be launching training to help salon professionals recognise early signs of domestic abuse and signpost support safely and sensitively.
 
@@ -84,9 +72,7 @@ Let’s keep asking the difficult questions:
 
 If you want to know more about how you can personally join the fight against domestic abuse, please visit [Women’s Aid](https://www.womensaid.org.uk/get-involved/) for ideas.
 
----
-
-### We Stand With You
+## We stand with you
 
 To every survivor.  
 To every person grieving someone lost to domestic abuse.  
@@ -94,11 +80,11 @@ To every friend, every neighbour, every mother raising daughters and sons, that 
 
 We stand with you.
 
-At *It’s Not Gossip*, we believe lasting change starts with listening, learning and acting together. Whether through policy, community education or individual conversations: every action matters.
+At It’s Not Gossip, we believe lasting change starts with listening, learning and acting together. Whether through policy, community education or individual conversations: every action matters.
 
 These women must not be forgotten. Their stories must lead to something better.
 
-Click [here](/get-involved/) to find out how you can get involved with *It’s Not Gossip* and help bring an end to domestic abuse.
+Find out how you can [get involved with It’s Not Gossip](/get-involved/) and help bring an end to domestic abuse.
 
 If you or someone you know is experiencing domestic abuse, you can get help.  
 National Domestic Abuse Helpline: 0808 2000 247

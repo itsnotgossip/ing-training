@@ -59,6 +59,7 @@ export type Post = {
   categories: string[];
   image?: string;
   description: string;
+  author?: string; // a team member's file name, e.g. "rebecca-halford"
   html: string;
 };
 
@@ -72,6 +73,7 @@ function readPost(file: string): Post {
     categories: data.categories ?? [],
     image: data.image,
     description: data.description ?? "",
+    author: data.author,
     html: toHtml(content.trim()),
   };
 }
@@ -88,7 +90,9 @@ export function getPost(slug: string): Post | undefined {
   return getPosts().find((p) => p.slug === slug);
 }
 
-export type TeamMember = { slug: string; name: string; role?: string; image?: string; order: number; html: string };
+// avatar is a photo of just that person, for author bylines. summary is the
+// first paragraph of their bio, for the author box under news posts.
+export type TeamMember = { slug: string; name: string; role?: string; image?: string; avatar?: string; order: number; html: string; summaryHtml: string };
 
 export function getTeam(): TeamMember[] {
   const dir = path.join(root, "team");
@@ -97,9 +101,14 @@ export function getTeam(): TeamMember[] {
     .filter((f) => f.endsWith(".md"))
     .map((f) => {
       const { data, content } = matter(fs.readFileSync(path.join(dir, f), "utf8"));
-      return { slug: f.replace(/\.md$/, ""), name: data.name, role: data.role, image: data.image, order: data.order ?? 99, html: toHtml(content.trim()) };
+      const body = content.trim();
+      return { slug: f.replace(/\.md$/, ""), name: data.name, role: data.role, image: data.image, avatar: data.avatar, order: data.order ?? 99, html: toHtml(body), summaryHtml: toHtml(body.split(/\n\s*\n/)[0]) };
     })
     .sort((a, b) => a.order - b.order);
+}
+
+export function getTeamMember(slug?: string): TeamMember | undefined {
+  return slug ? getTeam().find((m) => m.slug === slug) : undefined;
 }
 
 export const formatDate = (d: string, style: "long" | "month" = "long") =>
