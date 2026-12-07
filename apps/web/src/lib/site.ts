@@ -43,7 +43,7 @@ export const nav: NavItem[] = [
     label: "Get Involved",
     href: "/get-involved/",
     children: [
-      { label: "Ways to get involved", href: "/get-involved/", description: "Surveys, focus groups, fundraising and more", icon: "heart" },
+      { label: "Ways to get involved", href: "/get-involved/", description: "Surveys, focus groups and fundraising", icon: "heart" },
       { label: "Wall of Solidarity", href: "/wall-of-solidarity/", description: "Salons and supporters standing with us", icon: "wall" },
       { label: "Donate", href: site.donateUrl, description: "Help us train more salons", icon: "donate", external: true },
     ],

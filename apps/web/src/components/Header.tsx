@@ -44,13 +44,13 @@ export function Header() {
           )}
         </nav>
         <div className="ml-auto flex items-center gap-2.5 min-[900px]:ml-0">
-          <a href={site.donateUrl} target="_blank" rel="noopener noreferrer" className="hidden h-[52px] items-center rounded-full bg-pink px-[26px] text-[17px] font-extrabold text-white no-underline shadow-[0_8px_20px_rgba(169,77,136,.25)] hover:bg-[#953f76] hover:text-white sm:inline-flex">
+          <a href={site.donateUrl} target="_blank" rel="noopener noreferrer" className="hidden h-11 items-center rounded-full bg-pink px-[22px] text-base font-extrabold text-white no-underline shadow-[0_8px_20px_rgba(169,77,136,.25)] hover:bg-[#953f76] hover:text-white sm:inline-flex">
             Donate
           </a>
-          <a href={site.trainingLoginUrl} aria-label="Log in to the Training Hub" className="flex h-[52px] w-[52px] flex-none items-center justify-center rounded-full border-2 border-purple text-purple transition-colors hover:bg-purple hover:text-white">
-            <User />
+          <a href={site.trainingLoginUrl} aria-label="Log in to the Training Hub" className="flex h-11 w-11 flex-none items-center justify-center rounded-full border-2 border-purple text-purple transition-colors hover:bg-purple hover:text-white">
+            <User size={21} />
           </a>
-          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="flex h-[52px] w-[52px] items-center justify-center rounded-full bg-lilac text-ink min-[900px]:hidden">
+          <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} className="flex h-11 w-11 items-center justify-center rounded-full bg-lilac text-ink min-[900px]:hidden">
             {open ? <Close size={20} /> : <Menu />}
           </button>
         </div>
@@ -126,8 +126,8 @@ function Dropdown({ item, active, pathname }: { item: NavItem; active: boolean; 
         id={id}
         className={`absolute left-1/2 top-full z-10 -translate-x-1/2 pt-5 transition-[opacity,translate,visibility] duration-200 ${open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"}`}
       >
-        <div className="w-[370px] rounded-3xl border border-line bg-white p-2.5 shadow-[0_24px_48px_-12px_rgba(74,46,111,.25)]">
-          <ul className="m-0 list-none p-0">
+        <div className="w-max min-w-[320px] rounded-3xl border border-line bg-white p-2.5 shadow-[0_24px_48px_-12px_rgba(74,46,111,.25)]">
+          <ul className="m-0 flex list-none flex-col gap-1 p-0">
             {item.children!.map((c) => (
               <li key={c.href}>
                 <DropdownLink c={c} current={pathname === c.href} />
@@ -152,14 +152,14 @@ function DropdownLink({ c, current }: { c: NavChild; current: boolean }) {
       href={c.href}
       {...linkProps(c)}
       aria-current={current ? "page" : undefined}
-      className={`group flex items-center gap-3.5 rounded-2xl p-3 no-underline transition-colors hover:bg-lilac ${current ? "bg-lilac" : ""}`}
+      className="group flex items-center gap-3.5 rounded-2xl p-3 pr-5 no-underline transition-colors hover:bg-lilac"
     >
-      <span className={`flex h-11 w-11 flex-none items-center justify-center rounded-full text-purple transition-colors group-hover:bg-white ${current ? "bg-white" : "bg-lilac"}`}>
+      <span className={`flex h-11 w-11 flex-none items-center justify-center rounded-full transition-colors ${current ? "bg-purple text-white" : "bg-lilac text-purple group-hover:bg-white"}`}>
         {icons[c.icon]}
       </span>
       <span className="flex flex-col">
-        <span className="text-[16px] font-extrabold leading-snug text-ink">{c.label}</span>
-        <span className="text-sm font-semibold leading-snug text-body">{c.description}</span>
+        <span className={`whitespace-nowrap text-[16px] font-extrabold leading-snug ${current ? "text-purple" : "text-ink"}`}>{c.label}</span>
+        <span className="whitespace-nowrap text-sm font-semibold leading-snug text-body">{c.description}</span>
       </span>
     </a>
   );
