@@ -69,6 +69,8 @@ function DesktopNav({ pathname, isActive }: { pathname: string; isActive: (n: Na
   const [active, setActive] = useState<string | null>(null);
   const [last, setLast] = useState<string | null>(null);
   const [instant, setInstant] = useState(true);
+  const [reduce, setReduce] = useState(false);
+  useEffect(() => setReduce(window.matchMedia("(prefers-reduced-motion: reduce)").matches), []);
   const [geo, setGeo] = useState<Record<string, { center: number; w: number; h: number }>>({});
   const navRef = useRef<HTMLElement>(null);
   const triggers = useRef<Record<string, HTMLDivElement | null>>({});
@@ -113,6 +115,17 @@ function DesktopNav({ pathname, isActive }: { pathname: string; isActive: (n: Na
   };
 
   const shown = active ?? last;
+
+  // Moving between menus, the old links fade and slide away quickly, then the
+  // new ones fade and slide in just after, so the change is easy to see.
+  const ease = "cubic-bezier(.4,0,.2,1)";
+  const linksTransition = (isOpen: boolean) => {
+    if (reduce) return "opacity 150ms, visibility 150ms";
+    if (instant) return "opacity 200ms, translate 200ms, visibility 200ms";
+    return isOpen
+      ? `left 300ms ${ease}, opacity 260ms ease-out 150ms, translate 380ms cubic-bezier(.2,.8,.2,1) 150ms, visibility 0s`
+      : `left 300ms ${ease}, opacity 150ms ease-in, translate 200ms ease-in, visibility 0s linear 150ms`;
+  };
   const g = shown ? geo[shown] : undefined;
   const order = dropdowns.map((d) => d.href);
   const slide = instant ? "" : "transition-[height] duration-300 ease-[cubic-bezier(.4,0,.2,1)]";
@@ -166,8 +179,8 @@ function DesktopNav({ pathname, isActive }: { pathname: string; isActive: (n: Na
             <div
               id={id}
               ref={(el) => { panels.current[n.href] = el; }}
-              className={`motion-reduce:transition-none absolute top-full z-20 mt-5 w-max min-w-[300px] p-2 ${instant ? "transition-[opacity,translate,visibility] duration-200" : "transition-[left,opacity,translate,visibility] duration-300 ease-[cubic-bezier(.4,0,.2,1)]"} ${isOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0"}`}
-              style={{ left: g ? g.center - g.w / 2 : 0, translate: isOpen || pos === 0 ? "0 0" : `${pos > 0 ? 28 : -28}px 0` }}
+              className={`absolute top-full z-20 mt-5 w-max min-w-[300px] p-2 ${isOpen ? "visible opacity-100" : "pointer-events-none invisible opacity-0"}`}
+              style={{ left: g ? g.center - g.w / 2 : 0, translate: isOpen || pos === 0 || reduce ? "0 0" : `${pos > 0 ? 40 : -40}px 0`, transition: linksTransition(isOpen) }}
             >
               <ul className="m-0 flex list-none flex-col gap-0.5 p-0">
                 {n.children.map((c) => (
