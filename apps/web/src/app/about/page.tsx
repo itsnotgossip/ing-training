@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import { BubbleTail } from "@/components/BubbleTail";
 import { Button, Eyebrow, HeartPill } from "@/components/Button";
+import { Award, Heart } from "@/components/Icons";
 import { TeamGrid } from "@/components/TeamGrid";
 import { Container, PageBanner, StatsSection } from "@/components/Sections";
 import { getPage, getTeam } from "@/lib/content";
@@ -121,8 +122,9 @@ export default function About() {
             </div>
             <div className="flex flex-col gap-5">
               {approachPoints.map((para, i) => (
-                <div key={i} className={`rounded-[28px] p-7 ${i % 2 ? "bg-lilac" : "bg-blush"}`}>
-                  <Prose html={para} className="text-[17px]" />
+                <div key={i} className={`flex items-start gap-5 rounded-[28px] p-7 ${i % 2 ? "bg-lilac" : "bg-blush"}`}>
+                  <span className={`flex h-12 w-12 flex-none items-center justify-center rounded-full bg-white ${i % 2 ? "text-purple" : "text-pink"}`}>{i % 2 ? <Award size={22} /> : <Heart size={22} />}</span>
+                  <Prose html={para} className="pt-1 text-[17px]" />
                 </div>
               ))}
             </div>
@@ -169,12 +171,13 @@ export default function About() {
               <Eyebrow>Looking ahead</Eyebrow>
               <H2>Where we’re heading</H2>
             </div>
-            <div className="grid gap-5 lg:grid-cols-2">
+            <div className="grid gap-x-5 gap-y-14 lg:grid-cols-2">
               {[future, beyond].map((part, i) =>
                 part ? (
-                  <div key={part.title} className="rounded-[32px] bg-white p-8 md:p-10">
+                  <div key={part.title} className="relative rounded-[32px] bg-white p-8 md:p-10">
                     <h3 className="m-0 mb-4 text-[26px] font-black text-ink">{part.title}</h3>
                     <Prose html={part.html} className="text-[17px] [&_em]:text-ink" />
+                    <BubbleTail className="text-white" />
                   </div>
                 ) : null,
               )}
