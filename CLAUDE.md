@@ -27,6 +27,10 @@ Words live in Markdown files, so most edits never touch code:
 - `apps/web/content/pages/`: About, Get Involved, Wall of Solidarity, Privacy
   Policy and the three Get Support guides. Text above `<!-- end intro -->`
   shows in the purple banner at the top; the rest is the page body.
+  On About, each `###` heading (Our Story, Our Vision, Our Mission, Our
+  Approach, Our Future Plans, Beyond the Salon, Join Us) has its own designed
+  section, so keep those headings as they are; a new heading shows as plain
+  text near the end of the page.
 - `apps/web/content/support-services.md`: every support service listed on
   the Get Support guides (name, area, phone numbers, hours, website, tags).
   "I'm worried about myself" shows them all; the other guides list theirs
