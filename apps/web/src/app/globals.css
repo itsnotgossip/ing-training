@@ -108,6 +108,10 @@ details[open] .faq-plus { transform: rotate(45deg); }
 .prose hr { border: 0; border-top: 2px solid var(--color-line); margin: 2em 0; }
 .prose table { width: 100%; border-collapse: collapse; font-size: 16px; }
 .prose th, .prose td { border-bottom: 1px solid var(--color-line); padding: 10px 8px; text-align: left; vertical-align: top; }
+/* Support guides: lists whose items start with a bold phrase become cards. */
+.guide ul:has(> li > strong:first-child) { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 14px; }
+.guide ul:has(> li > strong:first-child) > li { margin: 0; border-radius: 20px; background: var(--color-lilac); padding: 20px 22px; font-size: 16px; line-height: 1.6; }
+.guide ul:has(> li > strong:first-child) > li > strong:first-child { display: block; margin-bottom: 4px; font-size: 18px; font-weight: 900; color: var(--color-ink); }
 .prose-intro { font-size: 19px; line-height: 1.6; }
 .prose-intro p + p { margin-top: .8em; }
 .prose-intro strong { color: var(--color-ink); font-weight: 800; }

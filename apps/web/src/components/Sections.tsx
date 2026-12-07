@@ -277,13 +277,48 @@ export function TrainingBar() {
   );
 }
 
+// "If you're in danger" box at the top of each support guide.
+export function EmergencyPanel() {
+  return (
+    <div className="mb-12 rounded-[28px] bg-ink p-7 text-white sm:p-9">
+      <p className="m-0 mb-1 text-sm font-extrabold uppercase tracking-[.08em] text-pink-pale">If you are in immediate danger</p>
+      <a href="tel:999" className="mb-6 inline-block text-[44px] font-black leading-none tracking-[-0.01em] text-white no-underline hover:text-pink-pale">Call 999</a>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <div className="rounded-2xl bg-white/10 p-5">
+          <p className="m-0 mb-1 text-lg font-black">Can’t speak?</p>
+          <p className="m-0 text-[15px] leading-relaxed text-lilac-200">Dial 999, then press <strong className="text-white">55</strong> when asked. The police will respond.</p>
+        </div>
+        <div className="rounded-2xl bg-white/10 p-5">
+          <p className="m-0 mb-1 text-lg font-black">Can’t call?</p>
+          <p className="m-0 text-[15px] leading-relaxed text-lilac-200">You can text 999 if you’ve registered with the emergency SMS service. To register, text <strong className="text-white">REGISTER</strong> to 999.</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Tips for using the site safely, in the support guides' sidebar.
+export function StaySafeCard() {
+  return (
+    <div className="rounded-[28px] bg-lilac p-8">
+      <p className="m-0 mb-3 text-xl font-black text-ink">Staying safe online</p>
+      <ul className="m-0 flex list-none flex-col gap-3 p-0 text-[15px] leading-relaxed">
+        <li><strong className="text-ink">Leave quickly:</strong> press the Quick exit button, or Esc twice, to switch to another website straight away.</li>
+        <li><strong className="text-ink">Cover your tracks:</strong> a private or incognito window won’t save this visit in your history.</li>
+        <li><strong className="text-ink">Use a safe device</strong> if you think someone may be checking your phone or computer.</li>
+      </ul>
+    </div>
+  );
+}
+
 // Body content in Markdown with the help sidebar alongside.
-export function ContentWithSidebar({ html, children, aside }: { html?: string; children?: ReactNode; aside?: ReactNode }) {
+export function ContentWithSidebar({ html, children, aside, before, prose = "" }: { html?: string; children?: ReactNode; aside?: ReactNode; before?: ReactNode; prose?: string }) {
   return (
     <section className="px-6 py-20 md:py-24">
       <Container className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0 max-w-[780px]">
-          {html && <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />}
+          {before}
+          {html && <div className={`prose ${prose}`} dangerouslySetInnerHTML={{ __html: html }} />}
           {children}
         </div>
         <aside className="flex flex-col gap-5 lg:sticky lg:top-[124px] lg:self-start">

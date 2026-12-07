@@ -35,6 +35,9 @@ export type Page = {
   image?: string;
   introHtml: string;
   html: string;
+  // Support guides only: "all", or the services to list (with optional
+  // page-specific descriptions).
+  services?: "all" | { id: string; description?: string }[];
 };
 
 export function getPage(slug: string): Page {
@@ -49,7 +52,29 @@ export function getPage(slug: string): Page {
     image: data.image,
     introHtml: toHtml(intro.trim()),
     html: toHtml(body.trim()),
+    services: data.services,
   };
+}
+
+export type SupportArea = { id: string; name: string; note?: string };
+export type SupportService = {
+  id: string;
+  name: string;
+  area: string;
+  url?: string;
+  website?: string;
+  phones?: { number: string; label?: string; text?: boolean }[];
+  email?: string;
+  hours?: string;
+  tags?: string[];
+  description: string;
+  note?: string;
+};
+
+// The directory of support services, from content/support-services.md.
+export function getSupportServices(): { areas: SupportArea[]; services: SupportService[] } {
+  const { data } = matter(fs.readFileSync(path.join(root, "support-services.md"), "utf8"));
+  return { areas: data.areas ?? [], services: data.services ?? [] };
 }
 
 export type Post = {

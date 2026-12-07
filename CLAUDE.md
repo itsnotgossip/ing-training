@@ -27,6 +27,11 @@ Words live in Markdown files, so most edits never touch code:
 - `apps/web/content/pages/`: About, Get Involved, Wall of Solidarity, Privacy
   Policy and the three Get Support guides. Text above `<!-- end intro -->`
   shows in the purple banner at the top; the rest is the page body.
+- `apps/web/content/support-services.md`: every support service listed on
+  the Get Support guides (name, area, phone numbers, hours, website, tags).
+  "I'm worried about myself" shows them all; the other guides list theirs
+  under `services:` at the top of their file. The 999 box is the same on
+  every guide and lives in `EmergencyPanel` in `src/components/Sections.tsx`.
 - `apps/web/content/posts/`: news posts, one file each. The file name is the
   web address (`why-were-called-its-not-gossip.md` is
   `/why-were-called-its-not-gossip/`). To add a post, copy one, change the
