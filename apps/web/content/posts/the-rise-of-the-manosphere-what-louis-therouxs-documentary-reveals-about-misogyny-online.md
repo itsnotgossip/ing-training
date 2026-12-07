@@ -1,5 +1,5 @@
 ---
-title: "The Rise of the Manosphere: What Louis Theroux’s Documentary Reveals About Misogyny Online"
+title: "The Manosphere: What Louis Theroux’s Documentary Reveals"
 date: "2026-03-16"
 categories: ["News"]
 image: "/images/content/552bd3d9e53e8ad0cffee3238c217985.avif"

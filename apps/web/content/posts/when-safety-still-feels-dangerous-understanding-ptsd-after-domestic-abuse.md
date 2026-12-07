@@ -1,5 +1,5 @@
 ---
-title: "When Safety Still Feels Dangerous: Understanding PTSD After Domestic Abuse"
+title: "When Safety Still Feels Dangerous: PTSD After Domestic Abuse"
 date: "2025-10-10"
 categories: ["News"]
 image: "/images/content/Capture-1.png"

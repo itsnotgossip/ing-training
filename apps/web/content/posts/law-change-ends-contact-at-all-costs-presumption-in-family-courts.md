@@ -1,5 +1,5 @@
 ---
-title: "Law Change Ends ‘Contact at All Costs’ Presumption in Family Courts"
+title: "Family Courts to Drop the ‘Contact at All Costs’ Presumption"
 date: "2025-10-23"
 categories: ["News"]
 image: "/images/content/care-9719575_1280.jpg"
