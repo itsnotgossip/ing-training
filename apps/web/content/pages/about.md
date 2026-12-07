@@ -4,7 +4,9 @@ eyebrow: "Who We Are"
 image: "/images/content/4-1000x731.png"
 ---
 
-It’s Not Gossip is a Cheshire & Merseyside charity that trains salon professionals to recognise the signs of domestic abuse and point clients towards specialist support.
+**We’re a Cheshire & Merseyside charity training salon professionals to recognise domestic abuse and point clients towards support.**
+
+People often open up in the salon chair. We help the person listening know what to say, and where to find help.
 
 <!-- end intro -->
 

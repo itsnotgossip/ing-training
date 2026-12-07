@@ -189,7 +189,7 @@ export function WallSection({ wall, hero = false }: { wall: Wall; hero?: boolean
           <Heading className="m-0 mb-5 text-[clamp(38px,4.6vw,60px)] font-black leading-[1.02] tracking-[-0.02em] text-ink">
             {hero ? wall.title : "Join the Wall of Solidarity"}
           </Heading>
-          <div className="mb-8 text-[19px] leading-[1.55] [&_p]:m-0" dangerouslySetInnerHTML={{ __html: wall.introHtml }} />
+          <div className="mb-8 text-[19px] leading-[1.5] [&_p]:m-0 [&_p+p]:mt-[.8em] [&_strong]:font-extrabold [&_strong]:text-ink" dangerouslySetInnerHTML={{ __html: wall.introHtml }} />
           <div className="flex flex-wrap justify-center gap-3">
             <JoinWallButton join={wall.join} />
             <Button href={hero ? "#salons" : "/wall-of-solidarity/#salons"} variant="white">See the salons</Button>

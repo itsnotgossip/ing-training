@@ -3,6 +3,12 @@ title: "Privacy Policy"
 eyebrow: "Legal"
 ---
 
+**Your privacy matters to us, especially when you may be reaching out about something difficult.**
+
+This page explains what information we collect when you use our website, why we collect it, and what rights you have over it.
+
+<!-- end intro -->
+
 ## Who we are
 
 **Suggested text:** Our website address is: https://www.itsnotgossip.org.

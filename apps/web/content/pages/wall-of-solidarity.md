@@ -33,7 +33,9 @@ join:
   next: "Once we receive it, we’ll add your logo to the Wall and celebrate you on our social media."
   outro: "Together, we are building a visible show of solidarity, proving that care and connection can help change lives."
 ---
-Salons and supporters across the UK standing with us against domestic abuse. Add your salon and show clients your chair is a safe place to talk.
+**Salons and supporters across the UK, standing with us against domestic abuse.**
+
+Add your salon to the Wall and show your clients that your chair is a safe place to talk.
 
 <!-- end intro -->
 

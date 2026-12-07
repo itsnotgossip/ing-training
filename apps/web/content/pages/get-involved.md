@@ -3,9 +3,9 @@ title: "Get Involved"
 eyebrow: "How You Can Help"
 image: "/images/content/2-1000x804.png"
 ---
-**Together, we can make every conversation count**
+**Together, we can make every conversation count.**
 
-Real change happens when we work together. Whether you’re a salon professional, a survivor or someone passionate about raising awareness of domestic abuse, there are many ways to be part of *It’s Not Gossip*.
+Whether you’re a salon professional, a survivor or passionate about raising awareness of domestic abuse, there are lots of ways to be part of *It’s Not Gossip*.
 
 <!-- end intro -->
 

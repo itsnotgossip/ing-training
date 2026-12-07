@@ -12,7 +12,7 @@ export default function Blog() {
   const posts = getPosts();
   return (
     <>
-      <PageBanner eyebrow="News & events" title="From the blog" introHtml="<p>Our news, events and thoughts on domestic abuse, salons and the conversations that matter.</p>" />
+      <PageBanner eyebrow="News & events" title="From the blog" introHtml="<p><strong>Our news, events and thoughts on domestic abuse, salons and the conversations that matter.</strong></p><p>From awareness days and new research to updates on our training, here’s what we’ve been working on and talking about.</p>" />
       <section className="px-6 py-24">
         <Container className="grid gap-6 [grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr))]">
           {posts.map((p) => <PostCard key={p.slug} post={p} />)}
