@@ -79,7 +79,7 @@ function SalonCard({ salon, index }: { salon: WallSalon; index: number }) {
       {salon.quote && <p className="m-0 mt-4 text-base leading-[1.6]">“{salon.quote}”</p>}
       {salon.url && (
         <a href={salon.url} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 text-[15px] font-extrabold no-underline">
-          {salon.url.includes("instagram.com") ? "See them on Instagram" : "Visit their website"} <ArrowRight size={14} />
+          {salon.url.includes("instagram.com") ? "See them on Instagram" : salon.url.includes("facebook.com") ? "See them on Facebook" : "Visit their website"} <ArrowRight size={14} />
         </a>
       )}
     </li>
