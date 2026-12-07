@@ -113,6 +113,9 @@ export function ModulePreview() {
         </p>
       </div>
 
+      {/* Dark purple wash behind the certificate, as on the site's pop-ups */}
+      <div aria-hidden="true" className={`pointer-events-none absolute inset-0 z-[5] rounded-[28px] bg-[rgba(46,33,64,.78)] transition-opacity duration-500 ${cert === "in" ? "opacity-100" : "opacity-0"}`} />
+
       {/* Example certificate that flies in over the card */}
       {cert !== "hidden" && (
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
