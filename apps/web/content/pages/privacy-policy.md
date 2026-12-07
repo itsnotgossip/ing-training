@@ -9,50 +9,86 @@ This page explains what information we collect when you use our website, why we 
 
 <!-- end intro -->
 
+*Last updated: December 2026*
+
 ## Who we are
 
-**Suggested text:** Our website address is: https://www.itsnotgossip.org.
+It’s Not Gossip is a registered charity in England and Wales (charity number 1214504). We are responsible for any personal information collected through this website, itsnotgossip.org.
 
-## Comments
+If you have any questions about this policy or your information, email us at [info@itsnotgossip.org](mailto:info@itsnotgossip.org) or call [07748 722 910](tel:07748722910).
 
-**Suggested text:** When visitors leave comments on the site we collect the data shown in the comments form, and also the visitor’s IP address and browser user agent string to help spam detection.
+## Staying safe online
 
-An anonymised string created from your email address (also called a hash) may be provided to the Gravatar service to see if you are using it. The Gravatar service Privacy Policy is available here: https://automattic.com/privacy/. After approval of your comment, your profile picture is visible to the public in the context of your comment.
+If you are worried that someone may check your phone, tablet or computer, please take care. Visiting this website may show up in your browser history.
 
-## Media
+* The **Quick exit** button on every page takes you straight to the BBC weather page. It does not delete this website from your browsing history.
+* A private or incognito window won’t save your history on that device.
+* Women’s Aid has [guidance on covering your tracks online](https://www.womensaid.org.uk/information-support/what-is-domestic-abuse/cover-your-tracks-online/).
 
-**Suggested text:** If you upload images to the website, you should avoid uploading images with embedded location data (EXIF GPS) included. Visitors to the website can download and extract any location data from images on the website.
+If you are in danger, call 999. If you can’t speak, call 999 and then press 55 when prompted.
 
-## Cookies
+## Visiting our website
 
-**Suggested text:** If you leave a comment on our site you may opt in to saving your name, email address and website in cookies. These are for your convenience so that you do not have to fill in your details again when you leave another comment. These cookies will last for one year.
+You can read everything on this website without giving us any personal information.
 
-If you visit our login page, we will set a temporary cookie to determine if your browser accepts cookies. This cookie contains no personal data and is discarded when you close your browser.
+**We don’t use cookies on this website.** We don’t use analytics, advertising or tracking tools, and we don’t follow you around the internet.
 
-When you log in, we will also set up several cookies to save your login information and your screen display choices. Login cookies last for two days, and screen options cookies last for a year. If you select “Remember Me”, your login will persist for two weeks. If you log out of your account, the login cookies will be removed.
+Our website is hosted by Vercel. Like most hosting companies, they automatically keep short-term technical records when someone visits a website, such as the IP address and the type of browser and device. These records are used to keep the website running and secure, and are deleted after a short time. We don’t use them to identify anyone.
 
-If you edit or publish an article, an additional cookie will be saved in your browser. This cookie includes no personal data and simply indicates the post ID of the article you just edited. It expires after 1 day.
+## When you contact us
 
-## Embedded content from other websites
+If you phone or email us, we will see the details you choose to share, such as your name, phone number, email address and what you’d like to talk about. We use them only to reply to you and help with what you asked.
 
-**Suggested text:** Articles on this site may include embedded content (e.g. videos, images, articles, etc.). Embedded content from other websites behaves in the exact same way as if the visitor has visited the other website.
+We keep these messages only for as long as we need them, and we never share them unless you have asked us to, or the law requires us to. In rare cases, if we believed someone was at serious risk of harm, we might need to share information with the emergency services or other agencies to keep them safe.
 
-These websites may collect data about you, use cookies, embed additional third-party tracking, and monitor your interaction with that embedded content, including tracking your interaction with the embedded content if you have an account and are logged in to that website.
+Please remember that we are not a support service. If you need help, call the National Domestic Abuse Helpline free, 24 hours a day, on [0808 2000 247](tel:08082000247).
 
-## Who we share your data with
+## Joining the Wall of Solidarity
 
-**Suggested text:** If you request a password reset, your IP address will be included in the reset email.
+If you add your salon to the Wall of Solidarity, we will show your salon’s name, logo, town and, if you give it to us, a link to your website or social media page and a quote. This information is public on our website. You can ask us to change or remove it at any time.
 
-## How long we retain your data
+## Our training
 
-**Suggested text:** If you leave a comment, the comment and its metadata are retained indefinitely. This is so we can recognise and approve any follow-up comments automatically instead of holding them in a moderation queue.
+Our free training runs on a separate website, [training.itsnotgossip.org](https://training.itsnotgossip.org). If you create an account there, we keep:
 
-For users that register on our website (if any), we also store the personal information they provide in their user profile. All users can see, edit, or delete their personal information at any time (except they cannot change their username). Website administrators can also see and edit that information.
+* your name, email address and salon name
+* your progress through the training, your answers to the quizzes and your feedback surveys
+* the dates you started and finished
 
-## What rights you have over your data
+We use this to save your progress, create your certificates and understand how well our training works. When we share results, such as in reports to funders, we only use combined figures that don’t identify anyone.
 
-**Suggested text:** If you have an account on this site, or have left comments, you can request to receive an exported file of the personal data we hold about you, including any data you have provided to us. You can also request that we erase any personal data we hold about you. This does not include any data we are obliged to keep for administrative, legal, or security purposes.
+The training website uses a small number of essential cookies to keep you signed in. Your information is stored securely with our database provider, Supabase. If you would like us to delete your account and everything linked to it, email us.
 
-## Where your data is sent
+## Donations
 
-**Suggested text:** Visitor comments may be checked through an automated spam detection service.
+Donations are made through GoFundMe. When you donate, your details are collected by GoFundMe, not by us, and are covered by [GoFundMe’s privacy notice](https://www.gofundme.com/en-gb/c/privacy). GoFundMe may share your name and donation with us, unless you choose to donate anonymously.
+
+## Other websites
+
+Our website links to other organisations, such as support services and our Facebook and Instagram pages. We are not responsible for how these websites use your information, so please read their own privacy policies.
+
+## Why we can use your information
+
+Under UK data protection law, we need a reason (a “lawful basis”) to use your information:
+
+* **Consent:** when you contact us, add your salon to the Wall or create a training account.
+* **Legitimate interests:** to run our charity, our website and our training, and to understand how well they work.
+* **Vital interests or legal obligations:** in the rare cases where we must share information to protect someone’s life or because the law requires it.
+
+## Your rights
+
+You have the right to:
+
+* ask for a copy of the information we hold about you
+* ask us to correct anything that’s wrong
+* ask us to delete your information
+* object to, or ask us to limit, how we use it
+* withdraw your consent at any time
+
+To use any of these rights, email [info@itsnotgossip.org](mailto:info@itsnotgossip.org). We will reply within one month.
+
+If you are unhappy with how we have handled your information, please tell us first so we can try to put it right. You can also complain to the Information Commissioner’s Office (ICO) at [ico.org.uk](https://ico.org.uk) or on 0303 123 1113.
+
+## Changes to this policy
+
+We may update this policy from time to time. The date at the top shows when it last changed.
