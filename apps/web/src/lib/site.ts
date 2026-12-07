@@ -22,10 +22,32 @@ export const site = {
   helpline: { name: "National Domestic Abuse Helpline", number: "0808 2000 247", tel: "08082000247" },
 };
 
-export const nav = [
+// The main menu. An item with children opens a small drop-down on desktop
+// and a fold-out list on phones. icon is one of: myself, someone, salon,
+// heart, wall, donate.
+export type NavChild = { label: string; href: string; description: string; icon: string; external?: boolean };
+export type NavItem = { label: string; href: string; children?: NavChild[] };
+
+export const nav: NavItem[] = [
   { label: "Training", href: site.trainingUrl },
-  { label: "Get Support", href: "/get-support/" },
-  { label: "Get Involved", href: "/get-involved/" },
+  {
+    label: "Get Support",
+    href: "/get-support/",
+    children: [
+      { label: "I'm worried about myself", href: "/get-support/im-worried-about-myself/", description: "Support services and where to start", icon: "myself" },
+      { label: "I'm worried about someone", href: "/get-support/worried-about-someone/", description: "How to help a friend or family member", icon: "someone" },
+      { label: "I work in a salon", href: "/get-support/salon-professionals/", description: "What to do if a client opens up", icon: "salon" },
+    ],
+  },
+  {
+    label: "Get Involved",
+    href: "/get-involved/",
+    children: [
+      { label: "Ways to get involved", href: "/get-involved/", description: "Surveys, focus groups, fundraising and more", icon: "heart" },
+      { label: "Wall of Solidarity", href: "/wall-of-solidarity/", description: "Salons and supporters standing with us", icon: "wall" },
+      { label: "Donate", href: site.donateUrl, description: "Help us train more salons", icon: "donate", external: true },
+    ],
+  },
   { label: "About Us", href: "/about/" },
   { label: "News", href: "/blog/" },
   { label: "Contact", href: "/contact/" },

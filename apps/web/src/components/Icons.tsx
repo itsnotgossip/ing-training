@@ -53,3 +53,12 @@ export const Menu = ({ size = 24, className }: P) => (
 export const Play = ({ size = 16, className }: P) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}><path d="M8 5v14l11-7z" /></svg>
 );
+export const ChevronDown = ({ size = 14, className, strokeWidth = 3 }: P) => (
+  <svg {...base(size)} strokeWidth={strokeWidth} className={className}><path d="m6 9 6 6 6-6" /></svg>
+);
+export const Users = ({ size = 22, className }: P) => (
+  <svg {...base(size)} strokeWidth={2.2} className={className}><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.3c2.1.7 3.5 2.8 3.5 5.7" /></svg>
+);
+export const Gift = ({ size = 22, className }: P) => (
+  <svg {...base(size)} strokeWidth={2.2} className={className}><rect x="3" y="8" width="18" height="5" rx="1" /><path d="M5 13v8h14v-8M12 8v13M12 8S10.5 3 8 3.5 7 8 12 8zM12 8s1.5-5 4-4.5S17 8 12 8z" /></svg>
+);
