@@ -2,7 +2,7 @@
 title: "It’s Here: Our Free Training Hub Is Live"
 date: "2026-11-26"
 categories: ["News"]
-image: "/images/content/training-hub-now-live.jpg"
+image: "/images/content/training-hub-live.jpg"
 description: "Free, 20-minute online training for salon and beauty professionals on recognising domestic abuse and responding with compassion. Here’s what’s inside."
 author: "rebecca-halford"
 ---
