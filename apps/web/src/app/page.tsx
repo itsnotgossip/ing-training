@@ -3,9 +3,10 @@ import { Button, Eyebrow } from "@/components/Button";
 import { ArrowRight, Award, Chat, Eye, Heart, Play } from "@/components/Icons";
 import { ModulePreview } from "@/components/ModulePreview";
 import { PathwayTabs } from "@/components/PathwayTabs";
-import { Blob, Container, FaqSection, NewsSection, StatsSection, WallSection } from "@/components/Sections";
+import { Blob, Container, FaqSection, NewsSection, StatsSection } from "@/components/Sections";
+import { WallSection } from "@/components/Wall";
 import { VideoButton } from "@/components/VideoButton";
-import { getPosts } from "@/lib/content";
+import { getPosts, getWall } from "@/lib/content";
 import { site, stats } from "@/lib/site";
 
 export default function Home() {
@@ -168,7 +169,7 @@ export default function Home() {
       </section>
 
       <StatsSection />
-      <WallSection />
+      <WallSection wall={getWall()} />
       <FaqSection />
       <NewsSection posts={posts} />
     </>

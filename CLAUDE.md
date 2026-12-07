@@ -41,8 +41,14 @@ Words live in Markdown files, so most edits never touch code:
 - `apps/web/content/team/`: one file per team member on the About page.
   `role` shows under their name; `avatar` is a close-up photo used on posts
   they wrote (without one, their initials show instead).
-- `apps/web/src/lib/site.ts`: phone, email, donate link, menu, the statistics,
-  the FAQs, the About page goals, and salons on the Wall of Solidarity.
+- `apps/web/content/wall-salons.md`: the salons on the Wall of Solidarity
+  (name, town, a short quote, and optionally a logo in `public/images/wall/`
+  and a link). The ones there now are made-up samples: replace them with
+  real salons before launch. The Wall page's own words, including the "how to
+  join" steps shown in the "Add your salon" pop-up, are in
+  `content/pages/wall-of-solidarity.md`.
+- `apps/web/src/lib/site.ts`: phone, email, donate link, menu (and its
+  drop-downs), the statistics, the FAQs and the About page goals.
 - `apps/web/public/images/`: pictures. Put new ones in `images/content/`.
 
 The homepage words, and the "What best describes you?" boxes, are in

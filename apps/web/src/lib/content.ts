@@ -56,6 +56,23 @@ export function getPage(slug: string): Page {
   };
 }
 
+export type WallSalon = { name: string; town: string; quote: string; logo?: string; url?: string };
+export type WallJoin = { heading: string; text: string; steps: { title: string; text: string }[]; next: string; outro: string };
+export type Wall = Page & {
+  aboutHeading: string;
+  points: { icon: string; title: string; text: string }[];
+  join: WallJoin;
+  salons: WallSalon[];
+};
+
+// The Wall of Solidarity: its page (content/pages/wall-of-solidarity.md) and
+// the salons on it (content/wall-salons.md).
+export function getWall(): Wall {
+  const { data } = matter(fs.readFileSync(path.join(root, "pages", "wall-of-solidarity.md"), "utf8"));
+  const { data: salons } = matter(fs.readFileSync(path.join(root, "wall-salons.md"), "utf8"));
+  return { ...getPage("wall-of-solidarity"), aboutHeading: data.about_heading, points: data.points ?? [], join: data.join, salons: salons.salons ?? [] };
+}
+
 export type SupportArea = { id: string; name: string; note?: string };
 export type SupportService = {
   id: string;

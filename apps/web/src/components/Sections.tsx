@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { faqs, site, stats, wallSalons } from "@/lib/site";
+import { faqs, site, stats } from "@/lib/site";
 import { formatDate, toInlineHtml, type Post } from "@/lib/content";
 import { Button, Eyebrow } from "./Button";
 import { CountUp } from "./CountUp";
@@ -129,55 +129,6 @@ export function DonateBand() {
           <Button href="/get-involved/" variant="white">Get involved</Button>
         </div>
       </Container>
-    </section>
-  );
-}
-
-// Floating salon logos around the Wall of Solidarity panel. Until salons have
-// joined, soft placeholders show instead.
-const bubbles: [left: number, top: number, size: number, opacity: number, drift: 1 | 2 | 3, dur: number, delay: number, mobile: boolean, pink?: boolean][] = [
-  [3, 8, 120, 1, 1, 14, 0, true], [17, 30, 84, 0.7, 2, 17, -4, false], [6, 52, 140, 0.9, 3, 16, -8, true],
-  [19, 74, 96, 0.6, 1, 19, -2, false, true], [4, 82, 72, 0.5, 2, 13, -6, false], [24, 6, 70, 0.55, 3, 18, -3, false],
-  [29, 86, 110, 0.85, 1, 15, -9, false], [86, 6, 104, 0.85, 2, 15, -1, true, true], [74, 22, 76, 0.6, 3, 18, -7, false],
-  [88, 40, 128, 1, 1, 17, -5, true], [73, 62, 92, 0.7, 2, 14, -3, false], [87, 74, 80, 0.55, 3, 19, -10, false, true],
-  [68, 4, 64, 0.5, 1, 16, -12, false], [66, 84, 120, 0.9, 3, 15, -6, false], [44, 2, 60, 0.4, 2, 20, -2, false],
-  [52, 90, 66, 0.45, 1, 18, -8, false, true],
-];
-
-export function WallSection({ standalone = false }: { standalone?: boolean }) {
-  return (
-    <section className={standalone ? "px-6 pb-24" : "px-6 pt-[120px]"}>
-      <div className="relative mx-auto flex min-h-[680px] items-center justify-center overflow-hidden rounded-[48px] bg-lilac px-6 py-24">
-        <div aria-hidden="true" className="absolute inset-0">
-          {bubbles.map(([left, top, size, opacity, drift, dur, delay, mobile, pink], i) => {
-            const salon = wallSalons[i];
-            return (
-              <div key={i} className={`wall-logo drift${drift} absolute ${mobile ? "" : "max-sm:hidden"}`} style={{ left: `${left}%`, top: `${top}%`, width: size, height: size, opacity: salon ? 1 : opacity, animationDuration: `${dur}s`, animationDelay: `${delay}s` }}>
-                <div className={`flex h-full w-full flex-col items-center justify-center gap-1 overflow-hidden rounded-full text-center font-extrabold leading-[1.1] text-[#9a8cb0] shadow-[0_14px_36px_rgba(69,51,87,.10)] ${pink ? "bg-blush" : "bg-white"}`} style={{ fontSize: Math.max(10, Math.round(size / 9.5)) }}>
-                  {salon ? (
-                    <Image src={salon.logo} alt="" width={size} height={size} className="h-[70%] w-[70%] object-contain" />
-                  ) : (
-                    <>
-                      <Scissors size={Math.round(size / 3.9)} className="text-lilac-300" />
-                      <span>Salon<br />logo</span>
-                    </>
-                  )}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-        <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[520px] w-[720px] max-w-full -translate-x-1/2 -translate-y-1/2 rounded-full bg-lilac blur-[30px]" />
-        <div className="relative max-w-[560px] text-center">
-          <Eyebrow className="mb-3.5">Get involved</Eyebrow>
-          <h2 className="m-0 mb-5 text-[clamp(38px,4.6vw,60px)] font-black leading-[1.02] tracking-[-0.02em] text-ink">Join the Wall of Solidarity</h2>
-          <p className="m-0 mb-8 text-[19px] leading-[1.65]">Salons and supporters across the region standing with survivors. Add your salon and show clients your chair is a safe place to talk.</p>
-          <div className="flex flex-wrap justify-center gap-3">
-            <Button href={`mailto:${site.email}?subject=${encodeURIComponent("Wall of Solidarity")}`} variant="purple">Add your salon</Button>
-            {!standalone && <Button href="/wall-of-solidarity/" variant="white">See the wall</Button>}
-          </div>
-        </div>
-      </div>
     </section>
   );
 }

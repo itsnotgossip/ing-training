@@ -103,6 +103,3 @@ export const goals = [
   },
 ];
 
-// Salons on the Wall of Solidarity. Add one per salon once they've sent their
-// logo: { name: "Salon name", logo: "/images/wall/salon-name.png", url: "https://..." }
-export const wallSalons: { name: string; logo: string; url?: string }[] = [];
