@@ -135,29 +135,67 @@ export function DonateBand() {
   );
 }
 
-// Banner at the top of inner pages: eyebrow, title, intro and illustration.
-export function PageBanner({ eyebrow, title, introHtml, image, children }: { eyebrow?: string; title: string; introHtml?: string; image?: string; children?: ReactNode }) {
+// Banner at the top of inner pages: eyebrow, title and intro, with the
+// picture (if there is one) filling the right-hand side.
+export function PageBanner({ eyebrow, title, introHtml, image, imagePosition, imageOnMobile, children }: { eyebrow?: string; title: string; introHtml?: string; image?: string; imagePosition?: string; imageOnMobile?: boolean; children?: ReactNode }) {
+  const intro = introHtml && <div className="prose-intro mt-6 max-w-[620px]" dangerouslySetInnerHTML={{ __html: introHtml }} />;
+  if (image) {
+    return (
+      <SplitBanner eyebrow={eyebrow} title={title} image={image} imagePosition={imagePosition} imageOnMobile={imageOnMobile}>
+        {intro}
+        {children}
+      </SplitBanner>
+    );
+  }
   return (
     <section className="relative overflow-hidden bg-lilac px-6">
       <Blob className="-right-[180px] -top-[220px] h-[640px] w-[640px] bg-[#d9c8ee] opacity-90" />
       <Blob className="-bottom-[220px] -left-40 h-[520px] w-[520px] bg-[#f1c4e0] opacity-85" />
-      <Container className="relative flex flex-wrap items-center gap-14 py-16 md:py-20">
-        <div className="min-w-0 flex-[1_1_560px]">
+      <Container className="relative py-16 md:py-20">
+        {eyebrow && (
+          <p className="m-0 mb-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-extrabold uppercase tracking-[.04em] text-pink">
+            <Heart /> {eyebrow}
+          </p>
+        )}
+        <h1 className="m-0 text-[clamp(36px,4.2vw,56px)] font-black leading-[1.06] tracking-[-0.025em] text-ink">{title}</h1>
+        {intro}
+        {children}
+      </Container>
+    </section>
+  );
+}
+
+// Banner with text on the left and a picture on the right that fills the
+// banner's height, bleeds off the edge of the screen and has a gently curved
+// left edge. Used for news posts, team members' pages and (through
+// PageBanner) every page with a banner picture. imageOnMobile: false hides the
+// picture on phones, so what follows the banner stays near the top.
+export function SplitBanner({ eyebrow, title, image, imageClassName = "", imagePosition, imageOnMobile = true, children }: { eyebrow?: string; title: string; image?: string; imageClassName?: string; imagePosition?: string; imageOnMobile?: boolean; children?: ReactNode }) {
+  return (
+    <section className="relative overflow-hidden bg-lilac px-6">
+      <Blob className="-left-40 -top-[220px] h-[560px] w-[560px] bg-[#e9d6f2] opacity-90" />
+      <Blob className="-bottom-[220px] left-1/4 h-[460px] w-[460px] bg-[#f1c4e0] opacity-70" />
+      <Container className="relative flex pb-10 pt-14 lg:min-h-[500px] lg:items-center lg:py-20">
+        <div className="min-w-0 lg:w-1/2 lg:pr-12">
           {eyebrow && (
             <p className="m-0 mb-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-extrabold uppercase tracking-[.04em] text-pink">
               <Heart /> {eyebrow}
             </p>
           )}
-          <h1 className="m-0 mb-6 text-[clamp(36px,4.2vw,56px)] font-black leading-[1.06] tracking-[-0.025em] text-ink">{title}</h1>
-          {introHtml && <div className="prose-intro max-w-[620px]" dangerouslySetInnerHTML={{ __html: introHtml }} />}
+          <h1 className="m-0 text-[clamp(32px,3.6vw,48px)] font-black leading-[1.08] tracking-[-0.02em] text-ink [text-wrap:balance]">{title}</h1>
           {children}
         </div>
-        {image && (
-          <div className="min-w-0 flex-[1_1_360px]">
-            <Image src={image} alt="" width={1000} height={760} priority className="mx-auto block h-auto w-full max-w-[480px]" sizes="(max-width: 900px) 90vw, 480px" />
-          </div>
-        )}
       </Container>
+      {image && (
+        // On wider screens a white layer cut to the same curve sits behind the
+        // picture, and the picture is cut 8px narrower, leaving a white edge
+        // along the curve like the borders on the homepage photos.
+        <div className={`relative -mx-6 h-64 sm:h-80 lg:absolute ${imageOnMobile ? "" : "max-lg:hidden"} lg:inset-y-0 lg:left-[calc(50%+24px)] lg:right-0 lg:mx-0 lg:h-auto lg:bg-white lg:pl-2 lg:[clip-path:ellipse(100%_140%_at_100%_50%)]`}>
+          <div className="relative h-full w-full lg:[clip-path:ellipse(100%_140%_at_100%_50%)]">
+            <Image src={image} alt="" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className={`object-cover ${imageClassName}`} style={imagePosition ? { objectPosition: imagePosition } : undefined} />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

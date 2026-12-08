@@ -1,11 +1,11 @@
-import { brandPillBtnClass } from "@/lib/ui";
+import { purplePillBtnClass } from "@/lib/ui";
 
 // Plain anchor, not a next/link: the route returns a PDF with a
 // Content-Disposition attachment header, so the browser downloads it and
 // stays on the page. A client-side navigation would try to render it.
 export function DownloadCertificateButton({ href }: { href: string }) {
   return (
-    <a href={href} className={`${brandPillBtnClass} gap-2`}>
+    <a href={href} className={`${purplePillBtnClass} gap-2`}>
       <svg
         aria-hidden="true"
         viewBox="0 0 24 24"

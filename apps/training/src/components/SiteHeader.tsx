@@ -1,3 +1,4 @@
+import { BannerGlows } from "@/components/Brand";
 import Link from "next/link";
 import { AccountMenu } from "@/components/AccountMenu";
 import { HelplineBar } from "@/components/HelplineBar";
@@ -11,44 +12,39 @@ export type HeaderUser = {
   email?: string;
 };
 
-// The one header used across the site, laid out like itsnotgossip.org: the
-// sticky helpline bar on top, then a white row with the logo lockup on the
-// left and navigation on the right, all inside the site container.
+const linkCls = "no-underline text-body transition-colors hover:text-purple";
+
+// The one header used across the site, built like the main website's: the
+// helpline bar on top, then a white bar that stays at the top of the screen
+// with the logo on the left and navigation on the right.
 //
 // Pass `user` on logged-in pages to swap the public navigation for the
-// account navigation. The fixed Exit Site button is rendered here too, so
-// every page gets it.
-//
-// The sticky bar is a sibling of <header>, not a child, because a sticky
-// element only sticks within its parent. As a direct child of the page
-// wrapper it stays put for the whole page.
+// account navigation. The Quick exit button is rendered here too, so every
+// page gets it.
 export function SiteHeader({ user }: { user?: HeaderUser }) {
   return (
     <>
       <HelplineBar />
-      <header className="bg-white print:hidden">
-        <div className="site-container flex h-[72px] items-center gap-4 sm:h-[100px]">
+      <header className="sticky top-0 z-50 border-b border-line bg-white print:hidden">
+        <div className="mx-auto flex max-w-[1200px] items-center gap-6 px-6 py-4">
           <LogoLockup href={user ? "/dashboard" : "/"} hideTextOnMobile />
 
           {user ? (
-            <nav className="ml-auto flex items-center gap-4 text-base font-semibold text-ink sm:gap-6">
-              <Link href="/dashboard" className="transition hover:text-pink">
+            <nav className="ml-auto flex items-center gap-5 text-base font-bold sm:gap-6">
+              <Link href="/dashboard" className={linkCls}>
                 <span className="sm:hidden">Modules</span>
                 <span className="hidden sm:inline">My modules</span>
               </Link>
               {user.isAdmin && (
-                <Link href="/admin" className="transition hover:text-pink">
+                <Link href="/admin" className={linkCls}>
                   Admin
                 </Link>
               )}
               <AccountMenu signedIn name={user.name} email={user.email} />
             </nav>
           ) : (
-            <nav className="ml-auto flex items-center gap-5 text-base font-semibold text-ink sm:gap-6">
-              <a
-                href="https://www.itsnotgossip.org"
-                className="transition hover:text-pink"
-              >
+            <nav className="ml-auto flex items-center gap-5 text-base font-bold sm:gap-6">
+              <a href="https://www.itsnotgossip.org" className={linkCls}>
                 Main website
               </a>
               <AccountMenu signedIn={false} />
@@ -61,8 +57,8 @@ export function SiteHeader({ user }: { user?: HeaderUser }) {
   );
 }
 
-// Full-width soft grey-to-white gradient band used for page intros, matching
-// the hero on itsnotgossip.org.
+// Full-width lilac band with soft glows of colour, used for page intros: the
+// same as the banners on the main website.
 export function HeroBand({
   children,
   className = "",
@@ -72,8 +68,9 @@ export function HeroBand({
 }) {
   return (
     <section
-      className={`hero-gradient py-10 sm:py-14 print:hidden ${className}`}
+      className={`relative isolate overflow-hidden bg-lilac py-16 md:py-20 print:hidden ${className}`}
     >
+      <BannerGlows />
       <div className="site-container">{children}</div>
     </section>
   );

@@ -22,11 +22,11 @@ export function HeadlineStat({
 }) {
   return (
     <div className="rounded-2xl bg-white px-5 py-7 text-center shadow-[5px_5px_20px_rgba(14,14,14,0.08)]">
-      <p className="text-4xl font-bold leading-none text-pink-dark sm:text-5xl">
+      <p className="text-4xl font-bold leading-none text-pink sm:text-5xl">
         {value}
         {suffix && <span className="text-2xl sm:text-3xl">{suffix}</span>}
       </p>
-      <p className="mx-auto mt-4 max-w-[23ch] text-xs font-bold uppercase leading-snug tracking-wide text-balance text-brand-deep">
+      <p className="mx-auto mt-4 max-w-[23ch] text-xs font-extrabold uppercase leading-snug tracking-[.08em] text-balance text-ink">
         {label}
       </p>
     </div>

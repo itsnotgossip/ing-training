@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { Button, Eyebrow } from "@/components/Button";
 import { BubbleTail } from "@/components/BubbleTail";
-import { ArrowRight, Award, Heart, Play } from "@/components/Icons";
+import { ArrowRight, Heart, Play } from "@/components/Icons";
 import { ModulePreview } from "@/components/ModulePreview";
 import { PathwayTabs } from "@/components/PathwayTabs";
 import { Blob, Container, FaqSection, NewsSection, StatsSection } from "@/components/Sections";
@@ -21,7 +21,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-lilac px-6 lg:min-h-[646px]">
         <Blob className="-right-[180px] -top-[220px] h-[640px] w-[640px] bg-[#d9c8ee] opacity-90" />
         <Blob className="-bottom-[220px] -left-40 h-[520px] w-[520px] bg-[#f1c4e0] opacity-85" />
-        <Container className="relative flex flex-wrap items-center gap-14 pb-10 pt-16 lg:pb-32">
+        <Container className="relative flex flex-wrap items-center gap-14 pb-10 pt-16 lg:pb-24">
           <div className="min-w-0 flex-[1_1_600px]">
             <p className="m-0 mb-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-extrabold uppercase tracking-[.04em] text-pink">
               <Heart /> A Cheshire &amp; Merseyside charity
@@ -41,14 +41,26 @@ export default function Home() {
             </div>
           </div>
 
-          <div className="relative min-w-0 flex-[1_1_420px] self-start px-5 pb-[30px] pt-2 lg:-mt-8">
-            <Blob className="bottom-[4%] right-0 h-[140px] w-[140px] bg-[#e7a9d0] opacity-70 blur-[40px]" />
-            <Blob className="left-0 top-[10%] h-[120px] w-[120px] bg-[#b9a3d6] opacity-60 blur-[40px]" />
-            <Image src="/images/salon-hero.png" alt="A stylist drying a client's hair in front of a salon mirror" width={1000} height={804} priority sizes="(max-width: 900px) 90vw, 582px" className="relative block aspect-[582/408] h-auto w-full max-w-[582px] object-cover lg:w-[582px] lg:max-w-none [mask-image:linear-gradient(to_bottom,#000_78%,transparent_100%)]" />
+          <div className="relative min-w-0 flex-[1_1_420px] self-start pb-16 pt-2 lg:-mt-8 lg:pb-24">
+            {/* Two overlapping salon photos, a heart and the stat bubble */}
+            <div className="relative ml-auto w-[84%] lg:mr-[calc(-1*min(120px,max(0px,(100vw-1200px)/2)))] lg:w-[calc(84%+min(120px,max(0px,(100vw-1200px)/2)))]">
+              <div className="overflow-hidden rounded-[36px] border-[6px] border-solid border-white shadow-[0_24px_60px_rgba(69,51,87,.18)]">
+                <Image src="/images/content/banner-get-support.jpg" alt="An empty salon chair in front of a round mirror, in soft morning light" width={1536} height={1024} priority sizes="(max-width: 900px) 80vw, 640px" className="block aspect-square h-auto w-full object-cover sm:aspect-[6/5] lg:aspect-square" />
+              </div>
+              {/* A simple tilted heart on the right-hand edge of the photo, halfway down */}
+              <div aria-hidden="true" className="pop absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 [animation-delay:.9s]">
+                <div className="float [animation-delay:-2s]">
+                  <Heart size={68} className="rotate-[14deg] fill-pink-bright text-pink-bright drop-shadow-[0_12px_20px_rgba(169,77,136,.35)]" />
+                </div>
+              </div>
+            </div>
+            <div className="absolute -bottom-4 left-[2%] w-[52%] overflow-hidden lg:bottom-4 lg:left-2 lg:w-[57%] rounded-[30px] border-[6px] border-solid border-white shadow-[0_24px_50px_rgba(69,51,87,.22)]">
+              <Image src="/images/content/banner-salon-professionals.jpg" alt="A stylist combing a client's long hair in the salon" width={1536} height={1024} sizes="(max-width: 900px) 40vw, 320px" className="block aspect-square h-auto w-full object-cover object-[60%_50%]" />
+            </div>
 
             {/* Rotating stat bubble */}
-            <div className="pop absolute -right-2 top-0 [animation-delay:.5s]">
-              <div className="float w-[238px] rounded-[24px_24px_24px_6px] bg-purple px-5 py-[18px] text-white shadow-[0_18px_44px_rgba(69,51,87,.26)]">
+            <div className="pop absolute -left-3 top-[4%] origin-top-left scale-[.82] [animation-delay:.5s] sm:scale-100 lg:top-[6%] min-[1140px]:-left-6">
+              <div className="float relative w-[238px] rounded-[24px] bg-purple px-5 py-[18px] text-white shadow-[0_18px_44px_rgba(69,51,87,.26)]">
                 <div className="relative h-[92px]">
                   {bubble.map((s, i) => (
                     <div key={s.value} className={`stat-layer s${i + 1}`} style={{ animationDelay: `${[0, -12, -8, -4][i]}s` }}>
@@ -57,25 +69,16 @@ export default function Home() {
                     </div>
                   ))}
                 </div>
+                <BubbleTail className="text-purple" />
               </div>
             </div>
 
-            {/* Training chip */}
-            <div className="pop absolute -left-2 bottom-[72px] [animation-delay:1.1s] sm:-left-6">
-              <div className="float flex items-center gap-3.5 rounded-[22px] bg-white py-3.5 pl-3.5 pr-5 shadow-[0_18px_44px_rgba(69,51,87,.16)] [animation-delay:-3s]">
-                <div className="flex h-12 w-12 items-center justify-center rounded-[14px] bg-blush text-pink"><Award /></div>
-                <div>
-                  <p className="m-0 text-base font-black text-ink">Training Hub is live</p>
-                  <p className="m-0 mt-0.5 text-sm text-muted">Free · 20 mins · Certificate</p>
-                </div>
-              </div>
-            </div>
           </div>
         </Container>
 
         {/* Video card pinned to the banner corner */}
         <div className="pop relative z-[2] mb-8 [animation-delay:1.6s] lg:absolute lg:bottom-7 lg:right-7 lg:m-0">
-          <VideoButton ariaLabel="Watch how the training works, 52 second video" className="group flex w-full max-w-[356px] cursor-pointer items-center gap-4 rounded-3xl border-2 border-solid border-transparent bg-white transition-[border-color,transform,box-shadow] duration-300 hover:-translate-y-1 hover:border-purple hover:shadow-[0_30px_70px_rgba(69,51,87,.26),0_2px_6px_rgba(69,51,87,.06)] py-2.5 pl-2.5 pr-6 text-left font-[inherit] shadow-[0_24px_60px_rgba(69,51,87,.20),0_2px_6px_rgba(69,51,87,.06)]">
+          <VideoButton ariaLabel="Watch how the training works, 52 second video" className="group flex w-full max-w-[356px] cursor-pointer items-center gap-4 rounded-3xl border-2 border-solid border-transparent bg-white transition-[border-color,translate,box-shadow] duration-300 ease-out hover:-translate-y-1 hover:border-purple hover:shadow-[0_30px_70px_rgba(69,51,87,.26),0_2px_6px_rgba(69,51,87,.06)] py-2.5 pl-2.5 pr-6 text-left font-[inherit] shadow-[0_24px_60px_rgba(69,51,87,.20),0_2px_6px_rgba(69,51,87,.06)]">
             <span className="relative block h-[95px] w-[168px] flex-none overflow-hidden rounded-2xl bg-lilac-200">
               <Image src="/images/training-video-poster.jpg" alt="" width={336} height={190} className="block h-full w-full object-cover" />
               <span className="absolute inset-0 bg-[rgba(69,51,87,.18)]" />

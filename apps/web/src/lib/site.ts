@@ -9,7 +9,11 @@ export const site = {
   charityNumber: "1214504",
   phone: "07748 722 910",
   email: "info@itsnotgossip.org",
-  trainingUrl: "https://training.itsnotgossip.org",
+  // The Training Hub itself is a separate website. The page explaining it is
+  // /training/ on this site; "Start free training" buttons go straight to
+  // signing up, and the person icon in the header to logging in.
+  trainingPage: "/training/",
+  trainingUrl: "https://training.itsnotgossip.org/register",
   trainingLoginUrl: "https://training.itsnotgossip.org/login",
   donateUrl:
     "https://www.gofundme.com/f/its-not-gossip-support-salons-against-domestic-violence",
@@ -29,7 +33,7 @@ export type NavChild = { label: string; href: string; description: string; icon:
 export type NavItem = { label: string; href: string; children?: NavChild[] };
 
 export const nav: NavItem[] = [
-  { label: "Training", href: site.trainingUrl },
+  { label: "Training", href: site.trainingPage },
   {
     label: "Get Support",
     href: "/get-support/",
@@ -76,7 +80,7 @@ export const faqs = [
   },
   {
     q: "How can I bring It's Not Gossip to my salon?",
-    a: "Our free online training is live now: [start your free training here](https://training.itsnotgossip.org). If you'd like face-to-face training for your salon, please [get in touch](/contact/).",
+    a: "Our free online training is live now: [start your free training here](https://training.itsnotgossip.org/register). If you'd like face-to-face training for your salon, please [get in touch](/contact/).",
   },
   {
     q: "Does It's Not Gossip offer crisis support?",

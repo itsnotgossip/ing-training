@@ -77,7 +77,7 @@ export function LoginForm({ idPrefix = "login" }: { idPrefix?: string }) {
           />
         </div>
         {error && (
-          <p className="rounded-xl bg-warn-bg px-4 py-2.5 text-sm font-semibold text-warn">
+          <p className="rounded-2xl bg-warn-bg px-4 py-2.5 text-sm font-semibold text-warn">
             {error}
           </p>
         )}
@@ -89,7 +89,7 @@ export function LoginForm({ idPrefix = "login" }: { idPrefix?: string }) {
         <p>
           <Link
             href="/forgot-password"
-            className="font-bold text-pink-dark hover:underline"
+            className="font-bold text-pink hover:underline"
           >
             Forgotten your password?
           </Link>
@@ -98,7 +98,7 @@ export function LoginForm({ idPrefix = "login" }: { idPrefix?: string }) {
           Don&apos;t have an account?{" "}
           <Link
             href="/register"
-            className="font-bold text-pink-dark hover:underline"
+            className="font-bold text-pink hover:underline"
           >
             Create an account
           </Link>

@@ -1,3 +1,4 @@
+import { HeartPill } from "@/components/Brand";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { DetailsForm, PasswordForm } from "@/components/AccountForms";
@@ -16,9 +17,9 @@ function Card({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-2xl border-2 border-lav-deep bg-white p-6 shadow-[0_2px_10px_rgba(70,45,115,0.08)] sm:p-8">
-      <h2 className="text-xl font-bold text-brand">{title}</h2>
-      <p className="mb-6 mt-1 text-sm text-ink-soft">{description}</p>
+    <section className="rounded-[28px] border-2 border-line bg-white p-7 shadow-[0_18px_44px_rgba(69,51,87,.08)] sm:p-9">
+      <h2 className="text-[22px] font-black text-ink">{title}</h2>
+      <p className="mb-6 mt-1 text-sm text-muted">{description}</p>
       {children}
     </section>
   );
@@ -50,13 +51,11 @@ export default async function AccountPage() {
       <main className="flex-1">
         <HeroBand>
           <div className="max-w-2xl">
-            <p className="mb-3 text-sm font-bold uppercase text-pink">
-              Your account
-            </p>
-            <h1 className="mb-5 text-4xl font-bold leading-none text-balance text-brand sm:text-5xl">
+            <HeartPill>Your account</HeartPill>
+            <h1 className="mb-5 text-[clamp(36px,4.2vw,56px)] font-black leading-[1.06] tracking-[-0.025em] text-balance text-ink">
               Settings
             </h1>
-            <p className="text-lg leading-snug text-ink">
+            <p className="max-w-[620px] text-[19px] leading-[1.5] text-body">
               Update the name that appears on your certificates, your salon
               details, and your password.
             </p>
@@ -79,10 +78,10 @@ export default async function AccountPage() {
               title="Email address"
               description="The address you log in with."
             >
-              <p className="rounded-xl bg-lav px-4 py-3 font-semibold text-brand-deep">
+              <p className="rounded-2xl bg-lilac px-4 py-3 font-bold text-ink">
                 {user.email}
               </p>
-              <p className="mt-3 text-sm text-ink-soft">
+              <p className="mt-3 text-sm text-muted">
                 To change the address on your account, email{" "}
                 <strong>info@itsnotgossip.org</strong> and we will update it for
                 you.

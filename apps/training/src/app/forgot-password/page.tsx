@@ -43,7 +43,7 @@ export default function ForgotPasswordPage() {
         </p>
         <Link
           href="/login"
-          className="font-bold text-pink-dark hover:underline"
+          className="font-bold text-pink hover:underline"
         >
           Back to log in
         </Link>
@@ -70,7 +70,7 @@ export default function ForgotPasswordPage() {
           />
         </div>
         {error && (
-          <p className="rounded-xl bg-warn-bg px-4 py-2.5 text-sm font-semibold text-warn">
+          <p className="rounded-2xl bg-warn-bg px-4 py-2.5 text-sm font-semibold text-warn">
             {error}
           </p>
         )}
@@ -81,7 +81,7 @@ export default function ForgotPasswordPage() {
       <p className="mt-5 text-center text-sm">
         <Link
           href="/login"
-          className="font-bold text-pink-dark hover:underline"
+          className="font-bold text-pink hover:underline"
         >
           Back to log in
         </Link>

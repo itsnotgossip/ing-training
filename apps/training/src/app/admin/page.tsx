@@ -1,3 +1,4 @@
+import { HeartPill } from "@/components/Brand";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { HeroBand, SiteHeader } from "@/components/SiteHeader";
@@ -156,63 +157,52 @@ export default async function AdminPage() {
       />
 
       <main className="flex-1">
-        <HeroBand>
+        <HeroBand className="!pb-36">
           <div className="max-w-2xl">
-            <p className="mb-3 text-sm font-bold uppercase text-pink">Admin</p>
-            <h1 className="mb-5 text-4xl font-bold leading-none text-balance text-brand sm:text-5xl">
+            <HeartPill>Admin</HeartPill>
+            <h1 className="mb-5 text-[clamp(36px,4.2vw,56px)] font-black leading-[1.06] tracking-[-0.025em] text-balance text-ink">
               Training report
             </h1>
-            <p className="text-lg leading-snug text-ink">
+            <p className="max-w-[620px] text-[19px] leading-[1.5] text-body">
               Everyone who has registered, their progress, and the impact of the
               training.
             </p>
           </div>
         </HeroBand>
 
-        <div className="site-container py-12">
-          {/* Impact summary */}
-          <div className="mb-8 grid gap-4 sm:grid-cols-2">
+        <div className="site-container pb-12">
+          {/* Impact summary: full width, pulled up over the bottom of the
+              banner */}
+          <div className="relative z-10 -mt-24 mb-12 grid gap-4">
             {impact.map(({ mod, pre, post, completions, started }) => (
               <div
                 key={mod.slug}
-                className="rounded-2xl border border-lav-deep bg-white p-6 shadow-[0_2px_10px_rgba(70,45,115,0.08)]"
+                className="grid items-center gap-6 rounded-[28px] bg-white p-7 shadow-[0_30px_70px_rgba(69,51,87,.16)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]"
               >
-                <h2 className="mb-3 font-extrabold text-brand-dark">
-                  {mod.title}
-                </h2>
+                <div>
+                  <p className="mb-2 text-sm font-extrabold uppercase tracking-[.08em] text-pink">
+                    Module
+                  </p>
+                  <h2 className="text-[22px] font-black leading-snug text-ink">
+                    {mod.title}
+                  </h2>
+                </div>
                 <div className="grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
-                  <div className="rounded-xl bg-lav p-3">
-                    <p className="text-2xl font-extrabold text-brand">
-                      {started}
-                    </p>
-                    <p className="text-xs font-semibold text-ink-soft">
-                      Started
-                    </p>
-                  </div>
-                  <div className="rounded-xl bg-lav p-3">
-                    <p className="text-2xl font-extrabold text-brand">
-                      {completions}
-                    </p>
-                    <p className="text-xs font-semibold text-ink-soft">
-                      Completed
-                    </p>
-                  </div>
-                  <div className="rounded-xl bg-lav p-3">
-                    <p className="text-2xl font-extrabold text-brand">
-                      {avg(pre)}
-                    </p>
-                    <p className="text-xs font-semibold text-ink-soft">
-                      Avg before (of {maxScore(mod.slug)})
-                    </p>
-                  </div>
-                  <div className="rounded-xl bg-pink-soft p-3">
-                    <p className="text-2xl font-extrabold text-pink-dark">
-                      {avg(post)}
-                    </p>
-                    <p className="text-xs font-semibold text-ink-soft">
-                      Avg after (of {maxScore(mod.slug)})
-                    </p>
-                  </div>
+                  {[
+                    { n: started, label: "Started", tile: "bg-lilac", num: "text-purple" },
+                    { n: completions, label: "Completed", tile: "bg-lilac", num: "text-purple" },
+                    { n: avg(pre), label: `Avg before (of ${maxScore(mod.slug)})`, tile: "bg-lilac", num: "text-purple" },
+                    { n: avg(post), label: `Avg after (of ${maxScore(mod.slug)})`, tile: "bg-blush", num: "text-pink" },
+                  ].map((t) => (
+                    <div key={t.label} className={`rounded-[20px] px-3 py-5 ${t.tile}`}>
+                      <p className={`text-[34px] font-black leading-none tracking-[-0.02em] ${t.num}`}>
+                        {t.n}
+                      </p>
+                      <p className="mt-2 text-sm font-bold text-muted">
+                        {t.label}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
             ))}
@@ -220,48 +210,54 @@ export default async function AdminPage() {
 
           {/* User table */}
           <div className="mb-4 flex items-center justify-between gap-3">
-            <h2 className="text-xl font-extrabold text-brand">
+            <h2 className="text-[28px] font-black tracking-[-0.01em] text-ink">
               Users ({profiles?.length ?? 0})
             </h2>
             <CsvButton rows={csvRows} filename="ing-training-report.csv" />
           </div>
-          <div className="overflow-x-auto rounded-2xl border border-lav-deep bg-white shadow-[0_2px_10px_rgba(70,45,115,0.08)]">
+          <div className="overflow-x-auto rounded-[24px] border-2 border-line bg-white shadow-[0_18px_44px_rgba(69,51,87,.08)]">
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead>
-                <tr className="border-b-2 border-lav-deep text-xs font-extrabold uppercase tracking-wide text-brand">
-                  <th className="px-4 py-3">Name</th>
-                  <th className="px-4 py-3">Salon</th>
-                  <th className="px-4 py-3">Module</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Completed</th>
-                  <th className="px-4 py-3">Before</th>
-                  <th className="px-4 py-3">After</th>
+                <tr className="bg-lilac text-xs font-extrabold uppercase tracking-[.08em] text-purple-dark">
+                  <th className="whitespace-nowrap px-4 py-3.5">Name</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Salon</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Module</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Status</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Completed</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">Before</th>
+                  <th className="whitespace-nowrap px-4 py-3.5">After</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((r, i) => (
-                  <tr key={i} className="border-b border-lav last:border-0">
-                    <td className="px-4 py-3 font-bold text-brand-deep">
+                  <tr key={i} className="border-b border-line last:border-0">
+                    <td className="whitespace-nowrap px-4 py-3 font-bold text-ink">
                       {r.name}
                     </td>
                     <td className="px-4 py-3">{r.salon}</td>
-                    <td className="px-4 py-3">{r.module}</td>
+                    <td className="px-4 py-3">
+                      {/* Module titles are long: cut them short, with the
+                          full title shown on hover. */}
+                      <div className="max-w-[220px] truncate" title={r.module}>
+                        {r.module}
+                      </div>
+                    </td>
                     <td className="px-4 py-3">
                       {r.status === "Completed" ? (
-                        <span className="rounded-full bg-ok-bg px-2.5 py-0.5 text-xs font-extrabold text-ok">
+                        <span className="inline-flex whitespace-nowrap rounded-full bg-ok-bg px-2.5 py-1 text-xs font-extrabold text-ok">
                           Completed
                         </span>
                       ) : r.status === "In progress" ? (
-                        <span className="rounded-full bg-pink-soft px-2.5 py-0.5 text-xs font-extrabold text-pink-dark">
+                        <span className="inline-flex whitespace-nowrap rounded-full bg-blush px-2.5 py-1 text-xs font-extrabold text-pink">
                           In progress
                         </span>
                       ) : (
-                        <span className="rounded-full bg-lav-deep px-2.5 py-0.5 text-xs font-extrabold text-brand">
+                        <span className="inline-flex whitespace-nowrap rounded-full bg-lilac-200 px-2.5 py-1 text-xs font-extrabold text-purple">
                           Registered
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-3">{fmtDate(r.completedAt)}</td>
+                    <td className="whitespace-nowrap px-4 py-3">{fmtDate(r.completedAt)}</td>
                     <td className="px-4 py-3">{r.pre ?? ""}</td>
                     <td className="px-4 py-3">{r.post ?? ""}</td>
                   </tr>
@@ -270,7 +266,7 @@ export default async function AdminPage() {
                   <tr>
                     <td
                       colSpan={7}
-                      className="px-4 py-8 text-center text-ink-soft"
+                      className="px-4 py-8 text-center text-muted"
                     >
                       No users yet.
                     </td>

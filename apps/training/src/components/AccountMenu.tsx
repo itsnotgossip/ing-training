@@ -27,9 +27,9 @@ function UserIcon({ className = "h-6 w-6" }: { className?: string }) {
 // who you are, so on a shared or borrowed device it is obvious at a glance
 // whose account you are looking at.
 const iconOnlyClass =
-  "flex h-11 w-11 items-center justify-center rounded-full border-2 border-brand text-brand transition hover:bg-brand hover:text-white";
+  "flex h-11 w-11 flex-none items-center justify-center rounded-full border-2 border-purple text-purple transition-colors hover:bg-purple hover:text-white";
 const boxClass =
-  "flex items-center gap-2.5 rounded-full border-2 border-brand-soft py-1.5 pl-1.5 pr-2.5 text-left transition hover:border-brand hover:bg-lav sm:pr-4";
+  "flex h-11 items-center gap-2.5 rounded-full border-2 border-lilac-200 pl-1 pr-1 text-left transition-colors hover:border-purple hover:bg-lilac sm:pr-4";
 
 /**
  * Account control in the site header. Signed out it is a link straight to the
@@ -74,7 +74,7 @@ export function AccountMenu({
   if (!signedIn) {
     return (
       <Link href="/login" className={iconOnlyClass} aria-label="Log in">
-        <UserIcon />
+        <UserIcon className="h-[21px] w-[21px]" />
       </Link>
     );
   }
@@ -93,26 +93,26 @@ export function AccountMenu({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className={`${boxClass} cursor-pointer ${open ? "border-brand bg-lav" : ""}`}
+        className={`${boxClass} cursor-pointer ${open ? "border-purple bg-lilac" : ""}`}
         aria-label={name ? `Your account: ${name}` : "Your account"}
         aria-haspopup="menu"
         aria-expanded={open}
       >
         <span
           aria-hidden="true"
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand text-white"
+          className="flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-full bg-purple text-white"
         >
           <UserIcon className="h-5 w-5" />
         </span>
         {(name || email) && (
           <span className="hidden min-w-0 leading-tight sm:block">
             {name && (
-              <span className="block truncate text-sm font-bold text-brand-deep">
+              <span className="block truncate text-sm font-extrabold text-ink">
                 {name}
               </span>
             )}
             {email && (
-              <span className="block max-w-[14rem] truncate text-xs font-semibold text-ink-soft">
+              <span className="block max-w-[14rem] truncate text-xs font-semibold text-muted">
                 {email}
               </span>
             )}
@@ -124,29 +124,29 @@ export function AccountMenu({
         <div
           role="menu"
           aria-label="Your account"
-          className="absolute right-0 top-full z-50 mt-2 w-60 overflow-hidden rounded-xl border-2 border-lav-deep bg-white shadow-[0_6px_20px_rgba(70,45,115,0.18)]"
+          className="absolute right-0 top-full z-50 mt-3 w-64 overflow-hidden rounded-3xl border border-line bg-white p-2 shadow-[0_24px_60px_rgba(69,51,87,.18)]"
         >
           {(name || email) && (
-            <div className="border-b-2 border-lav-deep bg-lav px-4 py-3">
-              <p className="text-xs font-bold uppercase tracking-wide text-pink-dark">
+            <div className="mb-1 rounded-2xl bg-lilac px-4 py-3">
+              <p className="text-xs font-extrabold uppercase tracking-[.08em] text-pink">
                 Signed in as
               </p>
               {name && (
-                <p className="mt-1 truncate font-bold text-brand-deep">
+                <p className="mt-1 truncate font-extrabold text-ink">
                   {name}
                 </p>
               )}
               {email && (
-                <p className="truncate text-sm text-ink-soft">{email}</p>
+                <p className="truncate text-sm text-muted">{email}</p>
               )}
             </div>
           )}
-          <div className="py-1">
+          <div>
             <Link
               href="/account"
               role="menuitem"
               onClick={() => setOpen(false)}
-              className="block px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-lav hover:text-brand"
+              className="block rounded-2xl px-4 py-2.5 text-[15px] font-bold text-body transition-colors hover:bg-lilac hover:text-purple"
             >
               Settings
             </Link>
@@ -155,7 +155,7 @@ export function AccountMenu({
               role="menuitem"
               onClick={logout}
               disabled={loggingOut}
-              className="block w-full cursor-pointer px-4 py-2.5 text-left text-sm font-semibold text-ink transition hover:bg-lav hover:text-brand disabled:opacity-50"
+              className="block w-full cursor-pointer rounded-2xl px-4 py-2.5 text-left text-[15px] font-bold text-body transition-colors hover:bg-lilac hover:text-purple disabled:opacity-50"
             >
               {loggingOut ? "Logging out…" : "Log out"}
             </button>

@@ -1,7 +1,7 @@
 ---
 title: "I'm Worried About Myself"
 eyebrow: "Find Support"
-image: "/images/content/6-1000x686.png"
+image: "/images/content/banner-worried-about-myself.jpg"
 services: all
 ---
 **Abuse doesn’t always look the way people expect. It isn’t always physical: it can be quiet, gradual and confusing, and hard to name, especially when you love someone.**

@@ -43,6 +43,16 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
+  // Once the front page lives on the main website (MAIN_SITE_TRAINING_URL is
+  // set), this site's own front page goes straight to the dashboard, or to
+  // logging in for anyone not logged in.
+  if (pathname === "/" && process.env.MAIN_SITE_TRAINING_URL) {
+    const url = request.nextUrl.clone();
+    url.pathname = user ? "/dashboard" : "/login";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
+
   if (user && (pathname === "/login" || pathname === "/register")) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";

@@ -67,7 +67,7 @@ export default function About() {
           <Container className="grid items-center gap-14 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-20">
             <div className="relative mx-auto w-full max-w-[440px] pb-8">
               <div className="relative aspect-[4/5] overflow-hidden rounded-[40px] bg-lilac">
-                <Image src="/images/content/ing-launch-becky-1000x1333.jpeg" alt="Becky speaking at the It’s Not Gossip launch night" fill sizes="(max-width: 1024px) 90vw, 440px" className="object-cover object-[70%_center]" />
+                <Image src="/images/content/team-rebecca-halford.jpg" alt="Becky speaking at the It’s Not Gossip launch night" fill sizes="(max-width: 1024px) 90vw, 440px" className="object-cover object-[70%_center]" />
               </div>
               <div className="absolute -right-3 bottom-0 rounded-[24px_24px_24px_6px] bg-purple px-6 py-5 text-white shadow-[0_18px_44px_rgba(69,51,87,.26)] sm:-right-8">
                 <p className="m-0 text-sm font-extrabold uppercase tracking-[.08em] text-lilac">Launched</p>

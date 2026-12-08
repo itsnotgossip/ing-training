@@ -53,7 +53,7 @@ export default function ResetPasswordPage() {
           />
         </div>
         {error && (
-          <p className="rounded-xl bg-warn-bg px-4 py-2.5 text-sm font-semibold text-warn">
+          <p className="rounded-2xl bg-warn-bg px-4 py-2.5 text-sm font-semibold text-warn">
             {error}
           </p>
         )}

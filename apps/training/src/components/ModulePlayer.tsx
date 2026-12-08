@@ -18,7 +18,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { ModuleMinutes } from "@/components/ModuleMinutes";
 import { Rich } from "@/components/Rich";
 import { CertificateIcon, CheckIcon, CrossIcon } from "@/components/icons";
-import { brandPillBtnClass, cardClass, pillBtnClass } from "@/lib/ui";
+import { cardClass, lilacPillBtnClass, pillBtnClass, purplePillBtnClass } from "@/lib/ui";
 
 type Props = {
   module: TrainingModule;
@@ -255,9 +255,12 @@ export function ModulePlayer({
         <HeroBand>
           <div className="max-w-4xl">
             <div className="mb-4">
-              <ModuleMinutes minutes={mod.minutes} />
+              <ModuleMinutes
+                minutes={mod.minutes}
+                className="rounded-full bg-white px-3.5 py-2 !text-sm !font-extrabold uppercase tracking-[.04em] !text-pink"
+              />
             </div>
-            <h1 className="text-4xl font-bold leading-none text-balance text-brand sm:text-5xl">
+            <h1 className="text-[clamp(36px,4.2vw,56px)] font-black leading-[1.06] tracking-[-0.025em] text-balance text-ink">
               {mod.title}
             </h1>
           </div>
@@ -268,12 +271,12 @@ export function ModulePlayer({
               the hero above it and the rest of the site. */}
           <div className="max-w-3xl">
             <div className="mb-8">
-              <p className="mb-3 text-sm font-bold uppercase text-pink">
+              <p className="mb-3 text-sm font-extrabold uppercase tracking-[.08em] text-pink">
                 {step.kicker}
               </p>
               {/* The opening page's title is already the banner heading, so
                   its tagline becomes the page heading instead. */}
-              <h2 className="mb-4 text-3xl font-bold leading-tight text-balance text-brand sm:text-4xl">
+              <h2 className="mb-4 text-3xl font-black leading-tight text-balance text-ink sm:text-4xl">
                 {step.title !== mod.title
                   ? step.title
                   : step.type === "hero"
@@ -281,23 +284,23 @@ export function ModulePlayer({
                     : step.title}
               </h2>
               {step.type === "hero" && step.title !== mod.title && (
-                <p className="text-lg italic leading-snug text-ink">
+                <p className="text-lg italic leading-snug text-body">
                   {step.subtitle}
                 </p>
               )}
-              <div className="mt-8 text-sm font-bold text-brand">
+              <div className="mt-8 text-sm font-extrabold text-ink">
                 Step {cur + 1} of {steps.length}
               </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-lav-deep">
+              <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-lilac">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-brand to-pink transition-all duration-300"
+                  className="h-full rounded-full bg-pink-bright transition-[width] duration-700 ease-[cubic-bezier(.2,.8,.2,1)]"
                   style={{ width: `${pct}%` }}
                 />
               </div>
             </div>
 
             {saveError && step.type !== "survey" && (
-              <p className="mb-4 rounded-xl bg-warn-bg px-4 py-3 text-sm font-semibold text-warn">
+              <p className="mb-4 rounded-2xl bg-warn-bg px-4 py-3 text-sm font-semibold text-warn">
                 {saveError}
               </p>
             )}
@@ -320,18 +323,18 @@ export function ModulePlayer({
             />
 
             {/* Navigation */}
-            <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t-2 border-lav-deep pt-6">
+            <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t-2 border-lilac-200 pt-6">
               <button
                 onClick={() => go(-1)}
                 disabled={cur === 0}
-                className="cursor-pointer rounded-full border-2 border-brand-soft px-6 py-3 text-xs font-bold uppercase tracking-wide text-brand transition hover:border-brand hover:bg-lav disabled:invisible"
+                className={`${lilacPillBtnClass} disabled:invisible`}
               >
                 Back
               </button>
               <div className="flex flex-wrap items-center gap-4">
                 <Link
                   href="/dashboard"
-                  className="text-sm font-semibold text-ink-soft transition hover:text-pink"
+                  className="text-[15px] font-bold text-muted transition-colors hover:text-purple"
                   title="Your progress is saved automatically"
                 >
                   Save and exit
@@ -340,7 +343,7 @@ export function ModulePlayer({
                   <button
                     onClick={() => go(1)}
                     disabled={!canNext}
-                    className={`${brandPillBtnClass} px-7`}
+                    className={`${purplePillBtnClass} px-7`}
                   >
                     Next
                   </button>
@@ -348,7 +351,7 @@ export function ModulePlayer({
               </div>
             </div>
             {!canNext && cur < steps.length - 1 && (
-              <p className="mt-2 text-right text-xs font-semibold text-ink-soft">
+              <p className="mt-2 text-right text-xs font-semibold text-muted">
                 {step.type === "quiz"
                   ? "Answer every question correctly to continue."
                   : step.type === "survey"
@@ -400,7 +403,7 @@ function StepView({
     return (
       <div>
         {/* The module summary lives here rather than in the banner. */}
-        <p className="mb-6 text-lg leading-relaxed text-ink">
+        <p className="mb-6 text-lg leading-relaxed text-body">
           {mod.description}
         </p>
         {step.blocks?.map((b, i) => (
@@ -421,18 +424,18 @@ function StepView({
             {completed ? (
               <>
                 <CertificateIcon className="mx-auto mb-3 h-10 w-10 text-pink" />
-                <h3 className="mb-2 text-xl font-bold text-brand">
+                <h3 className="mb-2 text-xl font-black text-ink">
                   Module complete!
                 </h3>
                 {preview ? (
-                  <p className="text-ink-soft">
+                  <p className="text-muted">
                     In the real thing, the learner's certificate is created here
                     with their name and today's date, ready to print or
                     download.
                   </p>
                 ) : (
                   <>
-                    <p className="mb-5 text-ink-soft">
+                    <p className="mb-5 text-muted">
                       Your certificate is ready. You can view, print or download
                       it any time from your dashboard.
                     </p>
@@ -449,7 +452,7 @@ function StepView({
                 )}
               </>
             ) : (
-              <p className="font-semibold text-ink-soft">
+              <p className="font-semibold text-muted">
                 Saving your completion…
               </p>
             )}
@@ -471,13 +474,13 @@ function StepView({
           const wrongs = wrongPicks[key] ?? [];
           return (
             <div key={qi} className={`mb-4 ${cardClass} p-6`}>
-              <p className="mb-2 text-xs font-bold uppercase tracking-wide text-pink">
+              <p className="mb-2 text-[13px] font-extrabold uppercase tracking-[.08em] text-pink">
                 Question {qi + 1} of {step.questions.length}
               </p>
-              <h3 className="mb-1 text-lg font-bold leading-snug text-brand-dark">
+              <h3 className="mb-1 text-xl font-black leading-snug text-ink">
                 {q.q}
               </h3>
-              <p className="mb-4 text-sm text-ink-soft">Choose one answer.</p>
+              <p className="mb-4 text-sm text-muted">Choose one answer.</p>
               <div className="flex flex-col gap-2">
                 {q.opts.map((opt, oi) => {
                   const isCorrectPick = solved && oi === q.a;
@@ -490,20 +493,20 @@ function StepView({
                     : isWrongPick
                       ? "border-warn bg-warn-bg text-warn"
                       : solved
-                        ? "border-lav-deep bg-white text-ink-soft opacity-60"
-                        : "cursor-pointer border-brand-soft bg-white text-ink hover:border-brand hover:bg-lav focus-visible:border-brand focus-visible:bg-lav";
+                        ? "border-lilac-200 bg-white text-muted opacity-60"
+                        : "cursor-pointer border-lilac-300 bg-white text-body hover:border-purple hover:bg-lilac focus-visible:border-purple focus-visible:bg-lilac";
                   const ringCls = isCorrectPick
                     ? "border-ok bg-ok text-white"
                     : isWrongPick
                       ? "border-warn bg-warn text-white"
-                      : "border-brand-soft bg-white";
+                      : "border-lilac-300 bg-white";
                   return (
                     <button
                       key={oi}
                       type="button"
                       disabled={locked}
                       onClick={() => onAnswer(stepIdx, qi, oi)}
-                      className={`flex w-full items-start gap-3 rounded-xl border-2 px-4 py-3 text-left text-sm font-semibold leading-snug outline-none transition disabled:cursor-not-allowed ${rowCls}`}
+                      className={`flex w-full items-start gap-3 rounded-2xl border-2 px-4 py-3.5 text-left text-[15px] font-bold leading-snug outline-none transition disabled:cursor-not-allowed ${rowCls}`}
                     >
                       <span
                         aria-hidden="true"
@@ -518,12 +521,12 @@ function StepView({
                 })}
               </div>
               {wrongs.length > 0 && !solved && (
-                <p className="mt-3 rounded-xl bg-warn-bg px-4 py-2.5 text-sm font-semibold text-warn">
+                <p className="mt-3 rounded-2xl bg-warn-bg px-4 py-2.5 text-sm font-semibold text-warn">
                   Not quite. Have another go.
                 </p>
               )}
               {solved && (
-                <div className="mt-3 rounded-xl bg-ok-bg px-4 py-3 text-sm leading-relaxed text-ok">
+                <div className="mt-3 rounded-2xl bg-ok-bg px-4 py-3 text-sm leading-relaxed text-ok">
                   {q.fb}
                 </div>
               )}
@@ -542,9 +545,9 @@ function StepView({
   return (
     <div>
       <div className={`${cardClass} p-6`}>
-        <Rich text={step.intro} className="mb-5 leading-relaxed text-ink" />
+        <Rich text={step.intro} className="mb-5 leading-relaxed text-body" />
         {done ? (
-          <p className="flex items-center gap-2 rounded-xl bg-ok-bg px-4 py-3 font-bold text-ok">
+          <p className="flex items-center gap-2 rounded-2xl bg-ok-bg px-4 py-3 font-bold text-ok">
             <CheckIcon className="h-4 w-4 shrink-0" />
             Thank you, your answers have been saved. Click Next to continue.
           </p>
@@ -552,7 +555,7 @@ function StepView({
           <>
             {mod.surveyQuestions.map((q) => (
               <div key={q.id} className="mb-6">
-                <p className="mb-2 font-bold text-brand-dark">{q.label}</p>
+                <p className="mb-2 font-extrabold text-ink">{q.label}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {SCALE.map((n) => (
                     <button
@@ -562,15 +565,15 @@ function StepView({
                       }
                       className={`h-10 w-10 rounded-full border-2 text-sm font-bold transition cursor-pointer ${
                         surveyDraft[q.id] === n
-                          ? "border-brand bg-brand text-white"
-                          : "border-brand-soft bg-white text-brand hover:border-brand"
+                          ? "border-purple bg-purple text-white"
+                          : "border-lilac-300 bg-white text-purple hover:border-purple"
                       }`}
                     >
                       {n}
                     </button>
                   ))}
                 </div>
-                <div className="mt-1 flex justify-between text-xs font-semibold text-ink-soft">
+                <div className="mt-1 flex justify-between text-xs font-semibold text-muted">
                   <span>0 = not at all</span>
                   <span>10 = extremely</span>
                 </div>
@@ -584,7 +587,7 @@ function StepView({
               {surveySaving ? "Saving…" : "Save my answers"}
             </button>
             {saveError && (
-              <p className="mt-3 rounded-xl bg-warn-bg px-4 py-3 text-sm font-semibold text-warn">
+              <p className="mt-3 rounded-2xl bg-warn-bg px-4 py-3 text-sm font-semibold text-warn">
                 {saveError}
               </p>
             )}

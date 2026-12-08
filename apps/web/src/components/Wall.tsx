@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { ReactNode } from "react";
 import type { Wall, WallSalon } from "@/lib/content";
 import { Button, Eyebrow, HeartPill } from "./Button";
-import { ArrowRight, Award, Chat, Heart, Plus, Scissors } from "./Icons";
+import { ArrowRight, Award, Chat, Comb, HandMirror, Heart, Lipstick, NailPolish, Plus, Scissors, Sparkle } from "./Icons";
 import { Container } from "./Sections";
 import { JoinActions, JoinSteps, JoinWallButton } from "./WallJoin";
 
@@ -157,6 +157,14 @@ const bubbles: [left: number, top: number, size: number, opacity: number, drift:
   [68, 4, 64, 0.5, 1, 16, -12, false], [44, 2, 60, 0.4, 2, 20, -2, false], [52, 90, 66, 0.45, 1, 18, -8, false, true],
 ];
 
+// Empty bubbles show a salon icon, a different one each time round, until
+// more salons join and their logos take the place.
+const placeholderIcons = [Scissors, Comb, NailPolish, Lipstick, HandMirror, Sparkle, Heart];
+function PlaceholderIcon({ index, size }: { index: number; size: number }) {
+  const Icon = placeholderIcons[index % placeholderIcons.length];
+  return <Icon size={size} className="text-lilac-300" />;
+}
+
 // The Wall of Solidarity panel: the banner of the Wall page (hero), and a
 // section near the end of the homepage.
 export function WallSection({ wall, hero = false }: { wall: Wall; hero?: boolean }) {
@@ -173,10 +181,7 @@ export function WallSection({ wall, hero = false }: { wall: Wall; hero?: boolean
                   {salon ? (
                     <SalonLogo salon={salon} index={i} size={size} />
                   ) : (
-                    <>
-                      <Scissors size={Math.round(size / 3.9)} className="text-lilac-300" />
-                      <span>Salon<br />logo</span>
-                    </>
+                    <PlaceholderIcon index={i} size={Math.round(size / 2.2)} />
                   )}
                 </div>
               </div>

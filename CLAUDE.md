@@ -31,9 +31,15 @@ Words live in Markdown files, so most edits never touch code:
   Approach, Our Future Plans, Beyond the Salon, Join Us) has its own designed
   section, so keep those headings as they are; a new heading shows as plain
   text near the end of the page.
-  On Get Involved, each `###` heading is one way to get involved (with a card
-  linking to it at the top), `####` headings inside it become small cards, and
+  On Get Involved, each `###` heading is one way to get involved, with its
+  own section; `####` headings inside it become small cards, and
   a list made only of links becomes a row of buttons.
+  `image` is the photo filling the right of that banner, with a curved edge
+  (as on news posts); `image_position` (such as `"center 30%"`) picks which
+  part of the photo stays in view. Use landscape photos in soft lilac and
+  pink tones; the banner photos made for the site are
+  `images/content/banner-*.jpg`. On the Get Support guides the photo is
+  hidden on phones, so the 999 box stays near the top.
 - `apps/web/content/support-services.md`: every support service listed on
   the Get Support guides (name, area, phone numbers, hours, website, tags).
   "I'm worried about myself" shows them all; the other guides list theirs
@@ -49,7 +55,11 @@ Words live in Markdown files, so most edits never touch code:
   intro line, after any content note.
 - `apps/web/content/team/`: one file per team member on the About page.
   `role` shows under their name; `avatar` is a close-up photo used on posts
-  they wrote (without one, their initials show instead).
+  they wrote (without one, their initials show instead). `short_bio` is the
+  two short paragraphs in the pop-up on the About page (keep them about four
+  lines each, so the pop-ups match); the full bio below the top section
+  shows on their own team page. `image_position` picks which part of their
+  photo stays in view, for photos where they aren't in the middle.
 - `apps/web/content/wall-salons.md`: the salons on the Wall of Solidarity
   (name, what they do, logo in `public/images/wall/`, and optionally a town,
   link and quote). Only add a quote the salon actually sent. The Wall page's
@@ -61,6 +71,16 @@ Words live in Markdown files, so most edits never touch code:
 
 The homepage words, and the "What best describes you?" boxes, are in
 `apps/web/src/app/page.tsx` and `apps/web/src/components/PathwayTabs.tsx`.
+
+The Training Hub's front page (what the training is, what you'll learn, how
+it works) is `/training/` on the main site, in
+`apps/web/src/app/training/page.tsx`. Signing up, logging in and the training
+itself stay on training.itsnotgossip.org: "Start free training" buttons go to
+its sign-up page (`trainingUrl` in `site.ts`). When the main site goes live,
+set `MAIN_SITE_TRAINING_URL` to `https://www.itsnotgossip.org/training/` in
+the training site's Vercel settings and redeploy it: its own front page then
+goes straight to logging in (or the dashboard), and the login page links to
+the main site's training page. Until then the training site is unchanged.
 
 Keep existing web addresses working: they are linked from social media and
 search results. If a page or post must be renamed or removed, add a redirect

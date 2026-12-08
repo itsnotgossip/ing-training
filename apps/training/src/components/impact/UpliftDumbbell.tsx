@@ -22,7 +22,7 @@ export function UpliftDumbbell({ items }: { items: Uplift[] }) {
           return (
             <li key={item.id}>
               <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <span className="font-bold text-brand-deep">{item.label}</span>
+                <span className="font-bold text-ink">{item.label}</span>
                 <span className="text-sm font-bold text-ok">
                   +{gain.toFixed(1)} points
                 </span>
@@ -32,7 +32,7 @@ export function UpliftDumbbell({ items }: { items: Uplift[] }) {
                 className="relative h-5"
                 title={`${item.label}: ${item.before.toFixed(1)} before, ${item.after.toFixed(1)} after`}
               >
-                <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-lav-deep" />
+                <div className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-lilac-200" />
                 <div
                   className="absolute top-1/2 h-1 -translate-y-1/2 rounded-full"
                   style={{
@@ -52,16 +52,16 @@ export function UpliftDumbbell({ items }: { items: Uplift[] }) {
                 />
               </div>
 
-              <div className="mt-1.5 flex flex-wrap gap-x-5 text-xs font-bold text-ink-soft">
+              <div className="mt-1.5 flex flex-wrap gap-x-5 text-xs font-bold text-muted">
                 <span>
                   Before{" "}
-                  <span className="tabular-nums text-ink">
+                  <span className="tabular-nums text-body">
                     {item.before.toFixed(1)}
                   </span>
                 </span>
                 <span>
                   After{" "}
-                  <span className="tabular-nums text-ink">
+                  <span className="tabular-nums text-body">
                     {item.after.toFixed(1)}
                   </span>
                 </span>
@@ -71,11 +71,11 @@ export function UpliftDumbbell({ items }: { items: Uplift[] }) {
         })}
       </ul>
 
-      <div className="relative mt-6 h-5 border-t-2 border-lav-deep">
+      <div className="relative mt-6 h-5 border-t-2 border-lilac-200">
         {TICKS.map((tick, i) => (
           <span
             key={tick}
-            className={`absolute top-1 text-xs font-bold tabular-nums text-ink-soft ${
+            className={`absolute top-1 text-xs font-bold tabular-nums text-muted ${
               i === 0
                 ? ""
                 : i === TICKS.length - 1
@@ -88,7 +88,7 @@ export function UpliftDumbbell({ items }: { items: Uplift[] }) {
           </span>
         ))}
       </div>
-      <p className="mt-5 text-center text-xs text-ink-soft">
+      <p className="mt-5 text-center text-xs text-muted">
         Average score out of 10
       </p>
     </div>

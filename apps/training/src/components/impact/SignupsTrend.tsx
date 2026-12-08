@@ -36,7 +36,7 @@ function niceMax(value: number): number {
 export function SignupsTrend({ points }: { points: MonthPoint[] }) {
   if (points.length < 2) {
     return (
-      <p className="rounded-xl bg-lav px-5 py-4 text-sm text-ink-soft">
+      <p className="rounded-xl bg-lilac px-5 py-4 text-sm text-muted">
         Not enough months of data yet to draw a trend.
       </p>
     );
@@ -55,7 +55,7 @@ export function SignupsTrend({ points }: { points: MonthPoint[] }) {
   return (
     <div>
       <div className="flex gap-3">
-        <div className="flex h-44 shrink-0 flex-col justify-between py-0 text-right text-xs font-bold tabular-nums text-ink-soft">
+        <div className="flex h-44 shrink-0 flex-col justify-between py-0 text-right text-xs font-bold tabular-nums text-muted">
           <span>{max}</span>
           <span>{max / 2}</span>
           <span>0</span>
@@ -107,7 +107,7 @@ export function SignupsTrend({ points }: { points: MonthPoint[] }) {
             />
           ))}
           <span
-            className="absolute -translate-x-full translate-y-[-1.6rem] pr-1 text-sm font-bold text-brand-deep"
+            className="absolute -translate-x-full translate-y-[-1.6rem] pr-1 text-sm font-bold text-ink"
             style={{ left: "100%", top: `${py(last.signups)}%` }}
           >
             {last.signups}
@@ -116,7 +116,7 @@ export function SignupsTrend({ points }: { points: MonthPoint[] }) {
       </div>
 
       <div className="mt-2 flex pl-9">
-        <div className="flex flex-1 justify-between text-xs font-semibold text-ink-soft">
+        <div className="flex flex-1 justify-between text-xs font-semibold text-muted">
           {points.map((p) => (
             <span key={p.month}>{shortMonth(p.month)}</span>
           ))}

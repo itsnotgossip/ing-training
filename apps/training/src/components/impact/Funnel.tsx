@@ -17,11 +17,11 @@ export function Funnel({ stages }: { stages: FunnelStage[] }) {
         return (
           <li key={stage.label}>
             <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-              <span className="font-bold text-brand-deep">{stage.label}</span>
-              <span className="text-sm text-ink-soft">{stage.note}</span>
+              <span className="font-bold text-ink">{stage.label}</span>
+              <span className="text-sm text-muted">{stage.note}</span>
             </div>
             <div className="flex items-center gap-4">
-              <div className="h-5 flex-1 overflow-hidden rounded-full bg-lav">
+              <div className="h-5 flex-1 overflow-hidden rounded-full bg-lilac">
                 <div
                   className="h-full rounded-full"
                   style={{
@@ -31,7 +31,7 @@ export function Funnel({ stages }: { stages: FunnelStage[] }) {
                   title={`${stage.label}: ${stage.value.toLocaleString("en-GB")} people, ${share}% of those who registered`}
                 />
               </div>
-              <span className="w-20 shrink-0 text-right text-lg font-bold tabular-nums text-brand">
+              <span className="w-20 shrink-0 text-right text-lg font-bold tabular-nums text-purple">
                 {stage.value.toLocaleString("en-GB")}
               </span>
             </div>

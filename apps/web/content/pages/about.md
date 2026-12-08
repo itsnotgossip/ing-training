@@ -1,7 +1,8 @@
 ---
 title: "About It's Not Gossip"
 eyebrow: "Who We Are"
-image: "/images/content/4-1000x731.png"
+image: "/images/content/banner-about-team-v2.jpg"
+image_position: "center 25%"
 ---
 
 **We’re a Cheshire & Merseyside charity training salon professionals to recognise domestic abuse and point clients towards support.**

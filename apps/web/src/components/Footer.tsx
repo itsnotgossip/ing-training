@@ -22,7 +22,7 @@ export function Footer() {
               <div>
                 <h2 className="m-0 mb-4 text-base font-black text-white">Explore</h2>
                 <div className="flex flex-col gap-2.5 text-[15px]">
-                  <a href={site.trainingUrl} className={linkCls}>Training</a>
+                  <Link href={site.trainingPage} className={linkCls}>Training</Link>
                   <Link href="/get-involved/" className={linkCls}>Get involved</Link>
                   <Link href="/wall-of-solidarity/" className={linkCls}>Wall of Solidarity</Link>
                   <Link href="/about/" className={linkCls}>About us</Link>

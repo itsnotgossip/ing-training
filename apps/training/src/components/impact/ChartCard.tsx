@@ -34,16 +34,16 @@ export function ChartCard({
       className={`${cardClass} m-0 flex h-full min-w-0 flex-col p-6 sm:p-8`}
     >
       <figcaption className="mb-6">
-        <h3 className="text-xl font-bold leading-snug text-brand">{title}</h3>
+        <h3 className="text-xl font-black leading-snug text-ink">{title}</h3>
         {subtitle && (
-          <p className="mt-2 max-w-2xl leading-relaxed text-ink">{subtitle}</p>
+          <p className="mt-2 max-w-2xl leading-relaxed text-body">{subtitle}</p>
         )}
         {legend && legend.length > 1 && (
           <ul className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
             {legend.map((item) => (
               <li
                 key={item.label}
-                className="flex items-center gap-2 text-sm font-bold text-ink"
+                className="flex items-center gap-2 text-sm font-bold text-body"
               >
                 <span
                   aria-hidden="true"
@@ -59,17 +59,17 @@ export function ChartCard({
 
       <div className="flex min-w-0 flex-1 flex-col">{children}</div>
 
-      {footnote && <p className="mt-4 text-xs text-ink-soft">{footnote}</p>}
+      {footnote && <p className="mt-4 text-xs text-muted">{footnote}</p>}
 
       <details
         open={defaultOpen}
-        className="group mt-auto border-t-2 border-lav-deep pt-4 [&_summary::-webkit-details-marker]:hidden [&_summary]:list-none"
+        className="group mt-auto border-t-2 border-lilac-200 pt-4 [&_summary::-webkit-details-marker]:hidden [&_summary]:list-none"
       >
-        <summary className="flex cursor-pointer items-center justify-between gap-4 text-xs font-bold uppercase tracking-wide text-pink-dark">
+        <summary className="flex cursor-pointer items-center justify-between gap-4 text-[13px] font-extrabold uppercase tracking-[.08em] text-pink">
           View the numbers
           <ChevronDownIcon className="h-3.5 w-3.5 transition group-open:rotate-180" />
         </summary>
-        <div className="mt-4 overflow-x-auto rounded-xl bg-lav p-3 sm:p-5">
+        <div className="mt-4 overflow-x-auto rounded-xl bg-lilac p-3 sm:p-5">
           {table}
         </div>
       </details>
@@ -93,7 +93,7 @@ export function DataTable({
             <th
               key={h}
               scope="col"
-              className={`border-b-2 border-lav-deep pb-2 pr-2 font-bold text-brand-deep last:pr-0 sm:pr-4 sm:last:pr-0 ${
+              className={`border-b-2 border-lilac-200 pb-2 pr-2 font-bold text-ink last:pr-0 sm:pr-4 sm:last:pr-0 ${
                 i > 0 ? "text-right tabular-nums" : ""
               }`}
             >
@@ -108,7 +108,7 @@ export function DataTable({
             {row.map((cell, ci) => (
               <td
                 key={ci}
-                className={`border-b border-lav-deep py-2 pr-2 text-ink last:pr-0 sm:pr-4 ${
+                className={`border-b border-lilac-200 py-2 pr-2 text-body last:pr-0 sm:pr-4 ${
                   ci > 0 ? "text-right tabular-nums" : ""
                 }`}
               >

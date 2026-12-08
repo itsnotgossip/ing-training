@@ -9,7 +9,7 @@ export function ModuleMinutes({
 }) {
   return (
     <span
-      className={`inline-flex items-center gap-2 text-xs font-bold text-ink-soft ${className}`}
+      className={`inline-flex items-center gap-2 text-sm font-bold text-muted ${className}`}
     >
       <svg
         aria-hidden="true"
@@ -17,14 +17,14 @@ export function ModuleMinutes({
         className="h-4 w-4"
         fill="none"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="2.2"
         strokeLinecap="round"
         strokeLinejoin="round"
       >
         <circle cx="12" cy="12" r="9" />
         <path d="M12 7v5l3 2" />
       </svg>
-      {minutes} mins
+      {minutes} minutes
     </span>
   );
 }

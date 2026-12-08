@@ -74,4 +74,4 @@ You can also find [support services near you](/get-support/im-worried-about-myse
 
 We’ve been a little quiet over the past few months because we’ve been working on that training behind the scenes.
 
-Our free training launches tomorrow, **Thursday 26 November**. It takes around 20 minutes, it’s online, and it’s made for salon and beauty professionals, with a certificate at the end. [Find out more and start your training](https://training.itsnotgossip.org).
+Our free training launches tomorrow, **Thursday 26 November**. It takes around 20 minutes, it’s online, and it’s made for salon and beauty professionals, with a certificate at the end. [Find out more and start your training](/training/).

@@ -1,7 +1,8 @@
 ---
 title: "Get Involved"
 eyebrow: "How You Can Help"
-image: "/images/content/2-1000x804.png"
+image: "/images/content/team-rebecca-halford.jpg"
+image_position: "90% 38%"
 ---
 **Together, we can make every conversation count.**
 
@@ -15,7 +16,7 @@ Our free online training helps salon and beauty professionals recognise the sign
 
 If you’d like face-to-face training for your whole team, [get in touch](/contact/). Once you’ve trained, add your salon to our Wall of Solidarity.
 
-* [Start free training](https://training.itsnotgossip.org)
+* [Start free training](/training/)
 * [Join the Wall of Solidarity](/wall-of-solidarity/)
 
 ### Take part in our research

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
-import { PostCard, SplitBanner } from "@/components/Post";
-import { Container, TrainingBar } from "@/components/Sections";
+import { PostCard } from "@/components/Post";
+import { Container, SplitBanner, TrainingBar } from "@/components/Sections";
 import { getPostsBy, getTeam, getTeamMember } from "@/lib/content";
 
 // One page per team member, at the same address as on WordPress
@@ -38,7 +38,7 @@ export default async function TeamMemberPage({ params }: Props) {
 
   return (
     <>
-      <SplitBanner eyebrow="Meet the team" title={member.name} image={member.image} imageClassName="object-top">
+      <SplitBanner eyebrow="Meet the team" title={member.name} image={member.image} imagePosition={member.imagePosition ?? "top"}>
         {member.role && <p className="m-0 mt-3 text-xl font-extrabold text-pink">{member.role}</p>}
         <p className="m-0 mt-5 max-w-[520px] text-lg leading-[1.5]">{snippet(member.summaryHtml)}</p>
       </SplitBanner>

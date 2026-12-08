@@ -24,7 +24,7 @@ export function TeamGrid({ team }: { team: TeamMember[] }) {
           >
             {m.image && (
               <span className="relative block aspect-[4/3] w-full overflow-hidden rounded-[22px] bg-lilac-200">
-                <Image src={m.image} alt="" fill sizes="(max-width: 768px) 90vw, 380px" className="object-cover object-top" />
+                <Image src={m.image} alt="" fill sizes="(max-width: 768px) 90vw, 380px" className="object-cover" style={{ objectPosition: m.imagePosition ?? "top" }} />
               </span>
             )}
             <span className="block px-5 pb-5 pt-6">
@@ -43,14 +43,14 @@ export function TeamGrid({ team }: { team: TeamMember[] }) {
             {member.image && (
               <div className="p-3 md:pr-0">
                 <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-lilac-200 md:aspect-auto md:h-full md:min-h-[360px]">
-                  <Image src={member.image} alt={member.name} fill sizes="(max-width: 768px) 90vw, 320px" className="object-cover object-top" />
+                  <Image src={member.image} alt={member.name} fill sizes="(max-width: 768px) 90vw, 320px" className="object-cover" style={{ objectPosition: member.imagePosition ?? "top" }} />
                 </div>
               </div>
             )}
             <div className="max-h-[70vh] overflow-y-auto p-8 md:p-10">
               <h2 className="m-0 mb-1 text-3xl font-black text-ink">{member.name}</h2>
               {member.role && <p className="m-0 font-extrabold text-pink">{member.role}</p>}
-              <div className="prose mt-5 !text-base" dangerouslySetInnerHTML={{ __html: member.html }} />
+              <div className="prose mt-5 !text-base" dangerouslySetInnerHTML={{ __html: member.shortBioHtml }} />
               <div className="mt-7">
                 <Button href={`/team/${member.slug}/`} variant="purple">See {member.name.split(" ")[0]}&apos;s page and posts <ArrowRight /></Button>
               </div>

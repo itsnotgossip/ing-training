@@ -1,3 +1,4 @@
+import { HeartPill } from "@/components/Brand";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -67,20 +68,18 @@ export default async function DashboardPage() {
         <HeroBand>
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-2xl">
-              <p className="mb-3 text-sm font-bold uppercase text-pink">
-                {profile?.salon_name || "Your training"}
-              </p>
-              <h1 className="mb-5 text-4xl font-bold leading-none text-balance text-brand sm:text-5xl">
+              <HeartPill>{profile?.salon_name || "Your training"}</HeartPill>
+              <h1 className="mb-5 text-[clamp(36px,4.2vw,56px)] font-black leading-[1.06] tracking-[-0.025em] text-balance text-ink">
                 Welcome{firstName ? `, ${firstName}` : ""}
               </h1>
-              <p className="text-lg leading-snug text-ink">
+              <p className="max-w-[620px] text-[19px] leading-[1.5] text-body">
                 Complete a module to earn your certificate. Your progress saves
                 automatically, so you can pause any time and pick up where you
                 left off.
               </p>
             </div>
             <span
-              className={`shrink-0 ${statusPillCls} bg-pink-soft text-pink-dark`}
+              className={`shrink-0 ${statusPillCls} bg-white text-pink`}
             >
               {completedCount} of {cards.length} modules complete
             </span>
@@ -88,7 +87,7 @@ export default async function DashboardPage() {
         </HeroBand>
 
         <section className="site-container py-12 sm:py-16">
-          <h2 className="mb-6 text-2xl font-bold text-brand">Your modules</h2>
+          <h2 className="mb-7 text-[28px] font-black tracking-[-0.01em] text-ink">Your modules</h2>
           <div className="grid gap-6 lg:grid-cols-2">
             {cards.map((card) => (
               <ModuleCard key={card.title} {...card} />

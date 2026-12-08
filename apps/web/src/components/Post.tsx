@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { formatDate, type Post, type TeamMember } from "@/lib/content";
 import { ArrowRight, Heart } from "./Icons";
-import { Blob, Container } from "./Sections";
+import { SplitBanner } from "./Sections";
 
 // A team member's photo in a circle, or their initials if there is no photo
 // of just them.
@@ -15,32 +15,6 @@ export function Avatar({ member, size = 52 }: { member: TeamMember; size?: numbe
     <span aria-hidden="true" className="flex flex-none items-center justify-center rounded-full bg-purple font-black text-white ring-[3px] ring-white" style={{ width: size, height: size, fontSize: Math.round(size * 0.36) }}>
       {initials}
     </span>
-  );
-}
-
-// Banner with text on the left and a picture on the right that fills the
-// banner's height, bleeds off the edge of the screen and has a gently curved
-// left edge. Used for news posts and team members' pages.
-export function SplitBanner({ eyebrow, title, image, imageClassName = "", children }: { eyebrow: string; title: string; image?: string; imageClassName?: string; children?: ReactNode }) {
-  return (
-    <section className="relative overflow-hidden bg-lilac px-6">
-      <Blob className="-left-40 -top-[220px] h-[560px] w-[560px] bg-[#e9d6f2] opacity-90" />
-      <Blob className="-bottom-[220px] left-1/4 h-[460px] w-[460px] bg-[#f1c4e0] opacity-70" />
-      <Container className="relative flex pb-10 pt-14 lg:min-h-[500px] lg:items-center lg:py-20">
-        <div className="min-w-0 lg:w-1/2 lg:pr-12">
-          <p className="m-0 mb-5 inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-2 text-sm font-extrabold uppercase tracking-[.04em] text-pink">
-            <Heart /> {eyebrow}
-          </p>
-          <h1 className="m-0 text-[clamp(32px,3.6vw,48px)] font-black leading-[1.08] tracking-[-0.02em] text-ink [text-wrap:balance]">{title}</h1>
-          {children}
-        </div>
-      </Container>
-      {image && (
-        <div className="relative -mx-6 h-64 sm:h-80 lg:absolute lg:inset-y-0 lg:left-[calc(50%+24px)] lg:right-0 lg:mx-0 lg:h-auto lg:[clip-path:ellipse(100%_140%_at_100%_50%)]">
-          <Image src={image} alt="" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className={`object-cover ${imageClassName}`} />
-        </div>
-      )}
-    </section>
   );
 }
 

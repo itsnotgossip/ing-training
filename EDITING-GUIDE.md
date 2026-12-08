@@ -1,8 +1,18 @@
-# Making changes to the training site
+# Making changes to the websites
 
-This guide is for Sarah. It covers how to change the training site yourself
-using Claude Code in VS Code. You describe the change in plain English,
-Claude makes it, you check it on your own Mac, and then Claude puts it live.
+This guide is for Sarah. It covers how to change the It's Not Gossip websites
+yourself using Claude Code in VS Code. You describe the change in plain
+English, Claude makes it, you check it on your own Mac, and then Claude saves
+it to GitHub.
+
+The project holds two websites:
+
+- **The training site**, live at https://training.itsnotgossip.org. Changes
+  you save go live within a couple of minutes.
+- **The new main website**, which will replace the current WordPress site.
+  It isn't live yet, so you can change it as much as you like and nobody
+  else will see it. www.itsnotgossip.org stays on WordPress until Graham
+  switches it over.
 
 You set this up once. After that, each change takes a few minutes.
 
@@ -55,6 +65,12 @@ Claude will install what's needed and start the site. Open
 http://localhost:3000 in your browser and you should see the training site.
 This copy runs only on your Mac, so nothing you do here affects the real site.
 
+To see the new main website, type:
+
+> Start the main website so I can see it.
+
+Then open http://localhost:3002.
+
 ---
 
 ## Making a change
@@ -75,6 +91,20 @@ This copy runs only on your Mac, so nothing you do here affects the real site.
 
 That's it. You don't need to log in to GitHub or Vercel. Sending the change
 up is enough.
+
+### Changing the main website
+
+It works the same way. Check your changes at http://localhost:3002, and say
+"main website" so Claude knows which site you mean, for example:
+
+- "On the main website, add a news post about…" (you can paste in the words)
+- "Update Sophie's bio on the About page to say…"
+- "Add a new salon to the Wall of Solidarity. Their logo is attached."
+- "Change the phone number on the main website to…"
+
+When you're happy, say "please save that". Because the main website isn't
+live yet, saving it just stores your change safely on GitHub. It will be
+there when the site launches.
 
 ## Things Claude will check with you first
 

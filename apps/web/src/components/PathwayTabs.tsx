@@ -2,8 +2,9 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { site } from "@/lib/site";
+import { BubbleTail } from "./BubbleTail";
 import { Button } from "./Button";
-import { ArrowRight } from "./Icons";
+import { ArrowRight, Award, Clock, Gift } from "./Icons";
 
 const tabs = ["I work in a salon", "I'm worried about myself", "I'm worried about someone"];
 
@@ -120,18 +121,30 @@ export function PathwayTabs({ initial = 0, onSupportPage = false }: { initial?: 
                   <Button href="/get-support/salon-professionals/" variant="lilac">If a client opens up</Button>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3">
-                {[
-                  ["20", "minutes, online", "pink"],
-                  ["£0", "free for salons", "purple"],
-                  ["Any", "device, any time", "purple"],
-                  ["1", "certificate to display", "pink"],
-                ].map(([n, l, c]) => (
-                  <div key={l} className={`rounded-[20px] p-[22px] ${c === "pink" ? "bg-blush" : "bg-lilac"}`}>
-                    <p className={`m-0 text-[30px] font-black ${c === "pink" ? "text-pink" : "text-purple"}`}>{n}</p>
-                    <p className="m-0 mt-1 text-[15px] font-bold">{l}</p>
-                  </div>
-                ))}
+              {/* A short salon conversation: what the training helps you say. */}
+              <div className="flex flex-col gap-4 pb-1">
+                <figure className="relative m-0 mr-10 self-start rounded-[26px] bg-lilac px-6 pb-5 pt-4 text-ink sm:mr-16">
+                  <figcaption className="mb-1 text-xs font-extrabold uppercase tracking-[.08em] text-purple">Your client</figcaption>
+                  <p className="m-0 text-[17px] font-bold leading-snug">Things have been really hard at home lately, to be honest.</p>
+                  <BubbleTail className="text-lilac" />
+                </figure>
+                <figure className="relative m-0 ml-10 mt-5 self-end rounded-[26px] bg-ink px-6 pb-5 pt-4 text-white shadow-[0_18px_40px_rgba(69,51,87,.22)] sm:ml-16">
+                  <figcaption className="mb-1 text-xs font-extrabold uppercase tracking-[.08em] text-pink-pale">You, after the training</figcaption>
+                  <p className="m-0 text-[17px] font-bold leading-snug">I&apos;m really glad you told me. Take your time, I&apos;m listening.</p>
+                  <BubbleTail className="left-auto right-14 -scale-x-100 text-ink" />
+                </figure>
+                <ul className="m-0 mt-6 flex list-none flex-wrap gap-2 p-0">
+                  {[
+                    { icon: <Clock size={16} />, label: "Around 20 minutes" },
+                    { icon: <Gift size={16} />, label: "Free" },
+                    { icon: <Award size={16} />, label: "Certificate", pink: true },
+                  ].map((c) => (
+                    <li key={c.label} className={`inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-extrabold ${c.pink ? "bg-blush text-pink" : "bg-lilac text-purple-dark"}`}>
+                      {c.icon}
+                      {c.label}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </>
           )}

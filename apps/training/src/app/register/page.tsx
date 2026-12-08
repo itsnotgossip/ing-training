@@ -61,7 +61,7 @@ export default function RegisterPage() {
         </p>
         <Link
           href="/login"
-          className="font-bold text-pink-dark hover:underline"
+          className="font-bold text-pink hover:underline"
         >
           Go to log in
         </Link>
@@ -86,7 +86,7 @@ export default function RegisterPage() {
             placeholder="e.g. Jane Smith"
             autoComplete="name"
           />
-          <p className="mt-1 text-xs text-ink-soft">
+          <p className="mt-1 text-xs text-muted">
             This is the name that will appear on your certificates.
           </p>
         </div>
@@ -137,7 +137,7 @@ export default function RegisterPage() {
           />
         </div>
         {error && (
-          <p className="rounded-xl bg-warn-bg px-4 py-2.5 text-sm font-semibold text-warn">
+          <p className="rounded-2xl bg-warn-bg px-4 py-2.5 text-sm font-semibold text-warn">
             {error}
           </p>
         )}
@@ -149,7 +149,7 @@ export default function RegisterPage() {
         Already have an account?{" "}
         <Link
           href="/login"
-          className="font-bold text-pink-dark hover:underline"
+          className="font-bold text-pink hover:underline"
         >
           Log in
         </Link>

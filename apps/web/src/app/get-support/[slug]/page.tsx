@@ -38,7 +38,7 @@ export default async function SupportPage({ params }: Props) {
 
   return (
     <>
-      <PageBanner eyebrow={page.eyebrow} title={page.title} introHtml={page.introHtml} image={page.image}>
+      <PageBanner eyebrow={page.eyebrow} title={page.title} introHtml={page.introHtml} image={page.image} imagePosition={page.imagePosition} imageOnMobile={false}>
         {listed.length > 0 && (
           <ScrollLink to="services" className={`${buttonBase} ${buttonStyles.pink} mt-8`}>
             Find support services <ArrowDown />

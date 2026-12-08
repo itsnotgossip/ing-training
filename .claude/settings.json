@@ -4,6 +4,8 @@
       "Bash(npm install)",
       "Bash(npm run dev)",
       "Bash(npm run build)",
+      "Bash(npm run build:web)",
+      "Bash(npm run dev:web)",
       "Bash(git status)",
       "Bash(git pull)",
       "Bash(git diff:*)",

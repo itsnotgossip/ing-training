@@ -6,7 +6,7 @@ import { ContentWithSidebar, PageBanner } from "./Sections";
 export function MarkdownPage({ page, after }: { page: Page; after?: ReactNode }) {
   return (
     <>
-      <PageBanner eyebrow={page.eyebrow} title={page.title} introHtml={page.introHtml} image={page.image} />
+      <PageBanner eyebrow={page.eyebrow} title={page.title} introHtml={page.introHtml} image={page.image} imagePosition={page.imagePosition} />
       <ContentWithSidebar html={page.html} />
       {after}
     </>

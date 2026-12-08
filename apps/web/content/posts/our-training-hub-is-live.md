@@ -40,6 +40,6 @@ When you finish the module, you get two certificates: one for you, and one for y
 
 ## Start your free training
 
-You can start right now at [training.itsnotgossip.org](https://training.itsnotgossip.org). If you’d like face-to-face training for your salon team, please [get in touch](/contact/).
+You can start right now on [our Training Hub page](/training/). If you’d like face-to-face training for your salon team, please [get in touch](/contact/).
 
 Know a salon owner, stylist or nail tech? Please share this with them. Every salon that takes part is one more safe place to talk.

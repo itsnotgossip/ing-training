@@ -1,7 +1,7 @@
 ---
 title: "I work in a Salon or Beauty Industry"
 eyebrow: "Find Support"
-image: "/images/content/1-1000x734.png"
+image: "/images/content/banner-salon-professionals.jpg"
 services:
   - id: national-domestic-abuse-helpline
   - id: womens-aid

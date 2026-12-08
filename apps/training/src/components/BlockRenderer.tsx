@@ -6,16 +6,16 @@ import { cardClass } from "@/lib/ui";
 
 // Purple counterpart to cardClass for the emphasised variants.
 const purpleCardClass =
-  "rounded-2xl bg-brand text-white shadow-[0_2px_10px_rgba(70,45,115,0.08)]";
+  "rounded-[28px] bg-purple text-white shadow-[0_18px_44px_rgba(69,51,87,.14)]";
 
-const tileTitleClass = "mb-1 font-bold text-brand-dark";
-const tileBodyClass = "text-sm leading-relaxed text-ink";
+const tileTitleClass = "mb-1.5 text-lg font-black leading-snug text-ink";
+const tileBodyClass = "text-[15px] leading-relaxed text-body";
 
 export function BlockRenderer({ block }: { block: Block }) {
   switch (block.kind) {
     case "lead":
       return (
-        <div className="mb-5 text-lg font-bold leading-snug text-brand-dark">
+        <div className="mb-6 text-xl font-extrabold leading-[1.45] text-ink">
           <Rich text={block.body} />
         </div>
       );
@@ -26,7 +26,7 @@ export function BlockRenderer({ block }: { block: Block }) {
           className={`mb-4 p-6 ${
             block.variant === "purple"
               ? purpleCardClass
-              : `${cardClass} text-ink`
+              : `${cardClass} text-body`
           } ${block.align === "center" ? "text-center" : ""}`}
         >
           <Rich text={block.body} className="mb-3 leading-relaxed last:mb-0" />
@@ -56,7 +56,7 @@ export function BlockRenderer({ block }: { block: Block }) {
 
     case "note":
       return (
-        <div className="mb-4 rounded-2xl border-2 border-pink-light bg-pink-soft px-5 py-4 leading-relaxed">
+        <div className="mb-4 rounded-[24px] bg-blush px-6 py-5 leading-relaxed">
           <Rich text={block.body} />
         </div>
       );
@@ -69,15 +69,15 @@ export function BlockRenderer({ block }: { block: Block }) {
           }`}
         >
           <blockquote
-            className={`text-xl font-bold italic leading-relaxed ${
-              block.variant === "purple" ? "text-white" : "text-brand-dark"
+            className={`text-[21px] font-extrabold leading-[1.4] ${
+              block.variant === "purple" ? "text-white" : "text-ink"
             }`}
           >
             “{block.text}”
           </blockquote>
           <cite
-            className={`mt-3 block text-sm font-bold not-italic ${
-              block.variant === "purple" ? "text-pink-light" : "text-pink-dark"
+            className={`mt-3 block text-sm font-extrabold not-italic ${
+              block.variant === "purple" ? "text-pink-pale" : "text-pink"
             }`}
           >
             {block.cite}
@@ -90,18 +90,18 @@ export function BlockRenderer({ block }: { block: Block }) {
         <div className="mb-4">
           <div className="mb-3 grid gap-3 sm:grid-cols-3">
             {block.items.map((s, i) => (
-              <div key={i} className={`${purpleCardClass} p-6 text-center`}>
-                <span className="block text-3xl font-bold leading-tight">
+              <div key={i} className="rounded-[28px] bg-lilac p-7 text-center">
+                <span className="block text-[40px] font-black leading-none tracking-[-0.02em] text-purple">
                   {s.n}
                 </span>
-                <span className="mt-1 block text-sm leading-snug text-white/85">
+                <span className="mt-2 block text-[15px] leading-snug text-body">
                   {s.d}
                 </span>
               </div>
             ))}
           </div>
           {block.source && (
-            <p className="text-xs text-ink-soft">{block.source}</p>
+            <p className="text-xs text-muted">{block.source}</p>
           )}
         </div>
       );
@@ -111,7 +111,7 @@ export function BlockRenderer({ block }: { block: Block }) {
         <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {block.items.map((item, i) => (
             <div key={i} className={`${cardClass} p-5 text-center`}>
-              <div className="mx-auto mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-pink font-bold text-white">
+              <div className="mx-auto mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-pink font-black text-white">
                 {i + 1}
               </div>
               <h3 className={tileTitleClass}>{item.title}</h3>
@@ -127,7 +127,7 @@ export function BlockRenderer({ block }: { block: Block }) {
           {block.pairs.map((pair, i) => (
             <div key={i} className="contents">
               <div
-                className={`${cardClass} px-5 py-4 font-semibold italic leading-relaxed text-brand-dark`}
+                className={`${cardClass} px-5 py-4 font-bold italic leading-relaxed text-ink`}
               >
                 “{pair.hear}”
               </div>
@@ -145,15 +145,15 @@ export function BlockRenderer({ block }: { block: Block }) {
     case "details":
       return (
         <details
-          className={`group mb-4 ${cardClass} transition open:border-brand-soft [&_summary::-webkit-details-marker]:hidden [&_summary]:list-none`}
+          className={`group mb-4 ${cardClass} transition open:border-lilac-300 [&_summary::-webkit-details-marker]:hidden [&_summary]:list-none`}
         >
-          <summary className="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 font-bold text-brand">
+          <summary className="flex cursor-pointer items-center justify-between gap-4 px-6 py-5 text-[17px] font-extrabold text-ink">
             {block.summary}
-            <ChevronDownIcon className="h-4 w-4 shrink-0 transition group-open:rotate-180" />
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lilac text-purple"><ChevronDownIcon className="h-4 w-4 transition group-open:rotate-180" /></span>
           </summary>
-          <div className="border-t-2 border-lav-deep px-6 pb-6 pt-4">
+          <div className="border-t-2 border-line px-6 pb-6 pt-4">
             {block.paragraphs.map((p, i) => (
-              <p key={i} className="mt-3 leading-relaxed text-ink first:mt-0">
+              <p key={i} className="mt-3 leading-relaxed text-body first:mt-0">
                 {renderInline(p)}
               </p>
             ))}

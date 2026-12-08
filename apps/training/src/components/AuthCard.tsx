@@ -1,3 +1,4 @@
+import { BannerGlows } from "@/components/Brand";
 import { HelplineBar } from "@/components/HelplineBar";
 import { LogoLockup } from "@/components/LogoLockup";
 import { QuickExit } from "@/components/QuickExit";
@@ -17,11 +18,12 @@ export function AuthCard({
     <div className="flex min-h-screen flex-col">
       <HelplineBar />
 
-      <main className="hero-gradient flex flex-1 flex-col">
+      <main className="relative isolate flex flex-1 flex-col overflow-hidden bg-lilac print:bg-white">
+        <BannerGlows />
         <div className="site-container flex flex-1 flex-col items-center justify-center py-12">
           <LogoLockup size="lg" className="mb-8" />
-          <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-[0_2px_14px_rgba(70,45,115,0.1)]">
-            <h1 className="mb-6 text-2xl font-bold text-brand">{title}</h1>
+          <div className="w-full max-w-md rounded-[28px] bg-white p-8 shadow-[0_30px_70px_rgba(69,51,87,.16)] sm:p-10">
+            <h1 className="mb-6 text-[30px] font-black leading-tight tracking-[-0.01em] text-ink">{title}</h1>
             {children}
           </div>
         </div>

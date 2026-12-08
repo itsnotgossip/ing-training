@@ -33,6 +33,9 @@ export type Page = {
   eyebrow?: string;
   description?: string;
   image?: string;
+  // Which part of the banner photo stays in view: a CSS object-position,
+  // such as "center 30%". Optional; the middle is kept otherwise.
+  imagePosition?: string;
   introHtml: string;
   html: string;
   // Support guides only: "all", or the services to list (with optional
@@ -50,6 +53,7 @@ export function getPage(slug: string): Page {
     eyebrow: data.eyebrow,
     description: data.description,
     image: data.image,
+    imagePosition: data.image_position,
     introHtml: toHtml(intro.trim()),
     html: toHtml(body.trim()),
     services: data.services,
@@ -132,9 +136,13 @@ export function getPost(slug: string): Post | undefined {
   return getPosts().find((p) => p.slug === slug);
 }
 
-// avatar is a photo of just that person, for author bylines. summary is the
+// imagePosition (image_position in the file) says which part of their photo
+// to keep in view, such as "80% 30%"; the top is kept otherwise. avatar is a
+// photo of just that person, for author bylines. summary is the
 // first paragraph of their bio, for the author box under news posts.
-export type TeamMember = { slug: string; name: string; role?: string; image?: string; avatar?: string; order: number; html: string; summaryHtml: string };
+// shortBio (short_bio in the file) is the shorter bio in the About page pop-up;
+// without one, the first two paragraphs of the full bio show there.
+export type TeamMember = { slug: string; name: string; role?: string; image?: string; imagePosition?: string; avatar?: string; order: number; html: string; summaryHtml: string; shortBioHtml: string };
 
 export function getTeam(): TeamMember[] {
   const dir = path.join(root, "team");
@@ -144,7 +152,7 @@ export function getTeam(): TeamMember[] {
     .map((f) => {
       const { data, content } = matter(fs.readFileSync(path.join(dir, f), "utf8"));
       const body = content.trim();
-      return { slug: f.replace(/\.md$/, ""), name: data.name, role: data.role, image: data.image, avatar: data.avatar, order: data.order ?? 99, html: toHtml(body), summaryHtml: toHtml(body.split(/\n\s*\n/)[0]) };
+      return { slug: f.replace(/\.md$/, ""), name: data.name, role: data.role, image: data.image, imagePosition: data.image_position, avatar: data.avatar, order: data.order ?? 99, html: toHtml(body), summaryHtml: toHtml(body.split(/\n\s*\n/)[0]), shortBioHtml: toHtml((data.short_bio ?? body.split(/\n\s*\n/).slice(0, 2).join("\n\n")).trim()) };
     })
     .sort((a, b) => a.order - b.order);
 }

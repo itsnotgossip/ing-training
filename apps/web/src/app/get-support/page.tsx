@@ -14,7 +14,7 @@ export default function GetSupport() {
       <PageBanner
         eyebrow="You're in the right place"
         title="Get Support"
-        image="/images/content/2-1000x804.png"
+        image="/images/content/banner-get-support.jpg"
         introHtml="<p><strong>Whether you’re looking for support, worried about someone, or work in a salon, we can help you find what you need.</strong></p><p>Not sure if what you’re experiencing counts as abuse? You don’t have to be certain. If something feels wrong, you’re in the right place.</p>"
       />
       <section className="px-6 py-24">

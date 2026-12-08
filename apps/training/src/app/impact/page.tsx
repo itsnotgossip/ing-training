@@ -1,3 +1,4 @@
+import { BannerGlows, HeartPill } from "@/components/Brand";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { createClient } from "@/lib/supabase/server";
@@ -67,16 +68,15 @@ export default async function ImpactPage() {
       />
 
       <main className="flex-1">
-        <section className="hero-gradient py-12 sm:py-16">
+        <section className="relative isolate overflow-hidden bg-lilac py-12 sm:py-16">
+          <BannerGlows />
           <div className="site-container text-center">
             <div className="mx-auto max-w-3xl">
-              <p className="mb-4 text-sm font-bold uppercase text-pink">
-                Our impact
-              </p>
-              <h1 className="text-4xl font-bold leading-none text-balance text-brand sm:text-5xl">
+              <HeartPill>Our impact</HeartPill>
+              <h1 className="text-[clamp(36px,4.2vw,56px)] font-black leading-[1.06] tracking-[-0.025em] text-balance text-ink">
                 What changes when a salon knows what to look for
               </h1>
-              <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-balance text-ink">
+              <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-balance text-body">
                 Everyone who takes this training rates their knowledge and
                 confidence before and after. This page is built from their
                 answers.
@@ -114,13 +114,14 @@ export default async function ImpactPage() {
 
         {/* Reach and impact together: the before-and-after comparison leads,
             with how far the training has travelled beside it. */}
-        <section className="hero-gradient py-14 sm:py-16">
+        <section className="relative isolate overflow-hidden bg-lilac py-14 sm:py-16">
+          <BannerGlows />
           <div className="site-container">
             <div className="mb-10 grid gap-4 lg:grid-cols-2 lg:items-center lg:gap-12">
-              <h2 className="text-3xl font-bold leading-tight text-balance text-brand sm:text-4xl">
+              <h2 className="text-3xl font-black leading-tight text-balance text-ink sm:text-4xl">
                 People leave far more confident than they arrive
               </h2>
-              <p className="text-lg leading-relaxed text-ink">
+              <p className="text-lg leading-relaxed text-body">
                 How much changes for the people who take this training, how far
                 it has spread, and how many see it through.
               </p>
@@ -215,9 +216,9 @@ export default async function ImpactPage() {
         </section>
 
         {/* Why it matters, in the words already published on the module. */}
-        <section className="bg-brand py-14 text-white sm:py-16">
+        <section className="bg-purple py-14 text-white sm:py-16">
           <div className="site-container">
-            <h2 className="mb-8 max-w-2xl text-3xl font-bold leading-tight sm:text-4xl">
+            <h2 className="mb-8 max-w-2xl text-3xl font-black leading-tight sm:text-4xl">
               Why this training exists
             </h2>
             <div className="grid gap-6 lg:grid-cols-2">
@@ -227,7 +228,7 @@ export default async function ImpactPage() {
                   were experiencing domestic abuse. Though plenty have told me
                   their partners were difficult.”
                 </p>
-                <cite className="mt-4 block text-sm font-bold not-italic text-pink-light">
+                <cite className="mt-4 block text-sm font-bold not-italic text-pink-pale">
                   Beauty professional, 15 years&apos; experience
                 </cite>
               </blockquote>
@@ -237,7 +238,7 @@ export default async function ImpactPage() {
                   didn&apos;t panic, I told her. Not my parents. Not my
                   siblings. My lash tech.”
                 </p>
-                <cite className="mt-4 block text-sm font-bold not-italic text-pink-light">
+                <cite className="mt-4 block text-sm font-bold not-italic text-pink-pale">
                   Mel, survivor
                 </cite>
               </blockquote>
@@ -246,10 +247,10 @@ export default async function ImpactPage() {
         </section>
 
         <section className="site-container py-14 text-center sm:py-16">
-          <h2 className="mx-auto mb-4 max-w-2xl text-3xl font-bold leading-tight text-balance text-brand sm:text-4xl">
+          <h2 className="mx-auto mb-4 max-w-2xl text-3xl font-black leading-tight text-balance text-ink sm:text-4xl">
             Add your salon to these numbers
           </h2>
-          <p className="mx-auto mb-8 max-w-xl text-lg leading-relaxed text-ink">
+          <p className="mx-auto mb-8 max-w-xl text-lg leading-relaxed text-body">
             The training is free, takes about twenty minutes, and ends with a
             certificate you can display.
           </p>

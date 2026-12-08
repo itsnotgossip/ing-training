@@ -3,19 +3,19 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { brandPillBtnClass, inputClass, labelClass } from "@/lib/ui";
+import { purplePillBtnClass, inputClass, labelClass } from "@/lib/ui";
 
 function Feedback({ ok, error }: { ok: string | null; error: string | null }) {
   if (error) {
     return (
-      <p className="mt-4 rounded-xl bg-warn-bg px-4 py-2.5 text-sm font-semibold text-warn">
+      <p className="mt-4 rounded-2xl bg-warn-bg px-4 py-2.5 text-sm font-semibold text-warn">
         {error}
       </p>
     );
   }
   if (ok) {
     return (
-      <p className="mt-4 rounded-xl bg-ok-bg px-4 py-2.5 text-sm font-semibold text-ok">
+      <p className="mt-4 rounded-2xl bg-ok-bg px-4 py-2.5 text-sm font-semibold text-ok">
         {ok}
       </p>
     );
@@ -87,7 +87,7 @@ export function DetailsForm({
           className={inputClass}
           autoComplete="name"
         />
-        <p className="mt-1.5 text-xs text-ink-soft">
+        <p className="mt-1.5 text-xs text-muted">
           This is the name printed on your certificates.
         </p>
       </div>
@@ -108,7 +108,7 @@ export function DetailsForm({
       <button
         type="submit"
         disabled={saving || unchanged}
-        className={brandPillBtnClass}
+        className={purplePillBtnClass}
       >
         {saving ? "Saving…" : "Save changes"}
       </button>
@@ -182,7 +182,7 @@ export function PasswordForm() {
           autoComplete="new-password"
         />
       </div>
-      <button type="submit" disabled={saving} className={brandPillBtnClass}>
+      <button type="submit" disabled={saving} className={purplePillBtnClass}>
         {saving ? "Saving…" : "Change password"}
       </button>
       <Feedback ok={ok} error={error} />

@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
 import { BubbleTail } from "@/components/BubbleTail";
 import { buttonBase, buttonStyles } from "@/components/Button";
-import { Award, Chat, Gift, Heart, Mail, Users } from "@/components/Icons";
-import { ScrollLink } from "@/components/ScrollLink";
 import { ContentWithSidebar, PageBanner } from "@/components/Sections";
 import { getPage } from "@/lib/content";
 import { pageMetadata } from "@/lib/meta";
@@ -46,16 +44,6 @@ function splitWays(html: string): Way[] {
       return { id: slug(title), title: title.trim(), html: linkListsToButtons(intro.trim()), cards };
     });
 }
-
-// The short line and icon on each "jump to" card at the top.
-const shortcuts: Record<string, { line: string; icon: ReactNode }> = {
-  "train-your-salon": { line: "Free 20-minute training for your team", icon: <Award size={22} /> },
-  "take-part-in-our-research": { line: "Surveys and focus groups", icon: <Chat size={22} /> },
-  "share-your-story": { line: "Help break the silence", icon: <Heart size={22} /> },
-  "support-our-work": { line: "Fundraise, donate or gift a prize", icon: <Gift size={22} /> },
-  "partner-with-us": { line: "Sponsorship and volunteering", icon: <Users size={22} /> },
-  "spread-the-word": { line: "Follow and share our work", icon: <Mail size={22} /> },
-};
 
 const body = "text-lg leading-[1.6] [&_p]:m-0 [&_p+p]:mt-4 [&_.button-row]:mt-6 [&_p+.button-row]:mt-6 [&_.button-row+p]:mt-6 [&_strong]:text-ink";
 const H2 = ({ children }: { children: ReactNode }) => (
@@ -104,27 +92,11 @@ function WaySection({ way, index }: { way: Way; index: number }) {
 export default function GetInvolved() {
   const p = page();
   const ways = splitWays(p.html);
-  const jump = ways.filter((w) => shortcuts[w.id]);
 
   return (
     <>
       <PageBanner eyebrow={p.eyebrow} title={p.title} introHtml={p.introHtml} image={p.image} imagePosition={p.imagePosition} />
       <ContentWithSidebar>
-        <nav aria-label="Ways to get involved" className="mb-20">
-          <ul className="m-0 grid list-none gap-3 p-0 [grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))]">
-            {jump.map((w, i) => (
-              <li key={w.id}>
-                <ScrollLink to={w.id} className="card-hover flex h-full items-start gap-4 rounded-[24px] bg-lilac p-5 text-body no-underline">
-                  <span className={`flex h-11 w-11 flex-none items-center justify-center rounded-full bg-white ${i % 2 ? "text-pink" : "text-purple"}`}>{shortcuts[w.id].icon}</span>
-                  <span className="flex flex-col gap-0.5">
-                    <span className="text-[17px] font-extrabold leading-snug text-ink">{w.title}</span>
-                    <span className="text-[15px] leading-snug">{shortcuts[w.id].line}</span>
-                  </span>
-                </ScrollLink>
-              </li>
-            ))}
-          </ul>
-        </nav>
         <div className="flex flex-col gap-20">
           {ways.map((w, i) => (
             <WaySection key={w.id} way={w} index={i} />

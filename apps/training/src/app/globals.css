@@ -2,38 +2,50 @@
 
 @theme {
   --font-sans: var(--font-nunito), system-ui, -apple-system, sans-serif;
+  --leading-relaxed: 1.55;
 
-  /* It's Not Gossip brand */
-  --color-brand: #7e639c;
-  --color-brand-dark: #5f4a7d;
-  --color-brand-deep: #453357;
-  --color-brand-soft: #c9bcd9;
-  --color-ink: #4b4453;
-  --color-ink-soft: #6f6580;
-  --color-lav: #f2eef7;
-  --color-lav-deep: #e5ddf0;
-  --color-grey-band: #eeecf3;
-  --color-pink: #d479b2;
-  --color-pink-dark: #b95d98;
-  --color-pink-soft: #f9edf5;
-  --color-pink-light: #f0c3e0;
+  /* Colours, named as on the main website (apps/web), so the two sites match. */
+  --color-ink: #453357;        /* headings, dark panels */
+  --color-ink-deep: #2e2140;
+  --color-body: #4b4453;       /* body text */
+  --color-muted: #6f6580;
+  --color-purple: #7e639c;     /* brand purple */
+  --color-purple-dark: #5f4a7d;
+  --color-pink: #a94d88;       /* main call-to-action pink */
+  --color-pink-dark: #953f76;  /* pink buttons on hover */
+  --color-pink-bright: #d479b2;
+  --color-pink-pale: #f0c3e0;
+  --color-lilac: #f2eef7;      /* soft purple backgrounds */
+  --color-blush: #f9edf5;      /* soft pink backgrounds */
+  --color-line: #efeaf5;
+  --color-lilac-200: #e5ddf0;
+  --color-lilac-300: #c9bcd9;
   --color-ok: #2e7d5b;
   --color-ok-bg: #e3f2eb;
   --color-warn: #b3474d;
   --color-warn-bg: #fbe9ea;
 }
 
-/* Matches the 1170px Bootstrap-style container used on itsnotgossip.org */
+/* The same page width as the main website. */
 @utility site-container {
   margin-inline: auto;
   width: 100%;
-  max-width: 1170px;
-  padding-inline: 15px;
+  max-width: 1200px;
+  padding-inline: 24px;
 }
 
-/* Soft grey-to-white band used behind heroes, FAQs and the auth pages */
+/* Soft lilac band behind page intros and the sign-in pages, as on the main
+   website's page banners. */
 @utility hero-gradient {
-  background-image: linear-gradient(to bottom, var(--color-grey-band), #ffffff, var(--color-grey-band));
+  background-color: var(--color-lilac);
+  background-image:
+    radial-gradient(640px 520px at 100% 0%, #e2d5f0 0%, transparent 70%),
+    radial-gradient(560px 460px at 0% 100%, #f6dcec 0%, transparent 70%);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-pink-bright);
+  outline-offset: 3px;
 }
 
 html {
@@ -42,7 +54,7 @@ html {
 
 body {
   background: #ffffff;
-  color: var(--color-ink);
+  color: var(--color-body);
   font-family: var(--font-sans);
   font-weight: 500;
 }

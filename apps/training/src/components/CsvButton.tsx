@@ -32,7 +32,7 @@ export function CsvButton({
   return (
     <button
       onClick={download}
-      className="rounded-full bg-brand px-6 py-2.5 text-sm font-extrabold text-white transition hover:bg-brand-dark cursor-pointer"
+      className="rounded-full bg-purple px-6 py-2.5 text-sm font-extrabold text-white transition hover:bg-purple-dark cursor-pointer"
     >
       Download CSV
     </button>

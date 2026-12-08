@@ -1,7 +1,7 @@
 ---
 title: "I'm Worried About Someone"
 eyebrow: "Find Support"
-image: "/images/content/2-1000x804.png"
+image: "/images/content/banner-worried-about-someone.jpg"
 services:
   - id: national-domestic-abuse-helpline
     description: "Run by Refuge. Not just for victims: they also support friends and family who are worried about someone. Confidential and free."

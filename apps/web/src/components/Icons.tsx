@@ -65,3 +65,22 @@ export const Gift = ({ size = 22, className }: P) => (
 export const ArrowDown = ({ size = 18, className, strokeWidth = 2.5 }: P) => (
   <svg {...base(size)} strokeWidth={strokeWidth} className={className}><path d="M12 5v14M6 13l6 6 6-6" /></svg>
 );
+// Salon icons used in the empty bubbles on the Wall of Solidarity.
+export const Comb = ({ size = 24, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><rect x="3" y="7" width="18" height="4" rx="1" /><path d="M5.5 11v6M9 11v6M12.5 11v6M16 11v6M19.5 11v4" /></svg>
+);
+export const NailPolish = ({ size = 24, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><path d="M10 3h4v5h-4z" /><rect x="7" y="8" width="10" height="13" rx="2.5" /><path d="M10 13h4" /></svg>
+);
+export const Lipstick = ({ size = 24, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><path d="M8 21h8v-8H8zM8 13h8M10 13V7.5L14 4v9" /></svg>
+);
+export const HandMirror = ({ size = 24, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><circle cx="12" cy="9" r="6" /><path d="M12 15v7M9.5 6.5a3 3 0 0 1 2.5-1" /></svg>
+);
+export const Sparkle = ({ size = 24, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 17v4M17 19h4" /></svg>
+);
+export const Devices = ({ size = 22, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><rect x="2" y="4" width="14" height="10" rx="1.5" /><path d="M6 18h6M9 14v4" /><rect x="17" y="8" width="5" height="11" rx="1.2" /></svg>
+);

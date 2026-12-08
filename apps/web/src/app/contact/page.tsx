@@ -15,7 +15,7 @@ export default function Contact() {
   ];
   return (
     <>
-      <PageBanner eyebrow="Get in touch" title="Contact us today" image="/images/content/1-1000x734.png" introHtml="<p><strong>Whether you’d like training for your salon, want to get involved, or have a question about our work, we’d love to hear from you.</strong></p><p>Call or email us using the details below, or find us on Facebook and Instagram. We’ll get back to you as soon as we can.</p>" />
+      <PageBanner eyebrow="Get in touch" title="Contact us today" image="/images/content/banner-contact.jpg" introHtml="<p><strong>Whether you’d like training for your salon, want to get involved, or have a question about our work, we’d love to hear from you.</strong></p><p>Call or email us using the details below, or find us on Facebook and Instagram. We’ll get back to you as soon as we can.</p>" />
       <section className="px-6 py-24">
         <Container className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="grid content-start gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))]">
