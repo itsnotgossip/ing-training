@@ -101,6 +101,31 @@ Two people edit this project with Claude Code:
 
 If you are not sure which of them you are working with, ask.
 
+## At the start of every session
+
+A start-up script (`.claude/hooks/session-start.sh`) has already run
+`git pull` and reported the result, plus which preview servers are running,
+at the top of the conversation. It also makes `npm` findable on Sarah's Mac,
+where Node.js is installed in `~/.local/node`.
+
+In your first reply, before anything else:
+
+1. Say in one short line whether the latest changes came in ("You're up to
+   date" or "I've brought in the latest changes"). If the pull failed, explain
+   it plainly and stop; don't try to fix it by force.
+2. Ask which preview she would like, using the question tool (clickable
+   options), with these choices: "Main website", "Training hub", "Both",
+   "Neither for now". Skip any that are already running and say they're
+   already open.
+3. Start what she picks in the background (`npm run dev:web` for the main
+   website, `npm run dev` for the training hub), wait until it says it's
+   ready, then give her the link: http://localhost:3002 for the main website,
+   http://localhost:3000 for the training hub.
+
+Do this even if her first message asks for something else; just keep it to
+those lines, then carry on with her request. If you're working with Graham,
+skip step 2 unless he asks.
+
 ## Before starting any change
 
 Run `git pull` first. Both people push to `main`, so a stale copy leads to
