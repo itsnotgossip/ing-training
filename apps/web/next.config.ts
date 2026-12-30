@@ -13,6 +13,10 @@ const nextConfig: NextConfig = {
   // WordPress addresses all end in a slash (/about/), so keep them that way.
   trailingSlash: true,
 
+  // Let phones and tablets on the same home or office wifi use the preview
+  // (npm run dev:web), to check pages on a real phone. Preview only.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "*.local"],
+
   images: {
     qualities: [75],
   },

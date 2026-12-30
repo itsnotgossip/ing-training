@@ -165,3 +165,30 @@ export const getPostsBy = (author: string) => getPosts().filter((p) => p.author 
 
 export const formatDate = (d: string, style: "long" | "month" = "long") =>
   new Date(d).toLocaleDateString("en-GB", style === "month" ? { month: "long", year: "numeric" } : { day: "numeric", month: "long", year: "numeric" });
+
+export type HelpButton = { label: string; area?: string; url?: string; phone?: string };
+export type HelpPage = {
+  title: string;
+  tabTitle: string;
+  localAreas: string[];
+  introHtml: string;
+  emergencyHtml: string;
+  safety: string;
+  buttons: HelpButton[];
+  someoneElseHtml: string;
+};
+
+// The page reached by scanning a salon sticker, from content/pages/help.md.
+export function getHelpPage(): HelpPage {
+  const { data, content } = matter(fs.readFileSync(path.join(root, "pages", "help.md"), "utf8"));
+  return {
+    title: data.title,
+    tabTitle: data.tab_title ?? "It's Not Gossip",
+    localAreas: data.local_areas ?? [],
+    introHtml: toHtml(content.trim()),
+    emergencyHtml: toInlineHtml(data.emergency ?? ""),
+    safety: data.safety ?? "",
+    buttons: data.buttons ?? [],
+    someoneElseHtml: toInlineHtml(data.someone_else ?? ""),
+  };
+}

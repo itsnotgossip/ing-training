@@ -11,8 +11,7 @@
 
 areas:
   - id: national
-    name: "National"
-    note: "Throughout the UK"
+    name: "National and specialist support"
   - id: wirral
     name: "Wirral"
   - id: liverpool
@@ -30,13 +29,53 @@ services:
     phones:
       - number: "0808 2000 247"
     hours: "Free, 24 hours a day, 7 days a week"
-    tags: ["24/7", "Free", "Live chat"]
-    description: "Run by Refuge. Confidential support for anyone experiencing domestic abuse. Live chat is also available Monday to Friday 10am–10pm and weekends 10am–6pm."
+    tags: ["England", "24/7", "Free", "Live chat"]
+    description: "Run by Refuge. Confidential support for anyone in England experiencing domestic abuse. Live chat is also available Monday to Friday 10am–10pm and weekends 10am–6pm."
+
+  - id: live-fear-free
+    name: "Live Fear Free"
+    area: national
+    url: "https://www.gov.wales/live-fear-free"
+    website: "gov.wales/live-fear-free"
+    phones:
+      - number: "0808 80 10 800"
+      - number: "07860 077333"
+        label: "Text"
+        text: true
+    hours: "Free, 24 hours a day, 7 days a week"
+    tags: ["Wales", "24/7", "Free", "Live chat"]
+    description: "The helpline for anyone in Wales experiencing domestic abuse or sexual violence. You can call, text, email or chat online, in Welsh or English."
+
+  - id: scotland-domestic-abuse-helpline
+    name: "Scotland’s Domestic Abuse and Forced Marriage Helpline"
+    area: national
+    url: "https://sdafmh.org.uk/"
+    website: "sdafmh.org.uk"
+    phones:
+      - number: "0800 027 1234"
+      - number: "07401 288595"
+        label: "Text or WhatsApp"
+        text: true
+    hours: "24 hours a day, 7 days a week"
+    tags: ["Scotland", "24/7", "Live chat"]
+    description: "Confidential support for anyone in Scotland affected by domestic abuse or forced marriage. You can call, text, email or chat online."
+
+  - id: northern-ireland-dsa-helpline
+    name: "Domestic and Sexual Abuse Helpline"
+    area: national
+    url: "https://www.dsahelpline.org/"
+    website: "dsahelpline.org"
+    phones:
+      - number: "0808 802 1414"
+    email: "help@dsahelpline.org"
+    hours: "Free, 24 hours a day, 7 days a week"
+    tags: ["Northern Ireland", "24/7", "Free"]
+    description: "Free, confidential support for anyone in Northern Ireland aged 18 or over affected by domestic or sexual abuse."
 
   - id: womens-aid
     name: "Women’s Aid"
     area: national
-    url: "https://www.womensaid.org.uk/"
+    url: "https://www.womensaid.org.uk/domestic-abuse-directory/"
     website: "womensaid.org.uk"
     tags: ["Live chat", "Online support"]
     description: "Online support, live chat, a local service finder and information about all forms of abuse. A brilliant first port of call if you’re not sure where to start."

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { SupportArea, SupportService } from "@/lib/content";
 
 const Phone = ({ size = 18 }: { size?: number }) => (
@@ -81,16 +81,25 @@ export function ServiceCard({ service }: { service: SupportService }) {
   );
 }
 
-// The directory: an area filter (when there is more than one area) above a
-// grid of service cards.
-export function SupportDirectory({ areas, services }: { areas: SupportArea[]; services: SupportService[] }) {
+// Picks an area in the directory on the same page and scrolls to it, for
+// buttons such as "Get support in Wirral".
+export const chooseArea = (id: string) => window.dispatchEvent(new CustomEvent("choose-area", { detail: id }));
+
+// The directory: an area filter (when there is more than one area and
+// showFilter isn't false) above a grid of service cards.
+export function SupportDirectory({ areas, services, showFilter = true }: { areas: SupportArea[]; services: SupportService[]; showFilter?: boolean }) {
   const used = areas.filter((a) => services.some((s) => s.area === a.id));
   const [area, setArea] = useState<string>("all");
+  useEffect(() => {
+    const on = (e: Event) => setArea((e as CustomEvent<string>).detail);
+    window.addEventListener("choose-area", on);
+    return () => window.removeEventListener("choose-area", on);
+  }, []);
   const groups = (area === "all" ? used : used.filter((a) => a.id === area)).map((a) => ({ area: a, items: services.filter((s) => s.area === a.id) }));
 
   return (
     <div>
-      {used.length > 1 && (
+      {showFilter && used.length > 1 && (
         <div role="group" aria-label="Show services in" className="mb-10 flex flex-wrap gap-2">
           {[{ id: "all", name: "All areas" }, ...used].map((a) => (
             <button

@@ -80,7 +80,7 @@ export function PathwayTabs({ initial = 0, onSupportPage = false }: { initial?: 
             <>
               <div>
                 <h3 className="m-0 mb-4 text-[32px] font-black leading-tight text-ink">You&apos;re not alone, and it&apos;s not your fault</h3>
-                <p className="m-0 mb-7 text-lg leading-[1.55]">Specialist services can talk things through with you in confidence, whenever you&apos;re ready. If you&apos;re in danger right now, call 999. If you can&apos;t speak, press 55.</p>
+                <p className="m-0 mb-7 text-lg leading-[1.55]">Specialist services can talk things through with you in confidence, whenever you&apos;re ready. In immediate danger? Call 999. If you&apos;re calling from a mobile and can&apos;t speak, press 55 when prompted to be put through to the police.</p>
                 <div className="flex flex-wrap gap-3">
                   <Button href="/get-support/im-worried-about-myself/" variant="purple">Find support near you</Button>
                   {!onSupportPage && <Button href="/get-support/" variant="lilac">All support options</Button>}

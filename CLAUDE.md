@@ -65,6 +65,12 @@ Words live in Markdown files, so most edits never touch code:
   link and quote). Only add a quote the salon actually sent. The Wall page's
   own words, including the "how to join" steps shown in the "Add your salon"
   pop-up, are in `content/pages/wall-of-solidarity.md`.
+- `apps/web/content/pages/help.md`: the page salon sticker QR codes go to,
+  `/help/` (the short address printed on stickers) and `/help/<area>/` (such
+  as `/help/wirral/`, which lists that area's services first). It isn't in
+  the menu and is hidden from search engines; its browser tab says only
+  "It's Not Gossip". To add an area sticker, add the area's id from
+  `support-services.md` to `local_areas`.
 - `apps/web/src/lib/site.ts`: phone, email, donate link, menu (and its
   drop-downs), the statistics, the FAQs and the About page goals.
 - `apps/web/public/images/`: pictures. Put new ones in `images/content/`.
