@@ -9,6 +9,7 @@ import {
 import { HeroBand, SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { MODULES } from "@/lib/modules";
+import { SafeSalonInvite } from "@/components/SafeSalonInvite";
 
 export default async function DashboardPage() {
   const supabase = await createClient();
@@ -17,7 +18,11 @@ export default async function DashboardPage() {
   } = await supabase.auth.getUser();
   if (!user) redirect("/login");
 
-  const [{ data: profile }, { data: progressRows }] = await Promise.all([
+  const [
+    { data: profile },
+    { data: progressRows },
+    { count: safeSalonCount },
+  ] = await Promise.all([
     supabase
       .from("profiles")
       .select("full_name, salon_name, is_admin")
@@ -26,6 +31,11 @@ export default async function DashboardPage() {
     supabase
       .from("module_progress")
       .select("module_slug, current_step, completed_at")
+      .eq("user_id", user.id),
+    // Whether they have already sent the Safe Salon form.
+    supabase
+      .from("safe_salon_requests")
+      .select("id", { count: "exact", head: true })
       .eq("user_id", user.id),
   ]);
 
@@ -93,6 +103,11 @@ export default async function DashboardPage() {
               <ModuleCard key={card.title} {...card} />
             ))}
           </div>
+          {/* Once they've finished the training, and until they've sent the
+              form, invite them to join the Safe Salon Initiative. */}
+          {completedCount > 0 && !safeSalonCount && (
+            <SafeSalonInvite className="mt-10" />
+          )}
         </section>
       </main>
 
