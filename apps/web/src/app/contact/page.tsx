@@ -1,11 +1,13 @@
 import { Facebook, Instagram, Mail, Phone } from "@/components/Icons";
 import { Container, NeedHelpCard, PageBanner } from "@/components/Sections";
 import { site } from "@/lib/site";
+import { openGraph } from "@/lib/meta";
 
 export const metadata = {
   title: "Contact",
   description: "Get in touch with It's Not Gossip by phone or email.",
   alternates: { canonical: "/contact/" },
+  openGraph: openGraph({ url: "/contact/" }),
 };
 
 export default function Contact() {

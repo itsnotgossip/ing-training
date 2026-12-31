@@ -9,6 +9,9 @@ import { WallSection } from "@/components/Wall";
 import { VideoButton } from "@/components/VideoButton";
 import { getPosts, getWall } from "@/lib/content";
 import { site, stats } from "@/lib/site";
+import { seo } from "@/lib/meta";
+
+export const metadata = seo("/", undefined, site.description);
 
 export default function Home() {
   const posts = getPosts().slice(0, 3);

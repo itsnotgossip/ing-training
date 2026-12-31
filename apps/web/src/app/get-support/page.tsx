@@ -1,11 +1,13 @@
 import { Button, Eyebrow } from "@/components/Button";
 import { PathwayTabs } from "@/components/PathwayTabs";
 import { Container, PageBanner } from "@/components/Sections";
+import { openGraph } from "@/lib/meta";
 
 export const metadata = {
   title: "Get Support",
   description: "Whether you're looking for support, worried about someone, or work in a salon, we can help you find what you need.",
   alternates: { canonical: "/get-support/" },
+  openGraph: openGraph({ url: "/get-support/" }),
 };
 
 export default function GetSupport() {

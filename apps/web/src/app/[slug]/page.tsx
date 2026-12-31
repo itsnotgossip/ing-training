@@ -2,6 +2,8 @@ import { notFound } from "next/navigation";
 import { AuthorBox, PostBanner } from "@/components/Post";
 import { ContentWithSidebar, NewsSection } from "@/components/Sections";
 import { formatDate, getPost, getPosts, getTeamMember } from "@/lib/content";
+import { jsonLdScript, openGraph } from "@/lib/meta";
+import { site } from "@/lib/site";
 
 // News posts live at the root of the site (e.g. /why-were-called-its-not-gossip/),
 // matching their old WordPress addresses.
@@ -21,7 +23,15 @@ export async function generateMetadata({ params }: Props) {
     description: post.description.slice(0, 160),
     alternates: { canonical: `/${post.slug}/` },
     authors: author ? [{ name: author.name }] : undefined,
-    openGraph: { type: "article", title: post.title, publishedTime: post.date, images: post.image ? [post.image] : undefined },
+    openGraph: openGraph({
+      type: "article",
+      title: post.title,
+      description: post.description.slice(0, 160),
+      url: `/${post.slug}/`,
+      publishedTime: post.date,
+      authors: author ? [author.name] : undefined,
+      ...(post.image ? { images: [post.image] } : {}),
+    }),
   };
 }
 
@@ -33,8 +43,25 @@ export default async function PostPage({ params }: Props) {
   const author = getTeamMember(post.author);
   const others = getPosts().filter((p) => p.slug !== post.slug).slice(0, 3);
 
+  // Structured data, so search results can show this as a news article.
+  const articleJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.date,
+    mainEntityOfPage: `${site.url}/${post.slug}/`,
+    ...(post.image ? { image: `${site.url}${post.image}` } : {}),
+    author: author
+      ? { "@type": "Person", name: author.name, url: `${site.url}/team/${author.slug}/` }
+      : { "@id": `${site.url}/#organisation` },
+    publisher: { "@id": `${site.url}/#organisation` },
+  };
+
   return (
     <article>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(articleJsonLd)} />
       <PostBanner
         eyebrow={post.categories.join(" · ")}
         title={post.title}

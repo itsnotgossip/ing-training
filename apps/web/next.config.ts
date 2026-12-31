@@ -33,6 +33,11 @@ const nextConfig: NextConfig = {
       { source: "/team", destination: "/about/", permanent: true },
       { source: "/team/becky-halford", destination: "/team/rebecca-halford/", permanent: true },
       { source: "/feed/", destination: "/blog/", permanent: false },
+      // WordPress (and Yoast) sitemap addresses that search engines may
+      // still have saved.
+      { source: "/wp-sitemap.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/sitemap_index.xml", destination: "/sitemap.xml", permanent: true },
+      { source: "/:type(post|page|category)-sitemap.xml", destination: "/sitemap.xml", permanent: true },
       { source: "/wp-admin/:path*", destination: "/", permanent: false },
       { source: "/wp-login.php", destination: "/", permanent: false },
     ];

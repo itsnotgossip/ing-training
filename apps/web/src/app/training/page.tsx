@@ -7,6 +7,7 @@ import { ModulePreview } from "@/components/ModulePreview";
 import { Blob, Container, FaqSection } from "@/components/Sections";
 import { VideoButton } from "@/components/VideoButton";
 import { site } from "@/lib/site";
+import { openGraph } from "@/lib/meta";
 
 // The Training Hub's front page. The training itself, with sign-up and log-in,
 // is the separate website at training.itsnotgossip.org.
@@ -16,7 +17,7 @@ export const metadata = {
   description:
     "Free online training for hair and beauty professionals: learn to recognise the signs of domestic abuse and respond with compassion. Around 20 minutes, with a certificate.",
   alternates: { canonical: "/training/" },
-  openGraph: { url: "/training/" },
+  openGraph: openGraph({ url: "/training/", title: "Free domestic abuse awareness training for salons" }),
 };
 
 const FACTS = [

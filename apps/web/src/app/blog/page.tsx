@@ -1,11 +1,13 @@
 import { PostCard } from "@/components/Post";
 import { Container, PageBanner } from "@/components/Sections";
 import { getPosts } from "@/lib/content";
+import { openGraph } from "@/lib/meta";
 
 export const metadata = {
   title: "News & events",
   description: "News, events and articles from It's Not Gossip.",
   alternates: { canonical: "/blog/" },
+  openGraph: openGraph({ url: "/blog/" }),
 };
 
 export default function Blog() {

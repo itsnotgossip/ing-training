@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { PostCard } from "@/components/Post";
 import { Container, SplitBanner, TrainingBar } from "@/components/Sections";
 import { getPostsBy, getTeam, getTeamMember } from "@/lib/content";
+import { seo } from "@/lib/meta";
 
 // One page per team member, at the same address as on WordPress
 // (/team/sarah-morran/). Shows their bio and the news posts they wrote.
@@ -27,7 +28,10 @@ function snippet(html: string) {
 export async function generateMetadata({ params }: Props) {
   const m = getTeamMember((await params).slug);
   if (!m) return {};
-  return { title: `${m.name}${m.role ? `, ${m.role}` : ""}`, description: snippet(m.summaryHtml).slice(0, 160), alternates: { canonical: `/team/${m.slug}/` } };
+  return seo(`/team/${m.slug}/`, `${m.name}${m.role ? `, ${m.role}` : ""}`, snippet(m.summaryHtml).slice(0, 160), {
+    type: "profile",
+    ...(m.image || m.avatar ? { images: [(m.image || m.avatar) as string] } : {}),
+  });
 }
 
 export default async function TeamMemberPage({ params }: Props) {
