@@ -47,6 +47,16 @@ Please remember that we are not a support service. If you need help, call the Na
 
 If you add your salon to the Wall of Solidarity, we will show your salon’s name, logo, town and, if you give it to us, a link to your website or social media page and a quote. This information is public on our website. You can ask us to change or remove it at any time.
 
+## Joining the Safe Salon Initiative
+
+After finishing our training, you can choose to fill in our Safe Salon form. Each option is separate, and you only share what you choose to:
+
+* **A sticker pack:** we use your name and address only to post it to you.
+* **The Wall of Solidarity:** we use your salon’s details to add it to the Wall, as described above.
+* **Social media round-ups:** if you give permission, we may mention your business by name in an occasional post on our social media. You can ask us to stop at any time.
+
+The form is run by Google Forms, and your answers are emailed to our team. We keep them only for as long as we need them to do what you asked.
+
 ## Our training
 
 Our free training runs on a separate website, [training.itsnotgossip.org](https://training.itsnotgossip.org). If you create an account there, we keep:

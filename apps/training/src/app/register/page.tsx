@@ -141,6 +141,20 @@ export default function RegisterPage() {
             {error}
           </p>
         )}
+        <p className="text-xs leading-relaxed text-muted">
+          We use your name, salon and email address to run your account and
+          create your certificate. We won&apos;t send you marketing emails
+          unless you ask us to. Read our{" "}
+          <a
+            href="https://www.itsnotgossip.org/privacy-policy/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-bold text-purple underline hover:text-purple-dark"
+          >
+            privacy policy
+          </a>
+          .
+        </p>
         <button type="submit" disabled={loading} className={primaryBtnClass}>
           {loading ? "Creating account…" : "Create account"}
         </button>

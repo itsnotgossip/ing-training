@@ -8,6 +8,7 @@ import { LogoLockup } from "@/components/LogoLockup";
 import { QuickExit } from "@/components/QuickExit";
 import { SiteFooter } from "@/components/SiteFooter";
 import { DownloadCertificateButton } from "@/components/DownloadCertificateButton";
+import { SafeSalonInvite } from "@/components/SafeSalonInvite";
 
 export default async function CertificatePage({
   params,
@@ -103,6 +104,7 @@ export default async function CertificatePage({
               href={`/modules/${slug}/certificate/download`}
             />
           </div>
+          <SafeSalonInvite className="mt-10 print:hidden" />
         </div>
 
         <SiteFooter />

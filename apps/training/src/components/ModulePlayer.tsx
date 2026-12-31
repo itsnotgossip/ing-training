@@ -19,6 +19,7 @@ import { ModuleMinutes } from "@/components/ModuleMinutes";
 import { Rich } from "@/components/Rich";
 import { CertificateIcon, CheckIcon, CrossIcon } from "@/components/icons";
 import { cardClass, lilacPillBtnClass, pillBtnClass, purplePillBtnClass } from "@/lib/ui";
+import { SafeSalonInvite } from "./SafeSalonInvite";
 
 type Props = {
   module: TrainingModule;
@@ -448,6 +449,7 @@ function StepView({
                       <CertificateIcon />
                       Get my certificate
                     </Link>
+                    <SafeSalonInvite className="mt-8" />
                   </>
                 )}
               </>
