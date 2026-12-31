@@ -2,6 +2,7 @@ import type { Block } from "@/lib/modules/types";
 import { Rich, renderInline } from "@/components/Rich";
 import { ChevronDownIcon } from "@/components/icons";
 import { ExpandableTile } from "@/components/ExpandableTile";
+import { AreaServices } from "@/components/AreaServices";
 import { cardClass } from "@/lib/ui";
 
 // Purple counterpart to cardClass for the emphasised variants.
@@ -141,6 +142,9 @@ export function BlockRenderer({ block }: { block: Block }) {
           ))}
         </div>
       );
+
+    case "areas":
+      return <AreaServices areas={block.areas} />;
 
     case "details":
       return (

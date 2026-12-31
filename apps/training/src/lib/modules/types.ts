@@ -17,7 +17,15 @@ export type Block =
       kind: "hearRespond";
       pairs: { hear: string; respond: string; why: string }[];
     }
-  | { kind: "details"; summary: string; paragraphs: string[] };
+  | { kind: "details"; summary: string; paragraphs: string[] }
+  // Local services, with a button for each area. The first area shows first.
+  | {
+      kind: "areas";
+      areas: {
+        name: string;
+        services: { name: string; contact: string; body: string }[];
+      }[];
+    };
 
 export type QuizQuestion = {
   q: string;

@@ -1,5 +1,8 @@
 import type { TrainingModule } from "./types";
 
+// The steps must stay in this order, and none can be added or removed
+// without warning: each learner's saved progress is stored by step position.
+// Changing the words inside a step is safe.
 export const turningConversations: TrainingModule = {
   slug: "turning-conversations-into-lifelines",
   title: "Recognising domestic abuse and responding with compassion",
@@ -32,23 +35,23 @@ export const turningConversations: TrainingModule = {
       blocks: [
         {
           kind: "card",
-          body: "This training takes around **20 minutes**. Your progress is saved to your account, so you can leave and pick up where you left off at any time, on any device.",
+          body: "This training takes around **20 minutes**. Your progress is saved to your account, so you can stop and pick up where you left off, on any device.",
         },
         {
           kind: "card",
-          body: "A gentle warning before we begin. This training speaks openly about domestic abuse, including emotional, financial, physical and sexual abuse. For some of us this is not a distant subject. It may be your own story, or that of someone you love.\n\nThat is okay, and you are welcome here. You can **pause at any time** and your place is saved. If it ever becomes too much, you can stop, or use the **Exit site** button in the bottom corner to leave this page instantly.",
+          body: "A gentle warning before we begin. This training talks openly about domestic abuse, including emotional, financial, physical and sexual abuse, forced marriage, and people being drugged by a partner. For some of us this is personal. It may be your own story, or the story of someone you love.\n\nYou are welcome here. You can **pause at any time** and your place is saved. If it becomes too much, stop, or use the **Quick exit** button in the bottom corner to leave straight away.",
         },
         {
           kind: "note",
-          body: "**About the “Exit site” button:** it sits in the bottom right of every page. Clicking it will immediately take you away from this training to a neutral website. It's there for anyone who needs to close this page quickly and discreetly.",
+          body: "**About the Quick exit button:** it sits in the bottom right of every page. Clicking it takes you straight to an ordinary website, for anyone who needs to close this page quickly.",
         },
         {
           kind: "note",
-          body: "**If any of this brings things up for you, you don't have to sit with it alone.** The National Domestic Abuse Helpline is free, confidential and open 24/7 on **0808 2000 247**, run by Refuge. You'll find more numbers in the help pages near the end.",
+          body: "**If this brings things up for you, you don't have to deal with it alone.** The National Domestic Abuse Helpline is free, confidential and open 24/7 on **0808 2000 247**. There are more numbers near the end.",
         },
         {
           kind: "note",
-          body: "**Who this is for:** this training speaks to women, because that is who domestic abuse reaches most often. It happens to men too, and inside LGBTQ+ relationships, and they deserve exactly the same care. There are numbers for anyone in the help pages near the end.",
+          body: "**Who this is for:** this training talks about women, because domestic abuse happens to women most often. It happens to men too, and in LGBTQ+ relationships, and they deserve the same care. There are numbers for everyone near the end.",
         },
       ],
     },
@@ -59,7 +62,7 @@ export const turningConversations: TrainingModule = {
       kicker: "Before we start",
       title: "A Quick Question for You",
       intro:
-        "Before we get started, please rate yourself on the questions below. There are no right or wrong answers. You'll answer the same questions at the end, which helps us measure the impact of this training.",
+        "Before we start, please rate yourself on the questions below. There are no right or wrong answers. You'll answer the same questions at the end, which helps us measure the impact of this training.",
     },
     {
       type: "content",
@@ -69,30 +72,30 @@ export const turningConversations: TrainingModule = {
       blocks: [
         {
           kind: "lead",
-          body: "Before we go any further, sit with the size of this for a moment.",
+          body: "Before we go any further, take a moment to think about how common this is.",
         },
         {
           kind: "stats",
           items: [
             {
               n: "1 in 4",
-              d: "women will experience domestic abuse in her lifetime",
+              d: "adults have experienced domestic abuse since the age of 16",
             },
             {
-              n: "1.4m",
-              d: "women experienced domestic abuse in the last year alone",
+              n: "2.8m",
+              d: "women experienced domestic abuse in the last year",
             },
             {
-              n: "2 a week",
-              d: "women are killed by a current or former partner",
+              n: "75",
+              d: "women were killed by a partner, ex-partner or family member in a single year",
             },
           ],
           source:
-            "Sources: ONS and Women's Aid, England and Wales. Figures are updated periodically.",
+            "England and Wales. Sources: ONS, Domestic abuse in England and Wales overview, November 2026 (year ending March 2026); ONS, Homicide in England and Wales (year ending March 2025).",
         },
         {
           kind: "note",
-          body: "Now think of your appointment book this week. The regulars you know by name. **Statistically, this is already in your salon.** You may simply not know yet which one.",
+          body: "Now think of your appointment book this week. The regulars you know by name. **This is almost certainly already in your salon.** You just may not know who.",
         },
       ],
     },
@@ -106,19 +109,19 @@ export const turningConversations: TrainingModule = {
           kind: "tiles",
           items: [
             {
-              body: "People tell you things they don't tell anyone else: their partner, their GP, their family.",
+              body: "People tell you things they don't tell anyone else: not their partner, their GP or their family.",
             },
             {
               body: "You see your clients regularly, in a relaxed, private space. You notice when something changes.",
             },
             {
-              body: "You already listen without judgement. We're simply here to help you know what to do next.",
+              body: "You already listen without judging. We're here to help you know what to do next.",
             },
           ],
         },
         {
           kind: "note",
-          body: "This isn't about replacing professionals. **It's about being a bridge.**",
+          body: "This isn't about replacing professionals. **It's about being a bridge to them.**",
         },
       ],
     },
@@ -131,12 +134,12 @@ export const turningConversations: TrainingModule = {
         {
           kind: "card",
           variant: "purple",
-          body: "Domestic abuse is a **pattern of behaviour** used by someone to control or obtain power over their partner or ex-partner. It is **never the fault** of the person experiencing it, and it is **a crime**.",
+          body: "Domestic abuse is when a **partner, ex-partner or family member** hurts, frightens or controls someone. It is usually a **pattern** that builds over time. It is **never the fault** of the person it is happening to, and much of it is **against the law**.",
         },
         {
           kind: "card",
           align: "center",
-          body: "*A common myth is that it's only abuse if it's physical.*\n*In fact, many people experience domestic abuse without ever being physically harmed.*",
+          body: "*A common myth is that it's only abuse if it's physical.*\n*In fact, many people experience domestic abuse without ever being hit.*",
         },
       ],
     },
@@ -148,7 +151,7 @@ export const turningConversations: TrainingModule = {
       blocks: [
         {
           kind: "lead",
-          body: "Most people living with abuse experience several of these at once, and none is milder than another. You are not here to work out which one it is. Just to know them when you feel them.",
+          body: "Most people experience several of these at once, and none is less serious than another. You don't need to work out which one it is. Tap each to find out more.",
         },
         {
           kind: "tiles",
@@ -156,38 +159,48 @@ export const turningConversations: TrainingModule = {
             {
               title: "Emotional abuse & gaslighting",
               body: "Constant put-downs, or being made to doubt your own mind.",
-              more: "This is the abuse that leaves no bruise, so it is the easiest to miss and the hardest to name. It looks like being criticised until you stop trusting your own judgement, being told you are too sensitive, too much, that you're crazy, that you're remembering it wrong. Over time a woman can end up apologising for things that were never her fault. In the chair it can sound like “I'm probably overreacting” or “he says I'm mad.” When someone doubts her own memory in front of you, that is worth noticing.",
+              more: "Being criticised until you stop trusting yourself. Being told you're too sensitive, crazy, or remembering things wrong. It leaves no bruises, so it's easy to miss. In the chair you might hear “I'm probably overreacting” or “he says I'm mad.”",
             },
             {
               title: "Coercive control",
-              body: "A slow tightening of control over everyday life.",
-              more: "Coercive control is the pattern underneath most abuse, and it rarely looks dramatic from the outside. It is the rules that grow one at a time until a woman's whole world has quietly shrunk to what one other person allows. The mileage checked on the car. Needing to know where she is at all times. Friends who fell away without her ever deciding to let them go. It has been a crime in England and Wales since 2015. You might hear it as “he doesn't like me coming here,” or “I'm not really allowed.”",
+              body: "Slowly taking control of someone's everyday life.",
+              more: "Rules that build up one at a time, until her world has shrunk to what he allows. Checking where she's been. Deciding who she sees. Friends slowly falling away. It has been a crime since 2015. You might hear “he doesn't like me coming here” or “I'm not really allowed.”",
             },
             {
               title: "Physical abuse",
               body: "Any physical harm, or the threat of it.",
-              more: "This is the form people picture first, but it usually arrives after months or years of the others. Injuries get explained away, hidden under clothes, or placed where they won't show. Notice the explanation that doesn't quite fit the injury, the flinch, the long sleeves in summer. You never need to be certain. Being afraid of someone you love is reason enough to gently leave the door open.",
+              more: "Hitting, pushing, or the threat of it. It often starts after other kinds of abuse. Injuries may be hidden or explained away. Watch for explanations that don't fit, flinching, or long sleeves in summer. **Strangulation** (squeezing the neck) is a serious warning sign, and a crime in itself. You never need to be certain.",
             },
             {
               title: "Tech abuse",
               body: "Being watched, tracked or harassed through phones and devices.",
-              more: "Abuse now travels through the phone in her pocket. Messages that must be answered instantly. Location shared “for safety.” Passwords demanded, accounts checked, private photos used as threats. It can make a woman feel there is nowhere the other person cannot reach her. If a phone lights up again and again while she is with you, and you watch her face change, that is tech abuse happening in the room.",
+              more: "Messages that must be answered straight away. Her location tracked “for safety”. Passwords demanded, her phone checked, private photos used as threats. If her phone lights up again and again while she's with you, and you see her face change, that may be tech abuse happening in front of you.",
             },
             {
               title: "Economic abuse",
               body: "Control over money, work and the things you need to live.",
-              more: "Money is one of the quietest cages. It can look like an allowance she has to account for, debts run up in her name, being stopped from working, or having no bank card of her own. Without money of her own, leaving can feel impossible, which is exactly the point of it. You might hear “I'd have to ask him” about something small, or “I'm not allowed my own account.”",
+              more: "An allowance she has to account for. Debts run up in her name. Being stopped from working, or having no bank card of her own. Without money, leaving can feel impossible. You might hear “I'd have to ask him” about something small.",
             },
             {
               title: "Sexual abuse",
-              body: "Any sexual act without consent, including inside a relationship or marriage.",
-              more: "Consent does not stop mattering because two people are together or married. Pressure, coercion and assault happen inside relationships, and they are among the hardest things to say out loud, because of the shame wrapped around them. You will rarely hear this one directly, and you don't need to. The same calm, believing response you would give to anything else is exactly right here too.",
+              body: "Any sexual act without consent, including in a relationship or marriage.",
+              more: "Being together or married does not mean consent. **Nobody can consent on someone else's behalf**: not a husband, a partner or anyone else. And someone who is asleep, unconscious, drugged or very drunk cannot consent. You will rarely hear about this directly, and you don't need to. The same calm, believing response is right.",
+            },
+            {
+              title: "Drugging (chemical control)",
+              body: "Being secretly given drugs or medication by a partner.",
+              more: "Some abusers secretly drug a partner to control or sexually abuse her. Gisèle Pelicot, whose husband drugged her for years, had memory gaps, lost whole days and her hair fell out. She feared she was seriously ill. You might hear about blackouts, waking up feeling drugged, or losing time, alongside a controlling partner. Hair loss has many causes, so you're not diagnosing anything. Just listen, and know where to point her.",
+            },
+            {
+              title: "Forced marriage & honour-based abuse",
+              body: "Being forced to marry, or punished for “bringing shame” on the family.",
+              more: "This can involve parents, brothers, sisters and the wider family, not just a partner. It can mean threats, being watched, being taken abroad and, at its worst, murder. Bridal hair, make-up and henna appointments can be a moment to notice someone who seems frightened, or not in control of her own wedding. Never contact the family. Karma Nirvana can help on **0800 5999 247**.",
             },
           ],
         },
         {
           kind: "note",
-          body: "You don't have to memorise these. You just have to be the kind of person someone feels safe telling. That is the whole job.",
+          body: "You don't have to memorise these. You just have to be someone people feel safe telling. That is the whole job.",
         },
       ],
     },
@@ -201,7 +214,7 @@ export const turningConversations: TrainingModule = {
           q: "True or false: it's only domestic abuse if it's physical.",
           opts: ["True", "False"],
           a: 1,
-          fb: "False, that's a common myth. Many people experience domestic abuse without ever being physically harmed: emotional, coercive, economic, tech and sexual abuse are all forms of domestic abuse.",
+          fb: "False, that's a common myth. Many people experience domestic abuse without ever being hit: emotional, coercive, economic, tech and sexual abuse are all domestic abuse.",
         },
         {
           q: "Which of these is a form of domestic abuse?",
@@ -212,17 +225,17 @@ export const turningConversations: TrainingModule = {
             "All of these",
           ],
           a: 3,
-          fb: "All of these. Economic abuse, tech abuse and gaslighting are all recognised forms of domestic abuse, and coercive control has been a criminal offence since 2015.",
+          fb: "All of these. Economic abuse, tech abuse and gaslighting are all forms of domestic abuse, and coercive control has been a crime since 2015.",
         },
         {
           q: "Domestic abuse is best described as…",
           opts: [
             "A one-off argument that gets out of hand",
-            "A pattern of behaviour used to control or gain power over a partner or ex-partner",
+            "A pattern of behaviour used to control or gain power over a partner, ex-partner or family member",
             "Something that only happens in certain communities",
           ],
           a: 1,
-          fb: "Exactly. It's a pattern of controlling behaviour, and it is never the fault of the person experiencing it.",
+          fb: "Exactly. It's a pattern of controlling behaviour, and it is never the fault of the person it's happening to.",
         },
       ],
     },
@@ -234,7 +247,7 @@ export const turningConversations: TrainingModule = {
       blocks: [
         {
           kind: "lead",
-          body: "We've all soaked up these ideas without meaning to. Not one of them is true, and every one of them keeps women silent. Tap each to turn it over.",
+          body: "We've all picked up these ideas without meaning to. None of them is true, and every one of them keeps women silent. Tap each to find out why.",
         },
         {
           kind: "tiles",
@@ -242,32 +255,32 @@ export const turningConversations: TrainingModule = {
             {
               title: "“Why doesn't she just leave?”",
               body: "The most common question, and the one that misses the most.",
-              more: "Because leaving is the most dangerous time of all: the risk of serious harm rises sharply when an abuser feels he is losing control. Because he may hold the money, the home, the car. Because of the children, or the pets, or having nowhere to go. And because she may still love him and hope he'll change back into the man she met. Leaving is rarely one decision. It is a dozen, made in fear, often over years.",
+              more: "Because leaving is the most dangerous time: the risk of serious harm rises when an abuser feels he's losing control. Because he may control the money, the home or the car. Because of the children, the pets, or having nowhere to go. And because she may still love him and hope he'll change. Leaving is rarely one decision. It's many, often over years.",
             },
             {
               title: "“If there are no bruises, it isn't really abuse.”",
               body: "Some of the deepest harm never shows on the skin.",
-              more: "Coercive control, emotional abuse and financial abuse can be more damaging and harder to escape than physical violence, and survivors often say the mind games hurt the longest. All of them are abuse, and coercive control is a crime. You do not need to see an injury to take someone seriously.",
+              more: "Coercive control, emotional abuse and financial abuse can be harder to escape than physical violence. Survivors often say the mind games hurt the longest. You don't need to see an injury to take someone seriously.",
             },
             {
               title: "“But he's such a lovely bloke.”",
               body: "The charm is often part of how it works.",
-              more: "Abusers are frequently warm, funny and well-liked in public. That public face is exactly why she fears no one will believe her, and why she may doubt herself. “He's so nice though” is one of the reasons abuse stays hidden. What happens behind closed doors is what counts.",
+              more: "Abusers are often warm, funny and well liked in public. That's exactly why she may fear no one will believe her, and why she may doubt herself. What happens behind closed doors is what counts.",
             },
             {
               title: "“It's not really my business.”",
-              body: "Silence is the one thing every abuser relies on.",
-              more: "Abuse survives in secrecy and isolation. A kind word from someone outside the relationship, someone with no agenda, can be the moment a woman first realises that what is happening is not normal and not her fault. You are not interfering. You may be the one safe person who noticed.",
+              body: "Abuse depends on silence.",
+              more: "Abuse survives on secrecy. A kind word from someone outside the relationship can be the moment a woman first realises that what's happening isn't normal, and isn't her fault. You're not interfering. You may be the one safe person who noticed.",
             },
             {
               title: "“It only happens to certain kinds of women.”",
-              body: "There is no type. It reaches everywhere.",
-              more: "Domestic abuse happens across every age, class, job, culture and postcode. It happens to confident women, successful women, women you would never guess. Believing it only happens to 'other' women is part of what stops so many from recognising it in themselves, or in the friend in the next chair.",
+              body: "There is no type. It happens everywhere.",
+              more: "Domestic abuse happens across every age, background, job and postcode. It happens to confident, successful women you'd never guess. Thinking it only happens to “other” women stops many from seeing it in themselves, or in the friend in the next chair.",
             },
             {
               title: "“She must do something to provoke it.”",
               body: "Nothing anyone does makes them deserve abuse.",
-              more: "Abuse is a choice the abuser makes, every time. Notice that he can control himself perfectly well in front of others, at work, in public. It is not a temper he cannot help. It is power used where he thinks no one is watching. It is never, ever her fault.",
+              more: "Abuse is a choice the abuser makes, every time. Notice that he can control himself perfectly well at work and in public. It isn't a temper he can't help. It's never her fault.",
             },
           ],
         },
@@ -286,32 +299,32 @@ export const turningConversations: TrainingModule = {
         {
           kind: "card",
           variant: "purple",
-          body: "Leaving does not switch the danger off. It often turns it up. The weeks and months after a woman leaves are the **highest-risk time for serious harm, or murder**, because an abuser who has lost control may try to take it back any way he can.",
+          body: "Leaving doesn't switch the danger off. The weeks and months after a woman leaves are the **highest-risk time for serious harm, or murder**, because an abuser who has lost control may try to take it back.",
         },
         {
           kind: "lead",
-          body: "And it is still domestic abuse once the relationship is over. Splitting up does not end it. It can be the moment it turns most dangerous.",
+          body: "Abuse doesn't end when the relationship does.",
         },
         {
           kind: "tiles",
           items: [
             {
-              title: "It doesn't stop at the door",
+              title: "Abuse can continue in person",
               body: "Stalking, turning up, waiting outside, following her.",
             },
             {
-              title: "It follows her online",
+              title: "Abuse can continue online",
               body: "Floods of messages, threats, tracking, using her accounts.",
             },
             {
-              title: "It uses whatever it can",
-              body: "The children, money, or the courts, to keep a hold on her.",
+              title: "Abuse can continue through others",
+              body: "Using the children, money or the courts to keep a hold on her.",
             },
           ],
         },
         {
           kind: "note",
-          body: "This is called **post-separation abuse**, and it is a crime. So if a client tells you she's left, or that an ex won't leave her alone, that is not the moment to relax. **It's the moment to stay closest.**",
+          body: "This is called **post-separation abuse**. So if a client tells you she's left, or that an ex won't leave her alone, she may still need support. Keeping her safe is not your job: specialist services can help her plan to leave, or stay, as safely as possible. **Your part is to keep being the same warm person, and make sure she knows where to get help.**",
         },
       ],
     },
@@ -323,7 +336,7 @@ export const turningConversations: TrainingModule = {
       blocks: [
         {
           kind: "lead",
-          body: "No single one of these proves anything, and you are not collecting evidence. It's the pattern, and your own gut, that matter. You are noticing, not diagnosing.",
+          body: "No single sign proves anything, and you're not collecting evidence. It's the pattern, and your gut feeling, that matter. You're noticing, not diagnosing.",
         },
         {
           kind: "tiles",
@@ -331,38 +344,38 @@ export const turningConversations: TrainingModule = {
             {
               title: "Injuries that don't add up",
               body: "Marks or bruises, or an explanation that doesn't quite fit.",
-              more: "You know your clients' bodies and faces better than almost anyone. A bruise placed where it wouldn't happen by accident, an injury explained a little too quickly, the same clumsiness again and again. Long sleeves or a scarf in warm weather. You never have to be sure what happened. Noticing is enough.",
+              more: "You see your clients up close. A bruise somewhere it wouldn't happen by accident. An injury explained a little too quickly. The same “clumsiness” again and again. Long sleeves or a scarf in warm weather. You never have to be sure what happened.",
             },
             {
               title: "A change in how she is",
               body: "Withdrawn, anxious or jumpy, especially when her partner is near.",
-              more: "This is the one you feel more than see. The chatty regular who has gone quiet. Someone who watches the door, or brightens the second a partner steps out, then dims when they come back. You have known her long enough to feel the difference, and that felt sense is real information.",
+              more: "The chatty regular who has gone quiet. Someone who watches the door, or relaxes when her partner leaves and tenses when he comes back. You know her well enough to feel the difference, and that feeling counts.",
             },
             {
               title: "A partner who is always there",
               body: "Calling constantly, waiting outside, checking her phone.",
-              more: "Control often looks like devotion from the outside. He drops her off and collects her. He rings to see how long she'll be. He needs to know who she's with. What looks like a doting partner can be someone who cannot let her out of sight, and she may be managing his mood the whole time she's in your chair.",
+              more: "Control can look like devotion. He drops her off and picks her up. He rings to see how long she'll be. He needs to know who she's with. She may be managing his mood the whole time she's in your chair.",
             },
             {
-              title: "Not being 'allowed'",
+              title: "Not being “allowed”",
               body: "Talk of not being allowed to spend money, go out, or see people.",
-              more: "Listen for the word 'allowed', and for plans that always need his say-so. 'I'd have to check.' 'He doesn't like me seeing them.' 'I'm not really allowed my own money.' Grown women asking permission for ordinary things is one of the clearest signals there is.",
+              more: "Listen for the word “allowed”, and plans that always need his say-so. “I'd have to check.” “He doesn't like me seeing them.” A grown woman asking permission for ordinary things is one of the clearest signs there is.",
             },
             {
               title: "Appointments that keep falling through",
               body: "Cancelling often, with excuses that change or don't add up.",
-              more: "Sometimes the abuse is in what you don't see. A client who suddenly can't keep appointments, whose reasons shift, who goes quiet for months. She may not be allowed to come, or may be hiding the money, or covering something she can't explain. A pattern of disappearing is worth holding in mind.",
+              more: "A client who suddenly can't keep appointments, whose reasons keep changing, or who disappears for months. She may not be allowed to come, or may be hiding the cost. A pattern like this is worth keeping in mind.",
             },
             {
               title: "The throwaway comment",
-              body: "'He'd go mad if he knew I was here.' Said lightly, meaning something heavier.",
-              more: "The biggest things are often said as small jokes, testing whether it's safe to say more. 'He'd kill me if he saw this bill.' 'He'd go mad if he knew I was here.' It's easy to laugh along and move on. But a light comment about a partner's temper is often a toe in the water, and how you respond decides whether she wades in.",
+              body: "“He'd go mad if he knew I was here.” Said lightly, meaning something heavier.",
+              more: "Big things are often said as small jokes, to test whether it's safe to say more. It's easy to laugh along and move on. But a light comment about a partner's temper is often a first step, and how you respond decides whether she says more.",
             },
           ],
         },
         {
           kind: "note",
-          body: "You will not always be right, and you are not meant to be. You are just the person who notices, and stays warm.",
+          body: "You won't always be right, and you don't need to be. You're just the person who notices, and stays kind.",
         },
       ],
     },
@@ -379,7 +392,7 @@ export const turningConversations: TrainingModule = {
         },
         {
           kind: "note",
-          body: "**She wasn't missing the will. She was missing the words.**",
+          body: "**Most people won't say “domestic abuse”.** They'll say their partner is difficult, moody or jealous. Those are the words to listen for.",
         },
         {
           kind: "tiles",
@@ -387,17 +400,17 @@ export const turningConversations: TrainingModule = {
             {
               title: "It comes out in pieces",
               body: "Almost no one tells you everything the first time.",
-              more: "Disclosure is rarely one big moment. It's a small comment dropped to see how you take it, then a little more next time if you passed. A woman is testing, often without knowing she's doing it, whether you're safe. Which means the tiny half-said thing you almost missed may be the first step of something she has never told anyone.",
+              more: "Telling someone is rarely one big moment. It's a small comment to see how you react, then a little more next time. So the half-said thing you almost missed may be the start of something she has never told anyone.",
             },
             {
               title: "A joke is often a test",
-              body: "'He's been such an idiot lately.' Said with a laugh, watching your face.",
-              more: "Humour and playing-it-down are how people raise something frightening while keeping a way out. If you laugh it off, she has lost nothing and can retreat. If you soften and say 'that sounds hard, are you okay?', she learns it's safe to say more. The joke is the door. Your response decides if it opens.",
+              body: "“He's been such an idiot lately.” Said with a laugh, watching your face.",
+              more: "Making a joke lets someone raise something frightening while keeping a way out. If you laugh it off, she can back away. If you soften and say “that sounds hard, are you okay?”, she learns it's safe to say more.",
             },
             {
               title: "She may be waiting to be asked",
               body: "Many women want to be asked, but will never bring it up first.",
-              more: "It sounds backwards, but survivors often long for someone to gently ask, while being unable to volunteer it themselves. The shame is too big to go first. So the quiet 'you don't seem yourself, how are you?' is not nosy. For a woman who has been waiting years for anyone to notice, it can be the most important question she's been asked.",
+              more: "The shame can be too big to go first. So a quiet “you don't seem yourself, how are you?” isn't nosy. For someone who has waited years for anyone to notice, it can be the most important question she's asked.",
             },
           ],
         },
@@ -411,7 +424,7 @@ export const turningConversations: TrainingModule = {
       blocks: [
         {
           kind: "lead",
-          body: "Your job is not to diagnose, label or investigate. It's simply to leave the door open.",
+          body: "Your job isn't to diagnose, label or investigate. It's simply to leave the door open.",
         },
         {
           kind: "hearRespond",
@@ -419,25 +432,25 @@ export const turningConversations: TrainingModule = {
             {
               hear: "He's been such an idiot lately.",
               respond: "That doesn't sound great. Are you okay?",
-              why: "Simple. Non-intrusive. Opens the door.",
+              why: "Simple. Not intrusive. Opens the door.",
             },
             {
               hear: "Things have been really hard at home.",
               respond:
                 "It sounds like things have been tough. Do you want to talk about it?",
-              why: "Warm and inviting without pressure.",
+              why: "Warm and inviting, without pressure.",
             },
             {
               hear: "He doesn't really like me coming here.",
               respond:
                 "I'm always here if you ever need to chat about anything.",
-              why: "Plants a seed. No pressure to respond now.",
+              why: "Plants a seed. No pressure to answer now.",
             },
           ],
         },
         {
           kind: "note",
-          body: "If it's nothing, she'll say so. If it's something, **you've just changed everything.**",
+          body: "If it's nothing, she'll say so. If it's something, **you may have just changed everything.**",
         },
       ],
     },
@@ -470,6 +483,10 @@ export const turningConversations: TrainingModule = {
             "Because sometimes the bravest thing a victim does isn't leaving. It's telling. And that's not gossip. That's the start of someone getting their power back.",
           ],
         },
+        {
+          kind: "note",
+          body: "Tilly's listening meant everything to Mel. But **you don't have to become anyone's therapist.** Listening, believing and pointing to specialist help is the caring thing to do, for her and for you.",
+        },
       ],
     },
     {
@@ -479,31 +496,31 @@ export const turningConversations: TrainingModule = {
       title: "Quick Check",
       questions: [
         {
-          q: "A client laughs and says 'he's been such an idiot lately.' What might this be?",
+          q: "A client laughs and says “he's been such an idiot lately.” What might this be?",
           opts: [
             "Just a joke, best ignored",
-            "A possible safety test: a way of raising the subject while keeping an escape route",
+            "A possible test: a way of raising the subject while keeping a way out",
             "A sign you should ask detailed questions about her relationship",
           ],
           a: 1,
-          fb: "Humour and minimising language are known disclosure strategies. A warm, low-pressure response ('that doesn't sound great, are you okay?') leaves the door open without forcing anything.",
+          fb: "Jokes and playing things down are common ways of testing the water. A warm, low-pressure response (“that doesn't sound great, are you okay?”) leaves the door open without forcing anything.",
         },
         {
           q: "Research shows survivors often…",
           opts: [
-            "Disclose everything the first time they mention it",
-            "Want to be asked directly, but won't volunteer it unprompted",
+            "Tell everything the first time they mention it",
+            "Want to be asked, but won't bring it up themselves",
             "Prefer never to be asked",
           ],
           a: 1,
-          fb: "They test reactions gradually, and many are waiting to be asked. Your calm reaction to a small comment decides whether it feels safe to say more.",
+          fb: "They test reactions bit by bit, and many are waiting to be asked. How calmly you react to a small comment decides whether it feels safe to say more.",
         },
         {
           q: "Which of these could be a sign something is wrong?",
           opts: [
             "A pattern of cancelled appointments with changing excuses",
             "A partner calling repeatedly or waiting outside",
-            "Talk of not being 'allowed' to spend money or see people",
+            "Talk of not being “allowed” to spend money or see people",
             "All of these",
           ],
           a: 3,
@@ -522,11 +539,11 @@ export const turningConversations: TrainingModule = {
           items: [
             {
               title: "Listen",
-              body: "Stay calm. Give them your full attention. Don't rush, interrupt, or show shock.",
+              body: "Stay calm. Give them your full attention. Don't rush, interrupt or look shocked.",
             },
             {
               title: "Believe",
-              body: "Tell them you believe them. Avoid minimising or questioning their experience.",
+              body: "Tell them you believe them. Don't play down or question what they've told you.",
             },
             {
               title: "Support",
@@ -534,7 +551,7 @@ export const turningConversations: TrainingModule = {
             },
             {
               title: "Signpost",
-              body: "Share safe resources gently. You don't need all the answers, just point the way.",
+              body: "Know your local services, and share them safely. You don't need all the answers.",
             },
           ],
         },
@@ -548,40 +565,40 @@ export const turningConversations: TrainingModule = {
       blocks: [
         {
           kind: "lead",
-          body: "These aren't rules to catch you out. Each one exists because getting it wrong, with the best of intentions, can make a woman less safe. Tap any to see why.",
+          body: "These aren't rules to catch you out. Each one is here because getting it wrong, even with the best intentions, can make a woman less safe. Tap any to see why.",
         },
         {
           kind: "tiles",
           items: [
             {
               title: "Don't investigate",
-              body: "You are not the police. Resist the urge to gather the facts.",
-              more: "When someone we care about is hurting, we want the whole story so we can help. But a string of questions can feel like an interrogation, and it can frighten a woman into shutting down. She doesn't need you to establish what happened. She needs to feel it was safe to say the little she did.",
+              body: "You're not the police. Resist the urge to get the full story.",
+              more: "Lots of questions can feel like an interrogation, and can make her shut down. She doesn't need you to work out what happened. She needs to feel it was safe to say the little she did.",
             },
             {
               title: "Don't confront the abuser",
               body: "Never contact or challenge him, however tempting.",
-              more: "It feels like standing up for her. In reality it can be the most dangerous thing you could do. An abuser who feels exposed or challenged often takes it out on her the moment they're alone. Your anger is understandable. Keep it well away from him, for her sake.",
+              more: "It feels like standing up for her, but it can be the most dangerous thing you could do. An abuser who feels challenged often takes it out on her when they're alone. Keep your anger well away from him, for her sake.",
             },
             {
               title: "Don't push her to leave",
               body: "Leaving is the most dangerous time. Let her lead.",
-              more: "'Why doesn't she just leave' is the question everyone asks, and the answer is that leaving is when women are most often seriously hurt or killed. She knows her own risk better than anyone. Your job is not to get her out. It's to make sure she knows the door is open whenever she's ready.",
+              more: "She knows her own risk better than anyone. Your job isn't to get her out. It's to make sure she knows where help is, whenever she's ready. Specialist services can help her plan to leave safely.",
             },
             {
               title: "Don't promise total secrecy",
               body: "Be warm, but honest about your limits.",
-              more: "It's tempting to promise you'll never tell a soul, because you want her to trust you. But if a child is at risk, you may need to pass that on. Better to say something gentle and true: 'I'm here, and I'll always be honest with you about anything that worries me for someone's safety.'",
+              more: "It's tempting to promise you'll never tell anyone. But if a child is at risk, you may need to pass that on. It's better to say something kind and true: “I'm here, and I'll always be honest with you if I'm worried about someone's safety.”",
             },
             {
               title: "Don't leave a trail",
               body: "Share nothing where he might see or hear it.",
-              more: "Abusers often check phones, bank statements, browser history and messages. A helpline number saved in her phone, a leaflet in her bag, a text from you, any of it can be found and can put her in danger. Only ever pass things on in a way she can keep truly private, and follow her lead on what's safe.",
+              more: "Abusers often check phones, bank statements, browser history and messages. A helpline number in her phone, a leaflet in her bag or a text from you could put her in danger. Only pass things on in a way she can keep private, and follow her lead on what's safe.",
             },
             {
               title: "Don't forget your own safety",
               body: "You matter too. Never put yourself at risk.",
-              more: "You are a link to help, not a rescuer, and you can't be either if you're hurt or overwhelmed. Don't step between anyone, don't take risks, and don't carry it all alone afterwards. Looking after yourself is part of doing this well, not a distraction from it.",
+              more: "You're a link to help, not a rescuer. Don't step between anyone, don't take risks, and don't carry it all alone afterwards. Looking after yourself is part of doing this well.",
             },
           ],
         },
@@ -595,30 +612,30 @@ export const turningConversations: TrainingModule = {
       intro: [
         {
           kind: "card",
-          body: "Emma has been coming to the salon for three years. She's always been chatty and warm. Today she seems quiet. She's wearing long sleeves despite the warm weather. When you ask how she's doing, she says “fine”, but then pauses and says *“actually, things have been really hard at home lately.”* Her partner is waiting outside.",
+          body: "Emma has been coming to the salon for three years. She's always been chatty and warm. Today she seems quiet. She's wearing long sleeves even though it's warm. When you ask how she's doing, she says “fine”, then pauses and says *“actually, things have been really hard at home lately.”* Her partner is waiting outside.",
         },
       ],
       questions: [
         {
           q: "1 · What do you notice in this moment?",
           opts: [
-            "She said 'fine', so probably nothing",
-            "Several possible signs: the change in mood, long sleeves in warm weather, 'hard at home', and the partner waiting outside",
+            "She said “fine”, so probably nothing",
+            "Several possible signs: the change in mood, long sleeves in warm weather, “hard at home”, and the partner waiting outside",
             "Definite proof of abuse",
           ],
           a: 1,
-          fb: "You've noticed a cluster of possible signs. None of them are proof, and they don't need to be. Your job is never to diagnose; it's to leave the door open.",
+          fb: "You've noticed several possible signs. None of them is proof, and they don't need to be. Your job is never to diagnose. It's to leave the door open.",
         },
         {
           q: "2 · What would you do first?",
           opts: [
             "Ask her directly if her partner is hurting her",
-            "Respond gently and leave the door open: 'It sounds like things have been tough. Do you want to talk about it?'",
+            "Respond gently and leave the door open: “It sounds like things have been tough. Do you want to talk about it?”",
             "Tell her she should think about leaving him",
             "Go outside and have a word with her partner",
           ],
           a: 1,
-          fb: "Warm and inviting, without pressure. She's testing whether it's safe to say more, and your calm response is what makes it safe. Confronting the partner or pushing for details could put her in danger.",
+          fb: "Warm and inviting, without pressure. She's testing whether it's safe to say more, and your calm response makes it safe. Confronting the partner or pushing for details could put her in danger.",
         },
         {
           q: "3 · Her partner is waiting outside. What matters most right now?",
@@ -628,7 +645,7 @@ export const turningConversations: TrainingModule = {
             "Writing the helpline number on her appointment card in big letters",
           ],
           a: 1,
-          fb: "Her safety comes first. Keep the appointment looking ordinary, don't share information the abuser might access, and only pass on resources in a way that's safe. She may not be able to take anything home with her today.",
+          fb: "Her safety comes first. Keep the appointment looking ordinary, and only pass on information in a way that's safe. She may not be able to take anything home with her today.",
         },
       ],
     },
@@ -642,11 +659,11 @@ export const turningConversations: TrainingModule = {
           q: "A client opens up to you. What comes first?",
           opts: [
             "Give advice on what she should do",
-            "Listen: stay calm, give full attention, don't show shock",
+            "Listen: stay calm, give full attention, don't look shocked",
             "Ask questions to work out if it's really abuse",
           ],
           a: 1,
-          fb: "Listen, Believe, Support, Signpost, in that order. Staying calm and not showing shock keeps the space safe.",
+          fb: "Listen, Believe, Support, Signpost, in that order. Staying calm and not looking shocked keeps the space safe.",
         },
         {
           q: "Which of these should you NOT do?",
@@ -657,17 +674,17 @@ export const turningConversations: TrainingModule = {
             "Gently share the helpline number when it's safe",
           ],
           a: 2,
-          fb: "Never pressure someone to leave. Leaving is statistically the most dangerous time. Let them lead.",
+          fb: "Never pressure someone to leave. Leaving is the most dangerous time. Let her lead.",
         },
         {
           q: "A client asks you to promise to keep it secret no matter what. You should…",
           opts: [
             "Promise, she trusted you",
-            "Be honest about your limits, e.g. if a child were at risk",
-            "Refuse to discuss it further",
+            "Be honest about your limits, for example if a child were at risk",
+            "Refuse to talk about it any more",
           ],
           a: 1,
-          fb: "Don't promise confidentiality you can't keep. Be warm but honest about your limits, especially where children may be at risk.",
+          fb: "Don't promise secrecy you can't keep. Be warm but honest about your limits, especially where children may be at risk.",
         },
       ],
     },
@@ -679,7 +696,7 @@ export const turningConversations: TrainingModule = {
       blocks: [
         {
           kind: "lead",
-          body: "Holding space for someone else's pain has a cost, and you matter in this too. Looking after yourself isn't selfish here. It's what lets you keep showing up.",
+          body: "Hearing about someone else's pain can take its toll, and you matter too. Looking after yourself isn't selfish. It's what lets you keep showing up.",
         },
         {
           kind: "tiles",
@@ -687,22 +704,22 @@ export const turningConversations: TrainingModule = {
             {
               title: "You don't have to have all the answers",
               body: "Listen and point the way. That is already enough.",
-              more: "The pressure to fix it is where the exhaustion comes from. But you were never meant to be her therapist, her lawyer or her rescuer. You are the warm person who noticed and pointed to help. That is a complete and important job on its own, and letting go of the rest protects you both.",
+              more: "The pressure to fix things is what wears you out. You were never meant to be her therapist, her lawyer or her rescuer. You're the kind person who noticed and pointed to help, and that's an important job on its own.",
             },
             {
               title: "Don't carry it alone",
               body: "If a conversation stays with you, tell someone you trust.",
-              more: "Some things a client says will follow you home. That's not weakness, it's being human. Speak to a manager or a colleague you trust, without breaking her privacy, or call a helpline yourself, they support the people around survivors too. Saying it out loud to someone safe stops it sitting on your chest.",
+              more: "Some things a client says will follow you home. That's being human. Talk to a manager or a colleague you trust, without sharing her private details, or call a helpline yourself. They support the people around survivors too.",
             },
             {
               title: "A note can help, kept carefully",
-              body: "You might jot down what was said and when.",
-              more: "If you're comfortable, a short private note of what was said and when can matter later, especially if things ever reach the police or a court. Keep it somewhere secure that no one else can see, never on a shared salon system, and only if it doesn't put you or her at any risk.",
+              body: "You might write down what was said and when.",
+              more: "If you're comfortable, a short private note of what was said, in her words, and the date, can help later if things ever reach the police or a court. Keep it somewhere secure that no one else can see, never on a shared salon system, and only if it doesn't put you or her at risk.",
             },
             {
-              title: "Trust your own instincts",
-              body: "If anything ever feels unsafe for you, act on it.",
-              more: "Occasionally a partner's behaviour towards you, not just her, sets off an alarm. Listen to it. Don't get between them, don't confront anyone, and get advice or step back if you need to. Your safety is never the price of helping someone else.",
+              title: "If this is happening to you",
+              body: "You deserve the same support you'd offer a client.",
+              more: "Some people doing this training will recognise their own relationship in it. If that's you, it's not your fault, and you're not alone. The National Domestic Abuse Helpline is there for you too, free and 24/7, on **0808 2000 247**.",
             },
           ],
         },
@@ -710,39 +727,47 @@ export const turningConversations: TrainingModule = {
     },
     {
       type: "content",
-      navTitle: "What does the law say?",
-      kicker: "Section 04 · Legal context",
-      title: "What Does the Law Say?",
+      navTitle: "Keeping everyone safe",
+      kicker: "Section 04 · Practical safety",
+      title: "Keeping Everyone Safe in the Salon",
       blocks: [
         {
-          kind: "card",
-          variant: "purple",
-          body: "As a salon professional, you have **no legal duty to report**. But you do have a moral opportunity, and this training gives you the confidence to use it.",
+          kind: "lead",
+          body: "A few simple habits protect your clients, your team and you. Tap each to find out more.",
         },
         {
           kind: "tiles",
           items: [
             {
-              title: "Domestic Abuse Act 2021",
-              body: "Domestic abuse is now recognised in law in England and Wales.",
-              more: "The Act put a legal definition of domestic abuse into law for the first time, and named children who see or hear abuse as victims in their own right. You don't need to know the detail. What matters is that the law is firmly on the side of the person being harmed, and treats this as the serious thing it is.",
+              title: "Never share appointment details",
+              body: "Not with a partner, ex, family member or “friend”, however nice they seem.",
+              more: "Abusers sometimes use salons to find a woman, especially after she's left. Don't confirm when she's booked, when she was last in, or even that she's a client. “Sorry, we can't share client information” is enough. Make sure everyone on the team, including reception, knows this.",
             },
             {
-              title: "Coercive control is a crime",
-              body: "Controlling or coercing a partner has been illegal since 2015.",
-              more: "This is the important one, because it means abuse does not have to be physical to be a crime. A pattern of controlling, isolating, frightening or degrading someone is a criminal offence, even if he never lays a hand on her. It's the law catching up with what survivors always knew: the control is the abuse.",
+              title: "Think before you post",
+              body: "Ask before sharing a client's photo, and never tag her or the location.",
+              more: "A photo, tag or check-in can show someone exactly where she is. Always ask first, don't tag her account or your location, and take extra care with clients you're worried about. If she says no, that's the end of it.",
             },
             {
-              title: "Children change things",
-              body: "If a child is at risk, there is a duty to refer to children's services.",
-              more: "For adults, no one is obliged to report. But where a child may be at risk of harm, that shifts, and it's right to pass your concern to children's services. You don't have to be certain, and you're not making an accusation. Concern is enough, and it's their job to look into it, not yours.",
+              title: "If an abuser comes in",
+              body: "Stay calm. Don't challenge him. Keep yourself and others safe.",
+              more: "Don't argue or take sides, and don't confirm anything about her. Keep things polite and ordinary if you can. If anyone is threatened or in danger, call 999. It helps to agree a plan with your team in advance: who calls for help, and where people can go.",
             },
             {
-              title: "Your role stays simple",
-              body: "You are not expected to gather evidence or judge. Listen. Signpost.",
-              more: "None of this turns you into an investigator or a witness. You don't weigh up whether it's 'really' abuse or whether she should be believed. You listen, you stay kind, and you point toward help. The law does the heavy lifting from there.",
+              title: "Offer a safe space",
+              body: "If it's safe, a quiet room or the salon phone can make a real difference.",
+              more: "She may not be able to call for help from home or from her own phone. A private room, the salon phone, or a few quiet minutes can give her the chance to make that call. Only write a number down if she says it's safe to take with her.",
+            },
+            {
+              title: "Trust your instincts",
+              body: "If anything feels unsafe for you, act on it.",
+              more: "Your safety is never the price of helping someone else. If a partner's behaviour towards you rings alarm bells, step back, tell your manager and get advice. The National Domestic Abuse Helpline can advise you too.",
             },
           ],
+        },
+        {
+          kind: "card",
+          body: "**What about the law?** You have **no legal duty to report** abuse of an adult, and you're not expected to gather evidence or judge.\n\nThe exception is children. If you're worried a child may be at risk, share your concern with your local children's services, or call the NSPCC on **0808 800 5000**. You don't have to be sure. Concern is enough. If a child is in immediate danger, call 999.",
         },
       ],
     },
@@ -757,27 +782,35 @@ export const turningConversations: TrainingModule = {
           items: [
             {
               title: "National Domestic Abuse Helpline",
-              body: "**0808 2000 247** · free, 24/7. Run by Refuge. Always the first number to share.",
+              body: "**0808 2000 247** · free, 24/7. Run by Refuge, for anyone in England. The first number to share.",
             },
             {
-              title: "999 / Silent 999",
-              body: "Dial **999**, then press **55** if unable to speak. Always the first call in an emergency.",
+              title: "999 / Silent Solution",
+              body: "In an emergency, call **999**. From a mobile, if you can't speak, cough or tap if you can, then press **55** when asked. This puts you through to the police. It doesn't share your location.",
             },
             {
               title: "Women's Aid",
-              body: "womensaid.org.uk. Live chat, local services, online support.",
+              body: "womensaid.org.uk. Live chat, online support and a directory of local services.",
             },
             {
               title: "Men's Advice Line",
-              body: "**0808 801 0327**. Confidential support for male victims.",
+              body: "**0808 801 0327**. Confidential support for men experiencing domestic abuse.",
             },
             {
-              title: "SafeLives",
-              body: "safelives.org.uk. Safety planning tools and professional resources.",
+              title: "Galop",
+              body: "**0800 999 5428**. Support for LGBT+ people experiencing domestic abuse.",
             },
             {
-              title: "The Hideout",
-              body: "thehideout.org.uk. Support for children and young people.",
+              title: "Karma Nirvana",
+              body: "**0800 5999 247**. Forced marriage and honour-based abuse. Monday to Friday, 9am to 5pm.",
+            },
+            {
+              title: "Rape Crisis",
+              body: "**0808 500 2222** · free, 24/7. For anyone affected by sexual violence, including being drugged.",
+            },
+            {
+              title: "NSPCC",
+              body: "**0808 800 5000**. For adults who are worried about a child.",
             },
           ],
         },
@@ -787,36 +820,110 @@ export const turningConversations: TrainingModule = {
       type: "content",
       navTitle: "Local support",
       kicker: "Section 04 · Signposting: local",
-      title: "Support in Cheshire & Merseyside",
+      title: "Know Your Local Services",
       blocks: [
         {
-          kind: "note",
-          body: "\u{1F6A8} **Wirral 24hr Helpline · 0151 643 9766** · free, any time, day or night",
+          kind: "lead",
+          body: "One of the most useful things you can do is know what your local services offer, so you can mention the right one naturally. Choose your area and read through what each one does.",
         },
         {
-          kind: "tiles",
-          items: [
+          kind: "areas",
+          areas: [
             {
-              title: "The Lighthouse Centre",
-              body: "**0151 644 4839**. Drop-in Mon to Thu 9:30am to 3pm. Women and children. Emotional support, safety planning.",
+              name: "Wirral",
+              services: [
+                {
+                  name: "Wirral 24hr Helpline",
+                  contact: "0151 643 9766",
+                  body: "Free, any time, day or night. Run by Wirral Women and Children's Aid. For someone who is frightened or in crisis.",
+                },
+                {
+                  name: "Wirral Domestic Abuse Hub",
+                  contact: "itsneverokwirral.org · dahub@wirral.gov.uk",
+                  body: "Wirral's main front door for domestic abuse. They connect people with the right service.",
+                },
+                {
+                  name: "The Lighthouse Centre",
+                  contact: "0151 644 4839",
+                  body: "Drop-in, Monday to Thursday, 9:30am to 3pm. Emotional support, safety planning and advocacy for women and children.",
+                },
+                {
+                  name: "Tomorrow's Women Wirral",
+                  contact: "0151 647 7907",
+                  body: "A women-only safe space with free support, courses and activities, including stalking support. A gentle first step for someone who is isolated or unsure.",
+                },
+                {
+                  name: "Wirral Women and Children's Aid",
+                  contact: "0151 643 9766",
+                  body: "Refuge (safe housing), outreach, therapy and practical advice for women and children.",
+                },
+                {
+                  name: "Paul Lavelle Foundation",
+                  contact: "0151 651 3777",
+                  body: "Therapeutic and legal support for men experiencing domestic abuse. Not a crisis line.",
+                },
+              ],
             },
             {
-              title: "Wirral Domestic Abuse Hub",
-              body: "**dahub@wirral.gov.uk**. Supports victim/survivors, children and those who cause harm.",
+              name: "Liverpool & Merseyside",
+              services: [
+                {
+                  name: "Liverpool Domestic Abuse Service (LDAS)",
+                  contact: "0800 084 2744 (free) · 0151 263 7474",
+                  body: "A women-only charity supporting women and girls in Liverpool. Monday to Thursday 9am to 5pm, Friday 9am to 3pm.",
+                },
+                {
+                  name: "Merseyside Domestic Violence Service (MDVS)",
+                  contact: "0151 709 8770",
+                  body: "Advice, support and programmes for women, girls and families across Merseyside.",
+                },
+                {
+                  name: "South Liverpool Domestic Abuse Services (SLDAS)",
+                  contact: "0800 083 7114 (free) · 0151 494 1777",
+                  body: "Free face-to-face and phone support for women, plus therapeutic programmes and the Freedom Programme.",
+                },
+                {
+                  name: "The First Step",
+                  contact: "0151 548 3333",
+                  body: "Emotional and practical support for anyone affected by domestic abuse across Merseyside.",
+                },
+              ],
             },
             {
-              title: "Tomorrow's Women Wirral",
-              body: "**0151 647 7907**. Women-only safe space. Free support, courses and activities.",
-            },
-            {
-              title: "Wirral Women & Children's Aid",
-              body: "**0151 643 9766**. Safe refuge, outreach and 24hr support for women and children.",
-            },
-            {
-              title: "Paul Lavelle Foundation",
-              body: "**0151 651 3777**. Therapeutic support for men experiencing domestic abuse.",
+              name: "Cheshire West",
+              services: [
+                {
+                  name: "DAIPS (Cheshire West and Chester Council)",
+                  contact: "0300 123 7047, option 2",
+                  body: "The council's specialist service for anyone aged 16 and over. Advocates assess the situation and make a safety plan. Office hours.",
+                },
+                {
+                  name: "Emergency Out of Hours, Cheshire West",
+                  contact: "01244 977277",
+                  body: "For urgent concerns outside office hours and on bank holidays.",
+                },
+                {
+                  name: "Cheshire Without Abuse (CWA)",
+                  contact: "03333 449505",
+                  body: "A helpline, refuge, crisis support and recovery programmes across Cheshire.",
+                },
+                {
+                  name: "Tomorrow's Women Chester",
+                  contact: "01244 906 494",
+                  body: "A women-only safe space with free support, courses and activities, including stalking support. A gentle first step for someone who is isolated or unsure.",
+                },
+                {
+                  name: "Women's Housing Action Group (WHAG)",
+                  contact: "chesterreferrals@whag.info",
+                  body: "Refuge and community support for women and children. Referrals are made through DAIPS.",
+                },
+              ],
             },
           ],
+        },
+        {
+          kind: "note",
+          body: "**Matching the service to the person:** someone in danger or very frightened needs a 24-hour helpline, or 999. Someone who seems isolated, or isn't sure it “counts”, might find a women's centre like Tomorrow's Women an easier first step.",
         },
       ],
     },
@@ -829,32 +936,32 @@ export const turningConversations: TrainingModule = {
         {
           q: "As a salon professional, what is your legal position?",
           opts: [
-            "You must report all suspected abuse to police",
-            "No legal duty to report for adults, but if a child is at risk, refer to children's services",
+            "You must report all suspected abuse to the police",
+            "No legal duty to report abuse of an adult, but if you're worried about a child, share your concern with children's services",
             "You could be prosecuted for not reporting",
           ],
           a: 1,
-          fb: "You have no legal duty to report for adults. For children, concern is enough to refer. You don't have to be certain.",
+          fb: "You have no legal duty to report abuse of an adult. If you're worried about a child, share your concern with children's services or the NSPCC. You don't have to be certain.",
         },
         {
           q: "Someone is in immediate danger but can't speak on the phone. What do they do?",
           opts: [
             "Text a friend",
-            "Dial 999, then press 55 when prompted",
+            "Dial 999 from a mobile, then press 55 when prompted",
             "Wait until it's safe to call",
           ],
           a: 1,
-          fb: "999 then 55. Silent 999 alerts the operator that the caller can't speak. Always the first call in an emergency.",
+          fb: "From a mobile, call 999 and press 55 when prompted. It tells the operator it's a real emergency and puts them through to the police. It works on mobiles only, and doesn't share their location.",
         },
         {
-          q: "Which number is 'always the first number to share' with someone experiencing abuse?",
+          q: "Which number is the first to share with someone experiencing abuse in England?",
           opts: [
             "0808 2000 247, the National Domestic Abuse Helpline",
             "The local council switchboard",
             "Your salon's landline",
           ],
           a: 0,
-          fb: "0808 2000 247: free, 24/7, run by Refuge. It's also at the bottom of every page of this training.",
+          fb: "0808 2000 247: free, 24/7, run by Refuge. It's also at the top of every page of this training.",
         },
       ],
     },
@@ -865,7 +972,7 @@ export const turningConversations: TrainingModule = {
       kicker: "Before you go",
       title: "One Last Thing!",
       intro:
-        "Please rate yourself on the same questions as before. Your responses help us measure the impact of this training. Thank you!",
+        "Please rate yourself on the same questions as before. Your answers help us measure the impact of this training. Thank you!",
     },
     {
       type: "finish",
