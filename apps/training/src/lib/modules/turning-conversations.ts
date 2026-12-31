@@ -810,7 +810,7 @@ export const turningConversations: TrainingModule = {
             },
             {
               title: "NSPCC",
-              body: "**0808 800 5000**. For adults who are worried about a child.",
+              body: "**0808 800 5000**. For adults who are worried about a child. Monday to Friday, 10am to 4pm. If a child is in danger, call 999.",
             },
           ],
         },
@@ -840,7 +840,7 @@ export const turningConversations: TrainingModule = {
                 {
                   name: "Wirral Domestic Abuse Hub",
                   contact: "itsneverokwirral.org · dahub@wirral.gov.uk",
-                  body: "Wirral's main front door for domestic abuse. They connect people with the right service.",
+                  body: "The place to go for help with domestic abuse in Wirral. They give advice and connect people with the right support.",
                 },
                 {
                   name: "The Lighthouse Centre",
@@ -850,7 +850,7 @@ export const turningConversations: TrainingModule = {
                 {
                   name: "Tomorrow's Women Wirral",
                   contact: "0151 647 7907",
-                  body: "A women-only safe space with free support, courses and activities, including stalking support. A gentle first step for someone who is isolated or unsure.",
+                  body: "A women-only community. Free courses help women build confidence and understand what domestic abuse is, in a safe space. After a number of courses, women can get one-to-one support. A gentle first step for someone who is isolated or unsure.",
                 },
                 {
                   name: "Wirral Women and Children's Aid",
@@ -910,7 +910,7 @@ export const turningConversations: TrainingModule = {
                 {
                   name: "Tomorrow's Women Chester",
                   contact: "01244 906 494",
-                  body: "A women-only safe space with free support, courses and activities, including stalking support. A gentle first step for someone who is isolated or unsure.",
+                  body: "A women-only community. Free courses help women build confidence and understand what domestic abuse is, in a safe space. After a number of courses, women can get one-to-one support. A gentle first step for someone who is isolated or unsure.",
                 },
                 {
                   name: "Women's Housing Action Group (WHAG)",
