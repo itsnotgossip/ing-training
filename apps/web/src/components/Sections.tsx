@@ -98,17 +98,17 @@ export function NewsSection({ posts, title = "News & events", latestLabel = true
           </Link>
           <div className="flex flex-col gap-4">
             {rest.slice(0, 2).map((p, i) => (
-              <Link key={p.slug} href={`/${p.slug}/`} className={`card-hover flex flex-1 items-center gap-5 rounded-[28px] p-3 pr-7 text-body no-underline ${i === 0 ? "bg-blush" : "bg-lilac"}`}>
+              <Link key={p.slug} href={`/${p.slug}/`} className={`card-hover flex flex-1 flex-col gap-4 rounded-[28px] p-3 text-body sm:flex-row sm:items-center sm:gap-5 sm:pr-7 no-underline ${i === 0 ? "bg-blush" : "bg-lilac"}`}>
                 {p.image && (
-                  <div className="relative aspect-square h-full min-h-24 flex-none overflow-hidden rounded-[20px] bg-white">
+                  <div className="relative aspect-[16/9] w-full flex-none overflow-hidden rounded-[20px] bg-white sm:aspect-square sm:h-full sm:min-h-24 sm:w-auto">
                     <Image src={p.image} alt="" fill sizes="200px" className="object-cover" />
                   </div>
                 )}
-                <div className="min-w-0 flex-1 py-2">
+                <div className="min-w-0 flex-1 px-2 pb-2 sm:p-0 sm:py-2">
                   <p className="m-0 mb-2 text-sm font-extrabold text-pink">{formatDate(p.date, "month")} · {categoryLabel(p)}</p>
                   <h3 className="m-0 text-[21px] font-black leading-[1.3] text-ink">{p.title}</h3>
                 </div>
-                <ArrowRight size={22} className={`flex-none ${i === 0 ? "text-pink" : "text-purple"}`} />
+                <ArrowRight size={22} className={`hidden flex-none sm:block ${i === 0 ? "text-pink" : "text-purple"}`} />
               </Link>
             ))}
           </div>
@@ -187,11 +187,12 @@ export function SplitBanner({ eyebrow, title, image, imageClassName = "", imageP
         </div>
       </Container>
       {image && (
-        // On wider screens a white layer cut to the same curve sits behind the
-        // picture, and the picture is cut 8px narrower, leaving a white edge
-        // along the curve like the borders on the homepage photos.
-        <div className={`relative -mx-6 h-64 sm:h-80 lg:absolute ${imageOnMobile ? "" : "max-lg:hidden"} lg:inset-y-0 lg:left-[calc(50%+24px)] lg:right-0 lg:mx-0 lg:h-auto lg:bg-white lg:pl-2 lg:[clip-path:ellipse(100%_140%_at_100%_50%)]`}>
-          <div className="relative h-full w-full lg:[clip-path:ellipse(100%_140%_at_100%_50%)]">
+        // A white layer cut to the same curve sits behind the picture, and the
+        // picture is cut 8px smaller, leaving a white edge along the curve like
+        // the borders on the homepage photos. On wider screens the curve is on
+        // the left; on phones, where the picture sits below the words, the top.
+        <div className={`relative -mx-6 h-64 bg-white pt-2 [clip-path:ellipse(150%_100%_at_50%_100%)] sm:h-80 lg:absolute ${imageOnMobile ? "" : "max-lg:hidden"} lg:inset-y-0 lg:left-[calc(50%+24px)] lg:right-0 lg:mx-0 lg:h-auto lg:pl-2 lg:pt-0 lg:[clip-path:ellipse(100%_140%_at_100%_50%)]`}>
+          <div className="relative h-full w-full [clip-path:ellipse(150%_100%_at_50%_100%)] lg:[clip-path:ellipse(100%_140%_at_100%_50%)]">
             <Image src={image} alt="" fill priority sizes="(max-width: 1024px) 100vw, 50vw" className={`object-cover ${imageClassName}`} style={imagePosition ? { objectPosition: imagePosition } : undefined} />
           </div>
         </div>

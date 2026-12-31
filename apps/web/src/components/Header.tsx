@@ -23,6 +23,18 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   useEffect(() => setOpen(false), [pathname]);
+  // While the full-screen menu is open, the page behind it doesn't scroll.
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
   const isActive = (n: NavItem) =>
     [n.href, ...(n.children ?? []).map((c) => c.href)].some((h) => h.startsWith("/") && pathname.startsWith(h));
 
@@ -45,16 +57,7 @@ export function Header() {
           </button>
         </div>
       </div>
-      {open && (
-        <nav id="mobile-menu" aria-label="Main" className="max-h-[calc(100dvh-85px)] overflow-y-auto border-t border-line bg-white px-6 pb-6 min-[900px]:hidden">
-          <ul className="m-0 flex list-none flex-col p-0">
-            {nav.map((n) => (
-              <MobileItem key={n.href} item={n} />
-            ))}
-          </ul>
-          <a href={site.donateUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-flex rounded-full bg-pink px-7 py-3.5 text-[17px] font-extrabold text-white no-underline">Donate</a>
-        </nav>
-      )}
+      {open && <MobileMenu onClose={() => setOpen(false)} />}
     </header>
   );
 }
@@ -230,20 +233,56 @@ function DropdownLink({ c, current }: { c: NavChild; current: boolean }) {
   );
 }
 
+// The phone menu: covers the whole screen, with its own logo and close button
+// at the top. The Quick exit button still sits above it.
+function MobileMenu({ onClose }: { onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => closeRef.current?.focus(), []);
+  return (
+    <div id="mobile-menu" role="dialog" aria-modal="true" aria-label="Menu" className="fixed inset-0 z-[80] flex flex-col bg-white min-[900px]:hidden">
+      <div className="flex flex-none items-center gap-2.5 border-b border-line px-6 py-4">
+        <Link href="/" aria-label="It's Not Gossip home" onClick={onClose} className="mr-auto flex items-center">
+          <Image src="/images/logo.png" alt="It's Not Gossip" width={565} height={493} className="h-[52px] w-auto sm:h-[60px]" />
+        </Link>
+        <a href={site.trainingLoginUrl} aria-label="Log in to the Training Hub" className="flex h-11 w-11 flex-none items-center justify-center rounded-full border-2 border-purple text-purple">
+          <User size={21} />
+        </a>
+        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close menu" className="flex h-11 w-11 items-center justify-center rounded-full bg-lilac text-ink">
+          <Close size={20} />
+        </button>
+      </div>
+      <nav aria-label="Main" className="flex-1 overflow-y-auto px-6 pb-28 pt-2">
+        <ul className="m-0 flex list-none flex-col p-0">
+          {nav.map((n) => (
+            <MobileItem key={n.href} item={n} />
+          ))}
+        </ul>
+        <div className="mt-6 flex flex-col gap-3">
+          <a href={site.donateUrl} target="_blank" rel="noopener noreferrer" className="flex justify-center rounded-full bg-pink px-7 py-3.5 text-[17px] font-extrabold text-white no-underline hover:text-white">Donate</a>
+          <a href="tel:999" className="flex items-center justify-center gap-3 rounded-full bg-blush px-7 py-3.5 text-[16px] font-bold text-ink no-underline">
+            <Phone size={18} className="flex-none text-pink" />
+            In immediate danger? Call 999
+          </a>
+        </div>
+      </nav>
+    </div>
+  );
+}
+
 // A phone-menu item. Items with children fold out to show them.
 function MobileItem({ item }: { item: NavItem }) {
   const [open, setOpen] = useState(false);
   if (!item.children)
     return (
       <li className="border-b border-line">
-        <a href={item.href} className="block py-4 text-lg font-extrabold text-ink no-underline">{item.label}</a>
+        <a href={item.href} className="block py-4 text-xl font-extrabold text-ink no-underline">{item.label}</a>
       </li>
     );
   const id = `mobile-${item.href.replace(/\W/g, "")}`;
   return (
     <li className="border-b border-line">
       <div className="flex items-center justify-between">
-        <a href={item.href} className="block flex-1 py-4 text-lg font-extrabold text-ink no-underline">{item.label}</a>
+        <a href={item.href} className="block flex-1 py-4 text-xl font-extrabold text-ink no-underline">{item.label}</a>
         <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls={id} aria-label={`Show ${item.label} pages`} className="flex h-10 w-10 items-center justify-center rounded-full bg-lilac text-purple">
           <ChevronDown size={14} className={`transition-transform duration-300 ${open ? "rotate-180" : ""}`} />
         </button>

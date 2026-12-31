@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import type { SupportArea, SupportService } from "@/lib/content";
+import { ChevronDown } from "./Icons";
 
 const Phone = ({ size = 18 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -86,13 +87,30 @@ export function ServiceCard({ service }: { service: SupportService }) {
 export function SupportDirectory({ areas, services, showFilter = true }: { areas: SupportArea[]; services: SupportService[]; showFilter?: boolean }) {
   const used = areas.filter((a) => services.some((s) => s.area === a.id));
   const [area, setArea] = useState<string>("all");
+  const selectId = useId();
+  const options = [{ id: "all", name: "All areas" }, ...used];
   const groups = (area === "all" ? used : used.filter((a) => a.id === area)).map((a) => ({ area: a, items: services.filter((s) => s.area === a.id) }));
 
   return (
     <div>
       {showFilter && used.length > 1 && (
-        <div role="group" aria-label="Show services in" className="mb-10 flex flex-wrap gap-2">
-          {[{ id: "all", name: "All areas" }, ...used].map((a) => (
+        // On phones a dropdown, which takes less room than a stack of pills.
+        <div className="relative mb-8 sm:hidden">
+          <label htmlFor={selectId} className="mb-2 block text-[15px] font-extrabold text-ink">Show services in</label>
+          <select
+            id={selectId}
+            value={area}
+            onChange={(e) => setArea(e.target.value)}
+            className="h-14 w-full cursor-pointer appearance-none rounded-2xl border-2 border-purple bg-white pl-5 pr-12 text-[17px] font-bold text-ink"
+          >
+            {options.map((a) => <option key={a.id} value={a.id}>{a.name}</option>)}
+          </select>
+          <ChevronDown size={18} className="pointer-events-none absolute bottom-[19px] right-5 text-purple" />
+        </div>
+      )}
+      {showFilter && used.length > 1 && (
+        <div role="group" aria-label="Show services in" className="mb-10 hidden flex-wrap gap-2 sm:flex">
+          {options.map((a) => (
             <button
               key={a.id}
               type="button"
