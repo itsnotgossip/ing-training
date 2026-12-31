@@ -67,10 +67,12 @@ Words live in Markdown files, so most edits never touch code:
   pop-up, are in `content/pages/wall-of-solidarity.md`.
 - `apps/web/content/pages/help.md`: the page salon sticker QR codes go to,
   `/help/` (the short address printed on stickers) and `/help/<area>/` (such
-  as `/help/wirral/`, which lists that area's services first). It isn't in
+  as `/help/wirral/`, the same page with that area already chosen). It isn't in
   the menu and is hidden from search engines; its browser tab says only
-  "It's Not Gossip". To add an area sticker, add the area's id from
-  `support-services.md` to `local_areas`.
+  "It's Not Gossip". People choose where they are from a dropdown
+  (`locations` in that file). To add an area sticker, add the location's id
+  to `local_areas`. The "Change area" pop-up is `AreaPickerButton` in
+  `src/components/AreaPicker.tsx` and can be used on other pages.
 - `apps/web/src/lib/site.ts`: phone, email, donate link, menu (and its
   drop-downs), the statistics, the FAQs and the About page goals.
 - `apps/web/public/images/`: pictures. Put new ones in `images/content/`.

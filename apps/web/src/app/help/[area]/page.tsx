@@ -1,8 +1,10 @@
 import { notFound } from "next/navigation";
-import { HelpPage, helpMetadata } from "@/components/HelpPage";
-import { getHelpPage } from "@/lib/content";
+import { HelpFinder } from "@/components/HelpFinder";
+import { getHelpPage, getSupportServices } from "@/lib/content";
+import { helpMetadata } from "@/lib/meta";
 
 // /help/<area>/, such as /help/wirral/: where an area's sticker QR code goes.
+// The same page as /help/, with that area already chosen.
 // The areas are local_areas in content/pages/help.md.
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -18,6 +20,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function HelpArea({ params }: Props) {
   const { area } = await params;
-  if (!getHelpPage().localAreas.includes(area)) notFound();
-  return <HelpPage area={area} />;
+  const page = getHelpPage();
+  if (!page.localAreas.includes(area)) notFound();
+  return <HelpFinder page={page} services={getSupportServices().services} startArea={area} />;
 }
