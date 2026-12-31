@@ -12,7 +12,7 @@ import { MODULES } from "@/lib/modules";
 // data before linking it from the navigation, since the queries below have
 // only ever run against an empty database.
 // ---------------------------------------------------------------------------
-export const DEMO_MODE = true;
+export const DEMO_MODE = false;
 
 export type Uplift = {
   id: string;
@@ -95,19 +95,7 @@ const DEMO: ImpactStats = {
   upliftSample: 287,
 };
 
-/** Mean of a list, or null when there is nothing to average. */
-function mean(values: number[]): number | null {
-  if (!values.length) return null;
-  return values.reduce((a, b) => a + b, 0) / values.length;
-}
 
-/** Middle value of a list, or null when empty. */
-function median(values: number[]): number | null {
-  if (!values.length) return null;
-  const sorted = [...values].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-}
 
 /** Every month between the first sign-up and now, so quiet months show as zero. */
 function monthsBetween(first: Date, last: Date): string[] {
@@ -124,118 +112,68 @@ function monthsBetween(first: Date, last: Date): string[] {
 }
 
 /**
- * Real figures, from the live tables.
- *
- * Reads only aggregate counts and averages, never anything that identifies a
- * person. Note that row level security limits what this can see: it returns
- * full numbers when called by an admin, and only the caller's own rows
- * otherwise. Before linking this page publicly, move these reads to a database
- * view or an admin-side job so the numbers are complete for every visitor.
+ * Real figures, from the live tables, worked out by the impact_figures
+ * database function. It runs with the same result for every viewer (not only
+ * admins), returns totals and averages only, never anything that identifies
+ * a person, and leaves out test accounts.
  */
 async function getRealStats(): Promise<ImpactStats> {
   const supabase = await createClient();
   const slugs = MODULES.map((m) => m.slug);
 
-  const [{ data: profiles }, { data: progress }, { data: surveys }] =
-    await Promise.all([
-      supabase.from("profiles").select("salon_name, created_at"),
-      supabase
-        .from("module_progress")
-        .select("user_id, started_at, completed_at"),
-      supabase
-        .from("survey_responses")
-        .select("user_id, phase, answers")
-        .in("module_slug", slugs),
-    ]);
-
-  const people = profiles ?? [];
-  const runs = progress ?? [];
-  const answers = surveys ?? [];
-
-  // Sign-ups per month, with empty months filled in so the line has no gaps.
-  const dates = people
-    .map((p) => new Date(p.created_at as string))
-    .filter((d) => !Number.isNaN(d.getTime()))
-    .sort((a, b) => a.getTime() - b.getTime());
-  const counts = new Map<string, number>();
-  for (const d of dates) {
-    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-  }
-  const signupsByMonth = dates.length
-    ? monthsBetween(dates[0], new Date()).map((month) => ({
-        month,
-        signups: counts.get(month) ?? 0,
-      }))
-    : [];
-
-  // One person can hold several module rows, so count people, not rows.
-  const startedUsers = new Set(runs.map((r) => r.user_id as string));
-  const completedUsers = new Set(
-    runs.filter((r) => r.completed_at).map((r) => r.user_id as string),
-  );
-
-  const durations = runs
-    .filter((r) => r.completed_at && r.started_at)
-    .map(
-      (r) =>
-        (new Date(r.completed_at as string).getTime() -
-          new Date(r.started_at as string).getTime()) /
-        60000,
-    )
-    .filter((mins) => mins > 0 && mins < 60 * 24);
-
-  const salons = new Set(
-    people
-      .map((p) => (p.salon_name as string | null)?.trim().toLowerCase())
-      .filter((s): s is string => Boolean(s)),
-  );
-
-  // Only count people who answered both times, so before and after describe
-  // the same group and the comparison is honest.
-  const byPhase = { pre: new Map(), post: new Map() } as Record<
-    "pre" | "post",
-    Map<string, Record<string, number>>
-  >;
-  for (const row of answers) {
-    const phase = row.phase as "pre" | "post";
-    if (phase !== "pre" && phase !== "post") continue;
-    byPhase[phase].set(
-      row.user_id as string,
-      (row.answers ?? {}) as Record<string, number>,
+  // Worked out in the database (supabase/impact-figures.sql), so every viewer
+  // sees the same totals. It returns totals and averages only, and leaves out
+  // test accounts.
+  const { data, error } = await supabase.rpc("impact_figures", {
+    module_slugs: slugs,
+  });
+  if (error || !data) {
+    throw new Error(
+      `Couldn't load the impact figures: ${error?.message ?? "no data"}`,
     );
   }
-  const bothPhases = [...byPhase.pre.keys()].filter((id) =>
-    byPhase.post.has(id),
-  );
+  const f = data as {
+    registered: number;
+    started: number;
+    completed: number;
+    salons: number;
+    median_minutes: number | null;
+    signups: { month: string; signups: number }[];
+    uplift: { id: string; before: number | null; after: number | null }[];
+    uplift_sample: number;
+  };
+
+  // Sign-ups per month, with empty months filled in so the line has no gaps.
+  const counts = new Map(f.signups.map((m) => [m.month, Number(m.signups)]));
+  const first = f.signups[0]?.month;
+  const signupsByMonth = first
+    ? monthsBetween(new Date(`${first}-01T00:00:00`), new Date()).map(
+        (month) => ({ month, signups: counts.get(month) ?? 0 }),
+      )
+    : [];
 
   const questions = MODULES[0]?.surveyQuestions ?? [];
   const uplift: Uplift[] = questions.map((q) => {
-    const before = bothPhases
-      .map((id) => byPhase.pre.get(id)?.[q.id])
-      .filter((n): n is number => typeof n === "number");
-    const after = bothPhases
-      .map((id) => byPhase.post.get(id)?.[q.id])
-      .filter((n): n is number => typeof n === "number");
+    const u = f.uplift.find((x) => x.id === q.id);
     return {
       id: q.id,
       label: q.label,
       question: q.label,
-      before: mean(before) ?? 0,
-      after: mean(after) ?? 0,
+      before: Number(u?.before ?? 0),
+      after: Number(u?.after ?? 0),
     };
   });
 
   return {
-    registered: people.length,
-    started: startedUsers.size,
-    completed: completedUsers.size,
-    salons: salons.size,
+    registered: Number(f.registered),
+    started: Number(f.started),
+    completed: Number(f.completed),
+    salons: Number(f.salons),
     medianMinutes:
-      median(durations) === null ? null : Math.round(median(durations)!),
+      f.median_minutes === null ? null : Math.round(Number(f.median_minutes)),
     signupsByMonth,
     uplift,
-    upliftSample: bothPhases.length,
+    upliftSample: Number(f.uplift_sample),
   };
 }
 

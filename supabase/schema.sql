@@ -119,3 +119,134 @@ create policy "own survey insert" on public.survey_responses
 
 create policy "own survey update" on public.survey_responses
   for update using (auth.uid() = user_id) with check (auth.uid() = user_id);
+
+-- ============================================================
+-- 5. Safe Salon Initiative requests (also in safe-salon.sql)
+-- ============================================================
+create table public.safe_salon_requests (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  created_at timestamptz not null default now(),
+  -- Where the team replies.
+  email text not null default '',
+  -- Each option is separate.
+  sticker_pack boolean not null default false,
+  postal_address text not null default '',
+  wall boolean not null default false,
+  wall_name text not null default '',
+  wall_town text not null default '',
+  wall_link text not null default '',
+  wall_quote text not null default '',
+  social boolean not null default false,
+  social_handle text not null default ''
+);
+
+alter table public.safe_salon_requests enable row level security;
+
+grant select, insert on public.safe_salon_requests to authenticated;
+
+-- People add their own requests and see only their own; admins see all.
+-- Nobody can edit or delete a request through the website.
+create policy "own safe salon insert" on public.safe_salon_requests
+  for insert with check (auth.uid() = user_id);
+
+create policy "own safe salon select" on public.safe_salon_requests
+  for select using (auth.uid() = user_id or public.is_admin());
+
+-- ============================================================
+-- 6. Test accounts (also in test-accounts.sql)
+-- ============================================================
+alter table public.profiles
+  add column if not exists is_test boolean not null default false;
+
+-- Only admins can mark or unmark a test account. Users still cannot change
+-- this flag themselves: they may only update their name and salon.
+create or replace function public.set_test_account(target uuid, value boolean)
+returns void
+language plpgsql
+security definer set search_path = ''
+as $$
+begin
+  if not public.is_admin() then
+    raise exception 'Only admins can mark test accounts';
+  end if;
+  update public.profiles set is_test = value where id = target;
+end;
+$$;
+
+revoke execute on function public.set_test_account(uuid, boolean) from public, anon;
+grant execute on function public.set_test_account(uuid, boolean) to authenticated;
+
+-- ============================================================
+-- 7. Impact figures (also in impact-figures.sql)
+-- ============================================================
+create or replace function public.impact_figures(module_slugs text[])
+returns json
+language sql
+security definer set search_path = ''
+stable
+as $$
+  with real_people as (
+    select id, salon_name, created_at
+    from public.profiles
+    where not is_test
+  ),
+  runs as (
+    select mp.user_id, mp.started_at, mp.completed_at
+    from public.module_progress mp
+    join real_people p on p.id = mp.user_id
+    where mp.module_slug = any (module_slugs)
+  ),
+  answers as (
+    select sr.user_id, sr.phase, sr.answers
+    from public.survey_responses sr
+    join real_people p on p.id = sr.user_id
+    where sr.module_slug = any (module_slugs)
+  ),
+  -- Only people who answered both before and after, so the comparison is fair.
+  both_phases as (
+    select pre.user_id, pre.answers as pre, post.answers as post
+    from answers pre
+    join answers post on post.user_id = pre.user_id and post.phase = 'post'
+    where pre.phase = 'pre'
+  ),
+  questions as (
+    select distinct jsonb_object_keys(pre) as id from both_phases
+  )
+  select json_build_object(
+    'registered', (select count(*) from real_people),
+    'started', (select count(distinct user_id) from runs),
+    'completed', (select count(distinct user_id) from runs where completed_at is not null),
+    'salons', (
+      select count(distinct lower(trim(salon_name)))
+      from real_people where trim(salon_name) <> ''
+    ),
+    'median_minutes', (
+      select percentile_cont(0.5) within group (order by mins)
+      from (
+        select extract(epoch from (completed_at - started_at)) / 60 as mins
+        from runs where completed_at is not null
+      ) d
+      where mins > 0 and mins < 60 * 24
+    ),
+    'signups', coalesce((
+      select json_agg(json_build_object('month', month, 'signups', n) order by month)
+      from (
+        select to_char(created_at, 'YYYY-MM') as month, count(*) as n
+        from real_people group by 1
+      ) m
+    ), '[]'::json),
+    'uplift', coalesce((
+      select json_agg(json_build_object(
+        'id', q.id,
+        'before', (select avg((b.pre ->> q.id)::numeric) from both_phases b where jsonb_typeof(b.pre -> q.id) = 'number'),
+        'after', (select avg((b.post ->> q.id)::numeric) from both_phases b where jsonb_typeof(b.post -> q.id) = 'number')
+      ))
+      from questions q
+    ), '[]'::json),
+    'uplift_sample', (select count(*) from both_phases)
+  );
+$$;
+
+revoke execute on function public.impact_figures(text[]) from public;
+grant execute on function public.impact_figures(text[]) to anon, authenticated;

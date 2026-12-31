@@ -979,18 +979,7 @@ export const turningConversations: TrainingModule = {
       navTitle: "Thank you",
       kicker: "Together, we can make a difference",
       title: "Thank You",
-      blocks: [
-        {
-          kind: "quote",
-          text: "Sometimes the bravest thing a victim does isn't leaving. It's telling. And that's not gossip. That's the start of someone getting their power back.",
-          cite: "Mel, survivor",
-        },
-        {
-          kind: "card",
-          align: "center",
-          body: "For questions or to find out more about our training:\n**info@itsnotgossip.org** · **itsnotgossip.org**",
-        },
-      ],
+      blocks: [],
     },
   ],
 };

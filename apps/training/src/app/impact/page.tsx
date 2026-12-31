@@ -19,9 +19,8 @@ export const metadata: Metadata = {
   title: "Our impact · It's Not Gossip Training",
   description:
     "What the It's Not Gossip training has changed: how many salon professionals have taken it, and how much more confident they feel afterwards.",
-  // While the page shows invented figures it must not be indexed. Remove this
-  // once DEMO_MODE is off.
-  ...(DEMO_MODE ? { robots: { index: false, follow: false } } : {}),
+  // Kept out of search engines while the page is behind a password.
+  robots: { index: false, follow: false },
 };
 
 export default async function ImpactPage() {

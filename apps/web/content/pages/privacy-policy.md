@@ -55,7 +55,7 @@ After finishing our training, you can choose to fill in our Safe Salon form. Eac
 * **The Wall of Solidarity:** we use your salon’s details to add it to the Wall, as described above.
 * **Social media round-ups:** if you give permission, we may mention your business by name in an occasional post on our social media. You can ask us to stop at any time.
 
-The form is run by Google Forms, and your answers are emailed to our team. We keep them only for as long as we need them to do what you asked.
+The form is on our training website. Your answers are stored securely with our database provider, Supabase, and only our team can see them. We keep them only for as long as we need them to do what you asked.
 
 ## Our training
 

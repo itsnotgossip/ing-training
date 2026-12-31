@@ -20,6 +20,7 @@ import { Rich } from "@/components/Rich";
 import { CertificateIcon, CheckIcon, CrossIcon } from "@/components/icons";
 import { cardClass, lilacPillBtnClass, pillBtnClass, purplePillBtnClass } from "@/lib/ui";
 import { SafeSalonInvite } from "./SafeSalonInvite";
+import { safeSalonFormUrl } from "@/lib/safe-salon";
 
 type Props = {
   module: TrainingModule;
@@ -421,42 +422,53 @@ function StepView({
           <BlockRenderer key={i} block={b} />
         ))}
         {step.type === "finish" && (
-          <div className={`mt-6 ${cardClass} p-8 text-center`}>
+          <div className="mt-2">
             {completed ? (
               <>
-                <CertificateIcon className="mx-auto mb-3 h-10 w-10 text-pink" />
-                <h3 className="mb-2 text-xl font-black text-ink">
+                <h3 className="mb-6 text-center text-2xl font-black text-ink">
                   Module complete!
                 </h3>
                 {preview ? (
-                  <p className="text-muted">
-                    In the real thing, the learner's certificate is created here
-                    with their name and today's date, ready to print or
-                    download.
-                  </p>
-                ) : (
-                  <>
-                    <p className="mb-5 text-muted">
-                      Your certificate is ready. You can view, print or download
-                      it any time from your dashboard.
+                  <div className={`${cardClass} p-8 text-center`}>
+                    <p className="text-muted">
+                      In the real thing, the learner's certificate is created
+                      here with their name and today's date, ready to print or
+                      download.
                     </p>
-                    <Link
-                      href={`/modules/${mod.slug}/certificate`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`${pillBtnClass} gap-2 px-8`}
-                    >
-                      <CertificateIcon />
-                      Get my certificate
-                    </Link>
-                    <SafeSalonInvite className="mt-8" />
-                  </>
+                  </div>
+                ) : (
+                  // The certificate and the Safe Salon Initiative, side by
+                  // side (stacked on phones).
+                  <div className={`grid gap-4 ${safeSalonFormUrl ? "md:grid-cols-2" : ""}`}>
+                    <div className={`${cardClass} flex flex-col items-center p-7 text-center`}>
+                      <CertificateIcon className="mb-3 h-10 w-10 text-pink" />
+                      <h3 className="mb-2 text-xl font-black text-ink">
+                        Your certificate
+                      </h3>
+                      <p className="mb-5 max-w-md text-[15px] leading-relaxed text-muted">
+                        Your certificate is ready. You can view, print or
+                        download it any time from your dashboard.
+                      </p>
+                      <Link
+                        href={`/modules/${mod.slug}/certificate`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${pillBtnClass} mt-auto gap-2 px-8`}
+                      >
+                        <CertificateIcon />
+                        Get my certificate
+                      </Link>
+                    </div>
+                    <SafeSalonInvite />
+                  </div>
                 )}
               </>
             ) : (
-              <p className="font-semibold text-muted">
-                Saving your completion…
-              </p>
+              <div className={`${cardClass} p-8 text-center`}>
+                <p className="font-semibold text-muted">
+                  Saving your completion…
+                </p>
+              </div>
             )}
           </div>
         )}

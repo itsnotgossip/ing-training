@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { HeroBand, SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { CsvButton } from "@/components/CsvButton";
+import { TestAccountToggle } from "@/components/TestAccountToggle";
 import { getModule, MODULES } from "@/lib/modules";
 
 type SurveyAnswers = Record<string, number>;
@@ -27,11 +28,15 @@ export default async function AdminPage() {
     .single();
   if (!me?.is_admin) redirect("/dashboard");
 
-  const [{ data: profiles }, { data: progress }, { data: surveys }] =
-    await Promise.all([
+  const [
+    { data: profiles },
+    { data: progress },
+    { data: surveys },
+    { data: requests },
+  ] = await Promise.all([
       supabase
         .from("profiles")
-        .select("id, full_name, salon_name, created_at")
+        .select("id, full_name, salon_name, created_at, is_test")
         .order("created_at", { ascending: false }),
       supabase
         .from("module_progress")
@@ -39,7 +44,21 @@ export default async function AdminPage() {
       supabase
         .from("survey_responses")
         .select("user_id, module_slug, phase, answers"),
+      // Safe Salon Initiative requests. Empty until the table is created
+      // (supabase/safe-salon.sql).
+      supabase
+        .from("safe_salon_requests")
+        .select("*")
+        .order("created_at", { ascending: false }),
     ]);
+
+  // Test accounts stay active but are left out of every figure.
+  const testIds = new Set(
+    (profiles ?? []).filter((p) => p.is_test).map((p) => p.id),
+  );
+  const realProgress = (progress ?? []).filter((p) => !testIds.has(p.user_id));
+  const realSurveys = (surveys ?? []).filter((s) => !testIds.has(s.user_id));
+  const testCount = testIds.size;
 
   const progressByUser = new Map<
     string,
@@ -70,17 +89,17 @@ export default async function AdminPage() {
   const impact = MODULES.map((mod) => {
     const pre: number[] = [];
     const post: number[] = [];
-    for (const s of surveys ?? []) {
+    for (const s of realSurveys) {
       if (s.module_slug !== mod.slug) continue;
       const total = surveyTotal(s.answers as SurveyAnswers);
       if (total === null) continue;
       if (s.phase === "pre") pre.push(total);
       else post.push(total);
     }
-    const completions = (progress ?? []).filter(
+    const completions = realProgress.filter(
       (p) => p.module_slug === mod.slug && p.completed_at,
     ).length;
-    const started = (progress ?? []).filter(
+    const started = realProgress.filter(
       (p) => p.module_slug === mod.slug,
     ).length;
     return { mod, pre, post, completions, started };
@@ -95,6 +114,8 @@ export default async function AdminPage() {
     if (!userProgress.length) {
       return [
         {
+          id: p.id,
+          isTest: Boolean(p.is_test),
           name: p.full_name,
           salon: p.salon_name,
           registered: p.created_at,
@@ -107,6 +128,8 @@ export default async function AdminPage() {
       ];
     }
     return userProgress.map((up) => ({
+      id: p.id,
+      isTest: Boolean(p.is_test),
       name: p.full_name,
       salon: p.salon_name,
       registered: p.created_at,
@@ -133,6 +156,7 @@ export default async function AdminPage() {
       "Completed on",
       "Pre-training score",
       "Post-training score",
+      "Test account",
     ],
     ...rows.map((r) => [
       r.name,
@@ -143,6 +167,48 @@ export default async function AdminPage() {
       fmtDate(r.completedAt),
       r.pre,
       r.post,
+      r.isTest ? "Yes" : "",
+    ]),
+  ];
+
+  // Safe Salon requests, with the person's name and salon from their profile.
+  const profileById = new Map((profiles ?? []).map((p) => [p.id, p]));
+  const safeSalon = (requests ?? []).map((r) => ({
+    ...r,
+    name: profileById.get(r.user_id)?.full_name ?? "",
+    salon: profileById.get(r.user_id)?.salon_name ?? "",
+  }));
+  const yes = (b: boolean) => (b ? "Yes" : "");
+  const safeSalonCsv: (string | number | null)[][] = [
+    [
+      "Date",
+      "Name",
+      "Salon",
+      "Email",
+      "Sticker pack",
+      "Postal address",
+      "Wall of Solidarity",
+      "Name to show",
+      "Town",
+      "Website or social link",
+      "Quote",
+      "Social media round-up",
+      "Instagram or Facebook",
+    ],
+    ...safeSalon.map((r) => [
+      fmtDate(r.created_at),
+      r.name,
+      r.salon,
+      r.email,
+      yes(r.sticker_pack),
+      r.postal_address,
+      yes(r.wall),
+      r.wall_name,
+      r.wall_town,
+      r.wall_link,
+      r.wall_quote,
+      yes(r.social),
+      r.social_handle,
     ]),
   ];
 
@@ -211,12 +277,13 @@ export default async function AdminPage() {
           {/* User table */}
           <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="text-[28px] font-black tracking-[-0.01em] text-ink">
-              Users ({profiles?.length ?? 0})
+              Users ({(profiles?.length ?? 0) - testCount}
+              {testCount > 0 && `, plus ${testCount} test`})
             </h2>
             <CsvButton rows={csvRows} filename="ing-training-report.csv" />
           </div>
           <div className="overflow-x-auto rounded-[24px] border-2 border-line bg-white shadow-[0_18px_44px_rgba(69,51,87,.08)]">
-            <table className="w-full min-w-[760px] text-left text-sm">
+            <table className="w-full min-w-[840px] text-left text-sm">
               <thead>
                 <tr className="bg-lilac text-xs font-extrabold uppercase tracking-[.08em] text-purple-dark">
                   <th className="whitespace-nowrap px-4 py-3.5">Name</th>
@@ -226,11 +293,12 @@ export default async function AdminPage() {
                   <th className="whitespace-nowrap px-4 py-3.5">Completed</th>
                   <th className="whitespace-nowrap px-4 py-3.5">Before</th>
                   <th className="whitespace-nowrap px-4 py-3.5">After</th>
+                  <th className="whitespace-nowrap px-4 py-3.5" title="Test accounts are left out of the figures">Test account</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((r, i) => (
-                  <tr key={i} className="border-b border-line last:border-0">
+                  <tr key={i} className={`border-b border-line last:border-0 ${r.isTest ? "bg-lilac/40 text-muted" : ""}`}>
                     <td className="whitespace-nowrap px-4 py-3 font-bold text-ink">
                       {r.name}
                     </td>
@@ -260,12 +328,15 @@ export default async function AdminPage() {
                     <td className="whitespace-nowrap px-4 py-3">{fmtDate(r.completedAt)}</td>
                     <td className="px-4 py-3">{r.pre ?? ""}</td>
                     <td className="px-4 py-3">{r.post ?? ""}</td>
+                    <td className="px-4 py-3">
+                      <TestAccountToggle userId={r.id} isTest={r.isTest} />
+                    </td>
                   </tr>
                 ))}
                 {!rows.length && (
                   <tr>
                     <td
-                      colSpan={7}
+                      colSpan={8}
                       className="px-4 py-8 text-center text-muted"
                     >
                       No users yet.
@@ -274,6 +345,60 @@ export default async function AdminPage() {
                 )}
               </tbody>
             </table>
+          </div>
+
+          {/* Safe Salon Initiative requests */}
+          <div className="mb-4 mt-14 flex items-center justify-between gap-3">
+            <h2 className="text-[28px] font-black tracking-[-0.01em] text-ink">
+              Safe Salon requests ({safeSalon.length})
+            </h2>
+            <CsvButton rows={safeSalonCsv} filename="safe-salon-requests.csv" />
+          </div>
+          <div className="grid gap-3">
+            {safeSalon.map((r) => (
+              <div
+                key={r.id}
+                className="rounded-[24px] border-2 border-line bg-white p-6 shadow-[0_18px_44px_rgba(69,51,87,.08)]"
+              >
+                <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+                  <p className="text-lg font-black text-ink">
+                    {r.name || "Unknown"}
+                    {r.salon && (
+                      <span className="font-bold text-muted"> · {r.salon}</span>
+                    )}
+                  </p>
+                  <p className="text-sm text-muted">
+                    {fmtDate(r.created_at)} · {r.email}
+                  </p>
+                </div>
+                <ul className="grid gap-2 text-sm">
+                  {r.sticker_pack && (
+                    <li>
+                      <strong className="text-ink">Sticker pack:</strong>{" "}
+                      <span className="whitespace-pre-line">{r.postal_address}</span>
+                    </li>
+                  )}
+                  {r.wall && (
+                    <li>
+                      <strong className="text-ink">Wall of Solidarity:</strong>{" "}
+                      {[r.wall_name, r.wall_town, r.wall_link].filter(Boolean).join(" · ")}
+                      {r.wall_quote && <em className="block text-muted">“{r.wall_quote}”</em>}
+                    </li>
+                  )}
+                  {r.social && (
+                    <li>
+                      <strong className="text-ink">Social media round-up:</strong>{" "}
+                      Yes{r.social_handle && `, tag ${r.social_handle}`}
+                    </li>
+                  )}
+                </ul>
+              </div>
+            ))}
+            {!safeSalon.length && (
+              <p className="rounded-[24px] border-2 border-line bg-white px-4 py-8 text-center text-muted">
+                No requests yet.
+              </p>
+            )}
           </div>
         </div>
       </main>
