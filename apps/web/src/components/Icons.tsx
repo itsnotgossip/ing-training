@@ -41,6 +41,9 @@ export const Phone = ({ size = 22, className }: P) => (
 export const Mail = ({ size = 22, className }: P) => (
   <svg {...base(size)} strokeWidth={2} className={className}><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
 );
+export const MapPin = ({ size = 22, className }: P) => (
+  <svg {...base(size)} strokeWidth={2} className={className}><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+);
 export const Facebook = ({ size = 18, className }: P) => (
   <svg {...base(size)} fill="currentColor" stroke="none" className={className}><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
 );
