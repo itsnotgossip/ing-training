@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -20,10 +20,27 @@ export default function RegisterPage() {
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [checkEmail, setCheckEmail] = useState(false);
+  // Spam protection, invisible to people. Bots tend to fill in every box,
+  // including this hidden one: they are shown the "check your email" screen
+  // as if it had worked, but no account is made. Bots also submit within a
+  // second or two of loading the page; that gets a "try again" message.
+  const [website, setWebsite] = useState("");
+  const startedAt = useRef(Date.now());
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    if (website) {
+      setCheckEmail(true);
+      return;
+    }
+    // Too quick to be typed: ask again rather than turning them away, in case
+    // it was a person whose browser filled the form in for them.
+    if (Date.now() - startedAt.current < 3000) {
+      startedAt.current = 0;
+      setError("Sorry, something went wrong. Please press Create account again.");
+      return;
+    }
     setLoading(true);
 
     const supabase = createClient();
@@ -72,6 +89,18 @@ export default function RegisterPage() {
   return (
     <AuthCard title="Create your account">
       <form onSubmit={handleSubmit} className="space-y-4">
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor="hp-check">Leave this empty</label>
+          <input
+            id="hp-check"
+            name="hp-check"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+          />
+        </div>
         <div>
           <label htmlFor="fullName" className={labelClass}>
             Your full name
